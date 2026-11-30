@@ -278,9 +278,10 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
 /* Khổ 360-420: logo + hai nút vẫn vừa MỘT hàng (UI2 A: trước đây hai nút rớt xuống, đầu trang thành 3 hàng) */
 @media (max-width: 420px) {
   .dau-trang__trong { gap: 0.5rem; }
-  .thuong-hieu { gap: 0.45rem; }
+  .thuong-hieu { gap: 0.45rem; font-size: 1rem; }
   .dau-trang__nut { gap: 0.35rem; }
-  .dau-trang__nut .nut { padding: 0.5rem 0.8rem; }
+  /* chừa >= 16 px dư để font dự phòng (rộng hơn font web) cũng không làm nút rớt hàng lúc tải lạnh */
+  .dau-trang__nut .nut { padding: 0.45rem 0.7rem; font-size: 0.88rem; }
 }
 
 /* Khối "Cài bằng lệnh" (phiếu 20261114-02) - nằm trên nút tải tệp */
