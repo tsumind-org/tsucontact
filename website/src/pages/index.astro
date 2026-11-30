@@ -103,7 +103,7 @@ const baoMat = [
     <div class="khung">
       <h2 id="tinh-nang">Làm kỹ phần khó nhất: dữ liệu thật</h2>
       <p class="muc__dan">Danh bạ gõ tay trong Excel hiếm khi sạch. TsuContact được làm để bắt đúng những lỗi hay gặp nhất.</p>
-      <ul class="the-luoi">
+      <ul class="the-luoi the-luoi--cham">
         {tinhNang.map((x) => <li class="the"><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
       <figure class="minh-hoa minh-hoa--rong">
@@ -117,7 +117,7 @@ const baoMat = [
     <div class="khung">
       <h2 id="bao-mat">Riêng tư và an toàn</h2>
       <p class="muc__dan">Hạng sản phẩm C theo quy ước TsuMIND: chạy ngoại tuyến, không tài khoản. Chi tiết ở trang <a href="/bao-mat/">Bảo mật</a> và <a href="/bao-mat/kien-truc/">Kiến trúc bảo mật</a>.</p>
-      <ul class="the-luoi">
+      <ul class="the-luoi the-luoi--soc">
         {baoMat.map((x) => <li class="the"><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
     </div>

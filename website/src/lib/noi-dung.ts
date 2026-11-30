@@ -193,12 +193,19 @@ type GoiCatalog = { name: string; homepage?: string; replacedBy?: string | null;
 
 async function taiCatalog(ten: keyof typeof NGUON_CATALOG): Promise<GoiCatalog[]> {
   const url = NGUON_CATALOG[ten];
-  let res: Response;
-  try {
-    res = await fetch(url, { signal: AbortSignal.timeout(20000) });
-  } catch (e) {
-    throw new Error(`Cài bằng lệnh: không tải được catalog ${ten} (${url}): ${(e as Error).message}`);
+  // Thử lại có giới hạn (3 lần, nghỉ 1 s rồi 2 s) CHỈ cho lỗi mạng/5xx: 30/11/2026 đo được "fetch failed" thoáng qua
+  // 2/6 lần build cục bộ. Hết lượt vẫn ném lỗi như cũ - không bao giờ ra khối rỗng.
+  let res: Response | undefined;
+  for (let lan = 1; ; lan++) {
+    try {
+      res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+      if (res.status < 500 || lan === 3) break;
+    } catch (e) {
+      if (lan === 3) throw new Error(`Cài bằng lệnh: không tải được catalog ${ten} (${url}) sau ${lan} lần: ${(e as Error).message}`);
+    }
+    await new Promise((r) => setTimeout(r, 1000 * lan));
   }
+  if (!res) throw new Error(`Cài bằng lệnh: không tải được catalog ${ten} (${url})`);
   if (!res.ok) throw new Error(`Cài bằng lệnh: catalog ${ten} (${url}) trả HTTP ${res.status}`);
   const cat = await res.json() as { schema?: number; packages?: GoiCatalog[] };
   if (cat.schema !== 1 || !Array.isArray(cat.packages)) throw new Error(`Cài bằng lệnh: catalog ${ten} sai hợp đồng (schema ${cat.schema})`);
