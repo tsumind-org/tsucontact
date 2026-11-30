@@ -154,3 +154,9 @@ akb close + akb sync, báo điều phối qua SendMessage. Trả lời tôi bằ
 
 - 27/11/2026 - phiên tsudev CP4a: mở phiếu theo yêu cầu chủ dự án; đo mục 1; rải bản sao vào `logs/handover/` của mọi
   thư mục dự án có repo git; nhắn hai phiên đang chạy (`ubnd-c1`, `remove-hwp-hwpx-support`).
+
+### Kết quả tsucontact (30/11/2026, agent-tsucontact SES-20261130-1847-c27d)
+
+| Repo | Ngày | Phiên | Trước → sau (CS / Dependabot H+C / workflow đỏ / PR / issue) | PR | Còn lại + lý do |
+| --- | --- | --- | --- | --- | --- |
+| tsumind-org/tsucontact | 30/11/2026 | c27d | 4 / 0 / 0 / 0 / 0 → 4 / 0 / 0 / 0 / 0; secret 0; secret scanning + push protection + Dependabot alerts/updates + PVR bật | - | 4 cảnh báo Scorecard tư thế, KHÔNG dismiss: **CIIBestPractices** - hồ sơ 16836 còn `repo_url` `tsudev-org/tsucontact` ⇒ 👤 sửa thành `tsumind-org` trên bestpractices.dev (hồ sơ Edge `tsudev-bp` không còn trên máy); **CodeReview**/**BranchProtection** - một người bảo trì, bắt duyệt sẽ khoá PR (cấm thêm tài khoản agent làm người duyệt); **Fuzzing** - đã có Hypothesis nhưng Scorecard không nhận, cần harness atheris + job riêng (việc sau). 3 nhánh đã gộp (`chore/winget-tsucontact`, `docs/best-practices`, `docs/huy-hieu-best-practices`, PR #29-#31 MERGED, ahead 0): auto mode chặn agent xoá ⇒ 👤 |

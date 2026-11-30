@@ -18,3 +18,14 @@
 ## Kết quả xử lý
 
 - 25/11/2026 - tsudev-3e: mở phiếu.
+- 30/11/2026 - agent-tsucontact (SES-20261130-1847-c27d): **A + B XONG** (#52, #53, deploy `76eca204`). Mục 0: nguyên nhân 1, 3
+  KHÔNG có; **nguyên nhân 2 CÓ** - preload BVP 400 + Nunito 700 (latin + vietnamese), font dự phòng đo số cho BVP (số đo
+  toàn hệ) và Nunito (fontTools so Arial Bold: 97,1% / 104,1% / 36,4%). Bản build cục bộ cùng CSP, tải lạnh 150 ms/4 Mbps,
+  9-10 trang × 360/768/1366 × Sáng/Tối × 2 lượt: CLS lớn nhất **0,301 → 0,013**, 0 lỗi (tràn, ảnh vỡ, h1, tên truy cập,
+  console, HTTP); LCP trang chủ ~1,1 s (CPU ×4), JS 6 KB, Tab có viền focus, a11y axe 0 lỗi. Lỗi thêm: khổ 360-420 đầu trang
+  3 hàng (nút rớt) + vừa khít 320/320 px nên nhảy lúc tải ⇒ thu nút, dư 10-22 px (AKB LES-20261130-1948-9642).
+  B.1 nền `#EEF1F5` có từ v10.7.0; B.2 lưới chấm tĩnh đầu/chân trang (≤ 12%); B.3 nền thẻ theo thể loại CSS thuần
+  (giấy kẻ/lưới chấm/sọc chéo, ≤ 15%), không dải viền màu; icon chuyển động: không làm (thẻ không có icon). Build: tải
+  catalog `pkg` thử lại có giới hạn (fetch failed thoáng qua 2/6 lần).
+  **Còn**: production (đo sau deploy, máy đo chỉ có DejaVu) CLS 0-0,29 ngẫu nhiên ở lần vẽ đầu trước khi các nét 600/700
+  (không preload) tới - như tsucwico; cách tsucwico dùng `font-display: optional` cần 👤 chốt cho repo này.
