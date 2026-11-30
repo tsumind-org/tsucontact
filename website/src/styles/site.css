@@ -54,6 +54,24 @@ pre {
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
+/* Hoạ tiết tĩnh đầu/chân trang (phiếu UI2 B.2): lưới chấm --accent <= 12%, chỉ ở mép phải (đầu trang) và mép trái
+   (chân trang), mờ dần - cùng một nền, không dải màu khác, không chuyển động. */
+.dau-trang::before, .chan-trang::before {
+  content: ''; position: absolute; pointer-events: none; z-index: -1;
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 12%, transparent) 1.2px, transparent 1.6px);
+  background-size: 0.75rem 0.75rem;
+}
+.dau-trang { isolation: isolate; }
+.dau-trang::before {
+  inset: 0 0 0 auto; width: min(28rem, 60%);
+  -webkit-mask-image: linear-gradient(to left, #000, transparent); mask-image: linear-gradient(to left, #000, transparent);
+}
+.chan-trang { position: relative; isolation: isolate; }
+.chan-trang::before {
+  inset: 0 auto 0 0; width: min(30rem, 70%);
+  -webkit-mask-image: radial-gradient(farthest-side at 0 100%, #000 20%, transparent);
+  mask-image: radial-gradient(farthest-side at 0 100%, #000 20%, transparent);
+}
 .dau-trang__trong { display: flex; align-items: center; gap: 1rem; min-height: 3.75rem; flex-wrap: wrap; }
 .dau-trang nav { margin-left: 1rem; }
 .dau-trang__nut { display: flex; gap: 0.5rem; margin-left: auto; }
@@ -139,7 +157,25 @@ pre {
 
 /* Thẻ: nền bề mặt + viền hairline, bo --radius-lg; hover chỉ đổi viền và nền một bậc */
 .the-luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
-.the { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.2rem 1.25rem; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.the { position: relative; isolation: isolate; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.2rem 1.25rem; transition: border-color 0.15s ease, background-color 0.15s ease; }
+/* Nền thẻ theo thể loại (phiếu UI2 B.3): hoạ tiết hình học CSS thuần ở góc phải trên, mờ dần về phía chữ, nét --accent
+   trộn <= 14% - không dải viền màu, không quầng loang. Bước làm = giấy kẻ, tính năng = lưới chấm, bảo mật = sọc chéo. */
+.buoc .the::after, .the-luoi--cham .the::after, .the-luoi--soc .the::after {
+  content: ''; position: absolute; inset: 0 0 auto auto; width: 11rem; height: 8rem; z-index: -1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(farthest-side at 100% 0, #000 30%, transparent);
+  mask-image: radial-gradient(farthest-side at 100% 0, #000 30%, transparent);
+}
+.buoc .the::after {
+  background-image: linear-gradient(color-mix(in srgb, var(--accent) 15%, transparent) 1px, transparent 1px);
+  background-size: 100% 0.9rem;
+}
+.the-luoi--cham .the::after {
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 14%, transparent) 1.2px, transparent 1.6px);
+  background-size: 0.8rem 0.8rem;
+}
+.the-luoi--soc .the::after {
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 11%, transparent) 0 1.5px, transparent 1.5px 0.6rem);
+}
 .the:hover { border-color: var(--border-strong); background: var(--bg-subtle); }
 .the h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
 .the p { margin: 0; color: var(--text-secondary); font-size: 0.96rem; }
@@ -236,6 +272,13 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
   .goi__muc { grid-template-columns: 1fr; }
   /* Logo và hai nút cùng hàng; điều hướng xuống hàng dưới */
   .dau-trang nav { order: 3; flex-basis: 100%; margin-left: 0; padding-bottom: 0.5rem; }
+}
+/* Khổ 360-420: logo + hai nút vẫn vừa MỘT hàng (UI2 A: trước đây hai nút rớt xuống, đầu trang thành 3 hàng) */
+@media (max-width: 420px) {
+  .dau-trang__trong { gap: 0.5rem; }
+  .thuong-hieu { gap: 0.45rem; }
+  .dau-trang__nut { gap: 0.35rem; }
+  .dau-trang__nut .nut { padding: 0.5rem 0.8rem; }
 }
 
 /* Khối "Cài bằng lệnh" (phiếu 20261114-02) - nằm trên nút tải tệp */
