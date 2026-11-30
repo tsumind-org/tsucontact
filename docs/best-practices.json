@@ -6,23 +6,23 @@
   "criteria": {
     "description_good": [
       "Met",
-      "README.md (Vietnamese) and README.en.md describe what Tsu Contact does: convert CSV contact lists to vCard (.vcf) for phones, fully offline: https://github.com/tsudev-org/tsucontact/blob/main/README.en.md"
+      "README.md (Vietnamese) and README.en.md describe what Tsu Contact does: convert CSV contact lists to vCard (.vcf) for phones, fully offline: https://github.com/tsumind-org/tsucontact/blob/main/README.en.md"
     ],
     "interact": [
       "Met",
-      "README.en.md and CONTRIBUTING.md explain how to obtain the source and binaries, report bugs (issue forms), request features and contribute: https://github.com/tsudev-org/tsucontact/blob/main/CONTRIBUTING.md"
+      "README.en.md and CONTRIBUTING.md explain how to obtain the source and binaries, report bugs (issue forms), request features and contribute: https://github.com/tsumind-org/tsucontact/blob/main/CONTRIBUTING.md"
     ],
     "contribution": [
       "Met",
-      "CONTRIBUTING.md explains the pull request process: https://github.com/tsudev-org/tsucontact/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md explains the pull request process: https://github.com/tsumind-org/tsucontact/blob/main/CONTRIBUTING.md"
     ],
     "contribution_requirements": [
       "Met",
-      "CONTRIBUTING.md lists the requirements: tests for every change, ruff with zero warnings, pytest, Conventional Commits, hash-pinned Apache-2.0-compatible dependencies: https://github.com/tsudev-org/tsucontact/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md lists the requirements: tests for every change, ruff with zero warnings, pytest, Conventional Commits, hash-pinned Apache-2.0-compatible dependencies: https://github.com/tsumind-org/tsucontact/blob/main/CONTRIBUTING.md"
     ],
     "floss_license": [
       "Met",
-      "Apache-2.0: https://github.com/tsudev-org/tsucontact/blob/main/LICENSE"
+      "Apache-2.0: https://github.com/tsumind-org/tsucontact/blob/main/LICENSE"
     ],
     "floss_license_osi": [
       "Met",
@@ -30,15 +30,15 @@
     ],
     "license_location": [
       "Met",
-      "https://github.com/tsudev-org/tsucontact/blob/main/LICENSE"
+      "https://github.com/tsumind-org/tsucontact/blob/main/LICENSE"
     ],
     "documentation_basics": [
       "Met",
-      "README.en.md covers installation (winget, Scoop, installer), usage and verification; docs/ARCHITECTURE.md covers the design: https://github.com/tsudev-org/tsucontact/blob/main/docs/ARCHITECTURE.md"
+      "README.en.md covers installation (winget, Scoop, installer), usage and verification; docs/ARCHITECTURE.md covers the design: https://github.com/tsumind-org/tsucontact/blob/main/docs/ARCHITECTURE.md"
     ],
     "documentation_interface": [
       "Met",
-      "The program is a desktop GUI; README.en.md documents its inputs (CSV columns, encodings, delimiters) and output (vCard 3.0 file): https://github.com/tsudev-org/tsucontact/blob/main/README.en.md"
+      "The program is a desktop GUI; README.en.md documents its inputs (CSV columns, encodings, delimiters) and output (vCard 3.0 file): https://github.com/tsumind-org/tsucontact/blob/main/README.en.md"
     ],
     "sites_https": [
       "Met",
@@ -46,19 +46,19 @@
     ],
     "discussion": [
       "Met",
-      "GitHub Issues are public and searchable: https://github.com/tsudev-org/tsucontact/issues"
+      "GitHub Issues are public and searchable: https://github.com/tsumind-org/tsucontact/issues"
     ],
     "english": [
       "Met",
-      "English documentation and bug reports are accepted: https://github.com/tsudev-org/tsucontact/blob/main/README.en.md"
+      "English documentation and bug reports are accepted: https://github.com/tsumind-org/tsucontact/blob/main/README.en.md"
     ],
     "maintained": [
       "Met",
-      "Actively maintained: release 26.11.1601 on 16/11/2026 and regular commits: https://github.com/tsudev-org/tsucontact/commits/main"
+      "Actively maintained: release 26.11.1601 on 16/11/2026 and regular commits: https://github.com/tsumind-org/tsucontact/commits/main"
     ],
     "repo_public": [
       "Met",
-      "https://github.com/tsudev-org/tsucontact"
+      "https://github.com/tsumind-org/tsucontact"
     ],
     "repo_track": [
       "Met",
@@ -74,7 +74,7 @@
     ],
     "version_unique": [
       "Met",
-      "Each release has a unique version and git tag: https://github.com/tsudev-org/tsucontact/tags"
+      "Each release has a unique version and git tag: https://github.com/tsumind-org/tsucontact/tags"
     ],
     "version_semver": [
       "Met",
@@ -82,11 +82,11 @@
     ],
     "version_tags": [
       "Met",
-      "Every release is tagged (v26.8.2002, v26.11.1001, v26.11.1601): https://github.com/tsudev-org/tsucontact/tags"
+      "Every release is tagged (v26.8.2002, v26.11.1001, v26.11.1601): https://github.com/tsumind-org/tsucontact/tags"
     ],
     "release_notes": [
       "Met",
-      "CHANGELOG.md summarises every release in human-readable form: https://github.com/tsudev-org/tsucontact/blob/main/CHANGELOG.md"
+      "CHANGELOG.md summarises every release in human-readable form: https://github.com/tsumind-org/tsucontact/blob/main/CHANGELOG.md"
     ],
     "release_notes_vulns": [
       "N/A",
@@ -94,11 +94,11 @@
     ],
     "report_process": [
       "Met",
-      "Bug reports use GitHub Issues with an issue form: https://github.com/tsudev-org/tsucontact/issues/new/choose"
+      "Bug reports use GitHub Issues with an issue form: https://github.com/tsumind-org/tsucontact/issues/new/choose"
     ],
     "report_tracker": [
       "Met",
-      "GitHub Issues: https://github.com/tsudev-org/tsucontact/issues"
+      "GitHub Issues: https://github.com/tsumind-org/tsucontact/issues"
     ],
     "report_responses": [
       "Met",
@@ -110,15 +110,15 @@
     ],
     "report_archive": [
       "Met",
-      "GitHub Issues are public and searchable: https://github.com/tsudev-org/tsucontact/issues?q=is%3Aissue"
+      "GitHub Issues are public and searchable: https://github.com/tsumind-org/tsucontact/issues?q=is%3Aissue"
     ],
     "vulnerability_report_process": [
       "Met",
-      "SECURITY.md explains how to report vulnerabilities: https://github.com/tsudev-org/tsucontact/blob/main/SECURITY.md"
+      "SECURITY.md explains how to report vulnerabilities: https://github.com/tsumind-org/tsucontact/blob/main/SECURITY.md"
     ],
     "vulnerability_report_private": [
       "Met",
-      "GitHub private vulnerability reporting is enabled: https://github.com/tsudev-org/tsucontact/security/advisories/new"
+      "GitHub private vulnerability reporting is enabled: https://github.com/tsumind-org/tsucontact/security/advisories/new"
     ],
     "vulnerability_report_response": [
       "Met",
@@ -126,7 +126,7 @@
     ],
     "build": [
       "Met",
-      "scripts/build-win.ps1 builds the Windows executable with PyInstaller from tsucontact.spec; the release workflow runs it on GitHub Actions: https://github.com/tsudev-org/tsucontact/blob/main/.github/workflows/build-release-win.yml"
+      "scripts/build-win.ps1 builds the Windows executable with PyInstaller from tsucontact.spec; the release workflow runs it on GitHub Actions: https://github.com/tsumind-org/tsucontact/blob/main/.github/workflows/build-release-win.yml"
     ],
     "build_common_tools": [
       "Met",
@@ -138,7 +138,7 @@
     ],
     "test": [
       "Met",
-      "An automated pytest suite (53 test functions, Hypothesis property tests for the CSV parser and vCard writer) is in tests/: https://github.com/tsudev-org/tsucontact/tree/main/tests"
+      "An automated pytest suite (53 test functions, Hypothesis property tests for the CSV parser and vCard writer) is in tests/: https://github.com/tsumind-org/tsucontact/tree/main/tests"
     ],
     "test_invocation": [
       "Met",
@@ -146,27 +146,27 @@
     ],
     "test_most": [
       "Met",
-      "Tests cover CSV input handling (encodings, delimiters, size and field limits, CSV-injection-safe report), vCard generation, settings/i18n and the full GUI flow (tests/test_ui.py: load CSV, map columns, filter, export): https://github.com/tsudev-org/tsucontact/tree/main/tests"
+      "Tests cover CSV input handling (encodings, delimiters, size and field limits, CSV-injection-safe report), vCard generation, settings/i18n and the full GUI flow (tests/test_ui.py: load CSV, map columns, filter, export): https://github.com/tsumind-org/tsucontact/tree/main/tests"
     ],
     "test_continuous_integration": [
       "Met",
-      "GitHub Actions runs lint and tests on Linux and Windows for every push and pull request: https://github.com/tsudev-org/tsucontact/blob/main/.github/workflows/ci.yml"
+      "GitHub Actions runs lint and tests on Linux and Windows for every push and pull request: https://github.com/tsumind-org/tsucontact/blob/main/.github/workflows/ci.yml"
     ],
     "test_policy": [
       "Met",
-      "CONTRIBUTING.md requires tests for every new feature or bug fix: https://github.com/tsudev-org/tsucontact/blob/main/CONTRIBUTING.md"
+      "CONTRIBUTING.md requires tests for every new feature or bug fix: https://github.com/tsumind-org/tsucontact/blob/main/CONTRIBUTING.md"
     ],
     "tests_are_added": [
       "Met",
-      "Recent changes added tests together with the code, e.g. the input limits and settings validation listed in docs/ARCHITECTURE.md section 5: https://github.com/tsudev-org/tsucontact/blob/main/docs/ARCHITECTURE.md"
+      "Recent changes added tests together with the code, e.g. the input limits and settings validation listed in docs/ARCHITECTURE.md section 5: https://github.com/tsumind-org/tsucontact/blob/main/docs/ARCHITECTURE.md"
     ],
     "tests_documented_added": [
       "Met",
-      "The test policy is written in CONTRIBUTING.md: https://github.com/tsudev-org/tsucontact/blob/main/CONTRIBUTING.md"
+      "The test policy is written in CONTRIBUTING.md: https://github.com/tsumind-org/tsucontact/blob/main/CONTRIBUTING.md"
     ],
     "warnings": [
       "Met",
-      "ruff (pycodestyle, pyflakes, bugbear, bandit security rules, pyupgrade, isort, simplify) runs in CI: https://github.com/tsudev-org/tsucontact/blob/main/ruff.toml"
+      "ruff (pycodestyle, pyflakes, bugbear, bandit security rules, pyupgrade, isort, simplify) runs in CI: https://github.com/tsumind-org/tsucontact/blob/main/ruff.toml"
     ],
     "warnings_fixed": [
       "Met",
@@ -178,11 +178,11 @@
     ],
     "know_secure_design": [
       "Met",
-      "docs/ARCHITECTURE.md section 5 documents the threat model and defences: data only in RAM, no network code at all, defensive CSV parsing with size limits, CSV-injection-safe reports, strict settings validation: https://github.com/tsudev-org/tsucontact/blob/main/docs/ARCHITECTURE.md"
+      "docs/ARCHITECTURE.md section 5 documents the threat model and defences: data only in RAM, no network code at all, defensive CSV parsing with size limits, CSV-injection-safe reports, strict settings validation: https://github.com/tsumind-org/tsucontact/blob/main/docs/ARCHITECTURE.md"
     ],
     "know_common_errors": [
       "Met",
-      "The common errors for this kind of program and their mitigations are documented with the test that guards each (resource exhaustion, CSV/formula injection, vCard field injection, leftover personal data on disk, tampered settings): https://github.com/tsudev-org/tsucontact/blob/main/docs/ARCHITECTURE.md"
+      "The common errors for this kind of program and their mitigations are documented with the test that guards each (resource exhaustion, CSV/formula injection, vCard field injection, leftover personal data on disk, tampered settings): https://github.com/tsumind-org/tsucontact/blob/main/docs/ARCHITECTURE.md"
     ],
     "crypto_published": [
       "N/A",
@@ -238,7 +238,7 @@
     ],
     "no_leaked_credentials": [
       "Met",
-      "gitleaks scans every push and pull request in CI: https://github.com/tsudev-org/tsucontact/blob/main/.github/workflows/ci.yml"
+      "gitleaks scans every push and pull request in CI: https://github.com/tsumind-org/tsucontact/blob/main/.github/workflows/ci.yml"
     ],
     "static_analysis": [
       "Met",
@@ -258,7 +258,7 @@
     ],
     "dynamic_analysis": [
       "Met",
-      "Hypothesis property-based tests feed thousands of random inputs to the CSV parser and vCard writer in CI: https://github.com/tsudev-org/tsucontact/tree/main/tests"
+      "Hypothesis property-based tests feed thousands of random inputs to the CSV parser and vCard writer in CI: https://github.com/tsumind-org/tsucontact/tree/main/tests"
     ],
     "dynamic_analysis_unsafe": [
       "N/A",

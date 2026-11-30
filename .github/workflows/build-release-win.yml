@@ -1,6 +1,6 @@
 # Đẩy tag `v<APP_VERSION>` -> build bộ cài .exe + zip portable trên Windows, sinh SBOM, ký chứng thực nguồn gốc bản build
 # (SLSA build provenance, miễn phí với repo public), đính .exe + SBOM + SHA256SUMS vào Release.
-# Người tải kiểm: gh attestation verify <file>.exe --repo tsudev-org/tsucontact
+# Người tải kiểm: gh attestation verify <file>.exe --repo tsumind-org/tsucontact
 # SHA256SUMS.txt cũng được ký (Sigstore), bundle đính kèm: SHA256SUMS.txt.sigstore.json
 name: Build & Release (Windows)
 
@@ -67,7 +67,7 @@ jobs:
         run: .\scripts\build-win.ps1 -SkipDeps -SkipTests
 
       # Ký Sigstore (keyless, OIDC của workflow) cho .exe, SBOM VÀ SHA256SUMS.txt: SHA256SUMS có chữ ký, kiểm được bằng
-      # gh attestation verify SHA256SUMS.txt --repo tsudev-org/tsucontact (phiếu 20261115-01 mục 2.1).
+      # gh attestation verify SHA256SUMS.txt --repo tsumind-org/tsucontact (phiếu 20261115-01 mục 2.1).
       - name: Chứng thực nguồn gốc bản build + ký SHA256SUMS
         id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -107,8 +107,8 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: write
-    # tsudev-org/.github @ 8a393eb (feat(ci): workflow dung chung quet VirusTotal, #4)
-    uses: tsudev-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d
+    # tsumind-org/.github @ 8a393eb (feat(ci): workflow dung chung quet VirusTotal, #4)
+    uses: tsumind-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d
     with:
       tag: ${{ github.ref_name }}
       patterns: "tsucontact_*.exe tsucontact_*.zip"
