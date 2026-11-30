@@ -1,0 +1,88 @@
+{
+  "$comment": "Nguồn dữ liệu trang /security/ của website TsuContact (phiếu 20261125-SEC2). Chỉ ghi số đo THẬT: mỗi mục 'bang_chung' có liên kết tới trang kết quả do bên thứ ba lưu trữ + ngày đo (YYYY-MM-DD). Không có liên kết kiểm chứng => đưa vào 'chua_co' kèm lý do. website/src/lib/tin-cay.ts dừng build khi thiếu trường, liên kết trỏ về chính website, hoặc ngày đo cũ hơn 120 ngày so với 'cap_nhat'.",
+  "cap_nhat": "2026-11-30",
+  "bang_chung": [
+    {
+      "ma": "E5",
+      "ten": "SSL Labs (Qualys)",
+      "ket_qua": "A+ trên cả 4 địa chỉ IPv4/IPv6",
+      "lien_ket": "https://www.ssllabs.com/ssltest/analyze.html?d=contact.tsudev.com&hideResults=on",
+      "ngay_do": "2026-11-30",
+      "ghi_chu": "Kiểm cấu hình TLS của website; bấm liên kết để chạy lại (không công khai lên bảng xếp hạng)."
+    },
+    {
+      "ma": "E6",
+      "ten": "Mozilla HTTP Observatory",
+      "ket_qua": "A+ (140 điểm, đạt 12/12 bài kiểm tra)",
+      "lien_ket": "https://developer.mozilla.org/en-US/observatory/analyze?host=contact.tsudev.com",
+      "ngay_do": "2026-11-30",
+      "ghi_chu": "Kiểm header bảo mật: CSP chặt (không script nội tuyến), HSTS có preload, X-Content-Type-Options, Referrer-Policy, chống nhúng khung."
+    },
+    {
+      "ma": "E7",
+      "ten": "HSTS preload (tên miền gốc tsudev.com)",
+      "ket_qua": "Đã có trong danh sách preload của trình duyệt (preloaded), phủ mọi tên miền con",
+      "lien_ket": "https://hstspreload.org/?domain=tsudev.com",
+      "ngay_do": "2026-11-30",
+      "ghi_chu": "Trình duyệt chỉ mở website qua HTTPS, kể cả lần truy cập đầu tiên."
+    },
+    {
+      "ma": "E1",
+      "ten": "OpenSSF Best Practices",
+      "ket_qua": "Passing (100%)",
+      "lien_ket": "https://www.bestpractices.dev/projects/16836",
+      "ngay_do": "2026-11-30",
+      "ghi_chu": "Hồ sơ tự khai của dự án, mỗi tiêu chí Met kèm liên kết bằng chứng (docs/best-practices.json trong repo)."
+    },
+    {
+      "ma": "E2",
+      "ten": "OpenSSF Scorecard",
+      "ket_qua": "7.3/10",
+      "lien_ket": "https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsucontact",
+      "ngay_do": "2026-11-30",
+      "ghi_chu": "Chấm tự động thực hành bảo mật của repo. Điểm thấp, ghi đúng: Code-Review 0 và Contributors 0 (một người bảo trì, không có người duyệt thứ hai), Fuzzing 0 (chưa có fuzz), CII-Best-Practices 0 (hồ sơ Best Practices còn ghi địa chỉ repo cũ trước khi đổi tên tổ chức, đang cập nhật), Branch-Protection 4, Signed-Releases 4."
+    },
+    {
+      "ma": "E3",
+      "ten": "Bản phát hành 26.11.2201: SHA-256 ký Sigstore và chứng thực nguồn gốc build",
+      "ket_qua": "Có SHA256SUMS.txt kèm chữ ký Sigstore (.sigstore.json), chứng thực build của GitHub Actions và SBOM CycloneDX",
+      "lien_ket": "https://github.com/tsumind-org/tsucontact/releases/tag/v26.11.2201",
+      "ngay_do": "2026-11-30",
+      "ghi_chu": "Cách tự kiểm ở mục \"Tự kiểm bản tải về\" bên dưới."
+    },
+    {
+      "ma": "E3",
+      "ten": "VirusTotal - bộ cài 26.11.2201 (setup.exe)",
+      "ket_qua": "0/74 engine gắn cờ",
+      "lien_ket": "https://www.virustotal.com/gui/file/60bb7d1d6c5033361917df9619c45e6d09d4204f5fa0e55f968bcc6bea791823",
+      "ngay_do": "2026-11-22"
+    },
+    {
+      "ma": "E3",
+      "ten": "VirusTotal - bản portable 26.11.2201 (zip)",
+      "ket_qua": "0/74 engine gắn cờ",
+      "lien_ket": "https://www.virustotal.com/gui/file/be44286a4e4e2f70d9ee86beee5dd098e7cd311c9c311a00e7f72e7c5798678d",
+      "ngay_do": "2026-11-22"
+    },
+    {
+      "ma": "E10",
+      "ten": "Báo lỗ hổng riêng tư trên GitHub",
+      "ket_qua": "Đang bật; có chính sách SECURITY.md",
+      "lien_ket": "https://github.com/tsumind-org/tsucontact/security",
+      "ngay_do": "2026-11-30"
+    }
+  ],
+  "chua_co": [
+    {
+      "ma": "E8",
+      "ten": "Chữ ký số Authenticode cho bản Windows",
+      "ly_do": "Chưa có: đơn SignPath Foundation (ký mã miễn phí cho dự án mã nguồn mở) tạm hoãn vì dự án chưa đạt các ngưỡng xét duyệt (lượt sao, người đóng góp), và không mua chứng thư thương mại; Windows SmartScreen có thể cảnh báo lần chạy đầu. Thay vào đó mỗi bản có SHA-256 ký Sigstore và chứng thực nguồn gốc build.",
+      "lien_ket": "https://github.com/tsumind-org/tsucontact/blob/main/docs/CODE_SIGNING_POLICY.md"
+    },
+    {
+      "ma": "E9",
+      "ten": "Tín nhiệm mạng / Thông báo Bộ Công Thương",
+      "ly_do": "Chưa có cho website này. Website không bán hàng, không thanh toán nên không thuộc diện thông báo Bộ Công Thương."
+    }
+  ]
+}
