@@ -5,9 +5,11 @@
    Chế độ màu do public/theme.js đặt vào data-theme; CSS không hỏi hệ điều hành. */
 
 :root {
-  --font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-family: 'Be Vietnam Pro', 'Be Vietnam Pro Fallback', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --khung: 72rem;
 }
+/* Cùng font tiêu đề Nunito của products.css, chỉ chèn bậc dự phòng đo số (fonts.css) trước chuỗi font chữ thân (phiếu UI2). */
+:root[data-product="contact"] { --font-display: 'Nunito', 'Nunito Fallback', var(--font-family); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 5rem; background: var(--bg-base); }
