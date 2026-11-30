@@ -3,6 +3,7 @@
 // không cần tải lại; data-theme có ngay từ khung hình đầu (không nháy màu); theme-color theo chế độ; localStorage bị
 // chặn không làm hỏng trang; radiogroup (ARIA, phím mũi tên) ở chân trang; không lỗi CSP/console.
 // Chạy sau `npm run build`: `npm run check:theme`.
+import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { moMayChu } from './may-chu-tinh.mjs';
 
@@ -10,8 +11,12 @@ const { base, dong } = await moMayChu();
 const browser = await chromium.launch();
 const loi = [];
 const ky = (dk, mo) => { if (!dk) loi.push(mo); };
-const NEN = { light: '#fafafa', dark: '#0a0a0a' };
-const NEN_RGB = { light: 'rgb(250, 250, 250)', dark: 'rgb(10, 10, 10)' };
+// Màu nền lấy thẳng từ token của bộ quy ước (không chép tay: v10.7.0 đổi nền Sáng #FAFAFA -> #EEF1F5 làm lệch theme.js).
+const tokenCss = readFileSync(new URL('../../.standards/tokens/tokens.css', import.meta.url), 'utf8');
+const nenCua = (t) => tokenCss.match(new RegExp(`\\[data-theme="${t}"\\]\\s*\\{[^}]*?--bg-base:\\s*(#[0-9a-fA-F]{6})`))[1].toLowerCase();
+const NEN = { light: nenCua('light'), dark: nenCua('dark') };
+const rgb = (h) => `rgb(${parseInt(h.slice(1, 3), 16)}, ${parseInt(h.slice(3, 5), 16)}, ${parseInt(h.slice(5, 7), 16)})`;
+const NEN_RGB = { light: rgb(NEN.light), dark: rgb(NEN.dark) };
 const NUT = (c) => `#giao-dien [data-chon-giao-dien="${c}"]`;
 
 async function trang(context, theoDoi = true) {
@@ -25,7 +30,7 @@ async function trang(context, theoDoi = true) {
 const trangThai = (page) => page.evaluate(() => ({
   theme: document.documentElement.dataset.theme,
   chon: document.documentElement.dataset.themeChon,
-  luu: (() => { try { return localStorage.getItem('tsudev-theme'); } catch { return 'LOI'; } })(),
+  luu: (() => { try { return localStorage.getItem('tsudev-theme'); } catch { return 'LOI'; } })(), // TMNC-EXCEPTION: khoá giao diện chung toàn hệ
   mau: [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.content),
   nen: getComputedStyle(document.body).backgroundColor,
   checked: [...document.querySelectorAll('[data-chon-giao-dien]')].filter((b) => b.getAttribute('aria-checked') === 'true').map((b) => b.dataset.chonGiaoDien),
@@ -91,7 +96,7 @@ for (const scheme of ['light', 'dark']) {
 // 4. Giá trị cũ "warm" -> Sáng; giá trị lạ -> Hệ thống (máy đang tối)
 for (const [cu, mongDoi, chon] of [['warm', 'light', 'light'], ['"><img src=x>', 'dark', 'system']]) {
   const ctx = await browser.newContext({ colorScheme: 'dark' });
-  await ctx.addInitScript((v) => localStorage.setItem('tsudev-theme', v), cu);
+  await ctx.addInitScript((v) => localStorage.setItem('tsudev-theme', v), cu); // TMNC-EXCEPTION: khoá giao diện chung toàn hệ
   const page = await trang(ctx);
   await page.goto(base + '/');
   const s = await trangThai(page);

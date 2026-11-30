@@ -1,4 +1,4 @@
-﻿# build-win.ps1 - Gói bản phát hành Windows x64 cho Tsu Contact.
+﻿# build-win.ps1 - Gói bản phát hành Windows x64 cho TsuContact.
 # LƯU Ý: file này PHẢI lưu ở UTF-8 CÓ BOM - Windows PowerShell 5.1 đọc .ps1 không BOM
 # theo bảng mã ANSI, làm hỏng chữ tiếng Việt và gây lỗi cú pháp khi chạy.
 # Chạy từ thư mục gốc repo:  powershell -ExecutionPolicy Bypass -File scripts\build-win.ps1
@@ -89,7 +89,10 @@ if ($doSign) { Write-Step 'Ký số tsucontact.exe'; Invoke-Sign (Join-Path $app
 $appVersion = (& $Python -c "from src.app_info import APP_VERSION; print(APP_VERSION)").Trim()
 $portableName = (& $Python -c "from src.app_info import PORTABLE_BASENAME; print(PORTABLE_BASENAME)").Trim()
 Write-Step "Bộ cài: $releaseName.exe"
-& $Iscc /Qp "/DAppVersion=$appVersion" "/DSourceDir=$appDir" "/DOutputBase=$releaseName" "/O$releaseDir" (Join-Path $repoRoot 'packaging\inno\tsucontact.iss')
+# Tên hiển thị + URL: nguồn duy nhất src/app_info.py (TM7 B9 - đổi tên miền chỉ sửa một dòng DOMAIN_ROOT).
+$innoInfo = (& $Python -c "import json; from src import app_info as a; print(json.dumps({'Publisher': a.PUBLISHER_DISPLAY, 'PublisherUrl': a.ECOSYSTEM_URL, 'SupportUrl': a.SUPPORT_URL, 'UpdatesUrl': a.REPO_URL + '/releases', 'Copyright': a.COPYRIGHT}))") | ConvertFrom-Json
+$innoDefs = @($innoInfo.PSObject.Properties | ForEach-Object { "/D$($_.Name)=$($_.Value)" })
+& $Iscc /Qp "/DAppVersion=$appVersion" "/DSourceDir=$appDir" "/DOutputBase=$releaseName" @innoDefs "/O$releaseDir" (Join-Path $repoRoot 'packaging\inno\tsucontact.iss')
 Invoke-Checked 'Inno Setup'
 $final = Join-Path $releaseDir "$releaseName.exe"
 if ($doSign) { Write-Step 'Ký số bộ cài'; Invoke-Sign $final }

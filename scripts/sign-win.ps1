@@ -42,7 +42,7 @@ Set-Location $repoRoot
 
 function Write-Step($msg) { Write-Host "==> $msg" -ForegroundColor Cyan }
 
-$SELF_SIGNED_SUBJECT = 'CN=tsudev (self-signed, khong danh cho phat hanh cong khai)'
+$SELF_SIGNED_SUBJECT = 'CN=tsumind (self-signed, khong danh cho phat hanh cong khai)'
 
 # --- 1. Xác định file cần ký ---
 if (-not $Path) {
@@ -81,7 +81,7 @@ if ($PfxPath) {
     if ($TrustLocally) {
         Write-Step 'Cài chứng thư vào Cert:\CurrentUser\Root (chỉ có tác dụng trên máy này)'
         Write-Host '  Windows sẽ hỏi xác nhận cài chứng thư gốc - bấm Yes thì mới có hiệu lực.' -ForegroundColor Yellow
-        $exported = Join-Path $env:TEMP 'tsudev-selfsigned.cer'
+        $exported = Join-Path $env:TEMP 'tsumind-selfsigned.cer'
         Export-Certificate -Cert $cert -FilePath $exported | Out-Null
         Import-Certificate -FilePath $exported -CertStoreLocation Cert:\CurrentUser\Root | Out-Null
         Remove-Item $exported -Force

@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Hộp thoại Giới thiệu - ECOSYSTEM_IDENTITY mục 2.3: dấu hiệu, tên, phiên bản, liên kết tsudev.com."""
+"""Hộp thoại Giới thiệu - ECOSYSTEM_IDENTITY mục 2.3 + 4.4.
+
+Dấu hiệu, tên, phiên bản, liên kết trang chủ hệ sinh thái (ECOSYSTEM_URL)."""
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, QUrl
@@ -65,6 +67,14 @@ class AboutDialog(QDialog):
 
         # Ủng hộ: chỉ mở trang web (quyết định 20261112-02 mục 2), kèm câu tự nguyện.
         root.addWidget(label(tr('about.donateNote'), 'muted', wrap=True))
+        # Khối "Thuộc hệ sinh thái TsuMIND" (ECOSYSTEM_IDENTITY mục 4.4): logo ngang cao 32px, bản theo nền.
+        variant = '-light' if t.theme == 'light' else ''
+        eco = QPixmap(resourcePath(f'assets/brand/tsumind/tsumind-logo-horizontal{variant}-240w.png'))
+        if not eco.isNull():
+            ecoLogo = QLabel()
+            ecoLogo.setPixmap(eco.scaledToHeight(32, Qt.TransformationMode.SmoothTransformation))
+            ecoLogo.setAccessibleName('TsuMIND')
+            root.addWidget(ecoLogo)
         root.addWidget(label(COPYRIGHT, 'muted'))
         footer = QHBoxLayout()
         donate = button(tr('about.donate'))

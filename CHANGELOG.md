@@ -1,7 +1,17 @@
-# CHANGELOG - Tsu Contact (tên cũ: tsudev-contact)
+# CHANGELOG - TsuContact (tên cũ: Tsu Contact, tsudev-contact)
 
 Mỗi bản phát hành 1 dòng, định dạng: `{version} - {DD/MM/YYYY} - nội dung thay đổi`.
 Quy ước đặt tên bản phát hành: `.standards/docs/VERSIONING.md` mục 2.
+
+## Chưa phát hành
+
+- **TsuDEV đổi tên thành TsuMIND** (phiếu TM7): tên sản phẩm viết liền **TsuContact** (cửa sổ, Giới thiệu, bộ cài, lối
+  tắt Start Menu); hộp Giới thiệu và chân trang website có khối "Thuộc hệ sinh thái TsuMIND" với logo mới; bản quyền
+  `© TsuMIND`. Cài đặt của bạn giữ nguyên (thư mục `%LOCALAPPDATA%\tsucontact` không đổi). Bộ cài bản mới tự xoá lối
+  tắt tên cũ "Tsu Contact" và giữ thư mục cài cũ khi nâng cấp.
+- Mã nguồn chuyển sang `github.com/tsumind-org/tsucontact` (link cũ tự chuyển hướng). Kiểm chứng thực bản đến
+  26.11.2201 vẫn dùng `--repo tsudev-org/tsucontact` (README mục Kiểm chứng).
+- Website: màu nền chế độ Sáng theo bộ quy ước v10.7.0 (`#EEF1F5`), `theme-color` khớp nền.
 
 ## 26.11.2201 - 22/11/2026
 

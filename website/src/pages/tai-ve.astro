@@ -8,7 +8,7 @@ const mb = (b: number) => `${(b / 1024 / 1024).toFixed(1).replace('.', ',')} MB`
 const goi = ban?.goi ?? [];
 const vd = (goi.find((g) => g.ten.endsWith('.exe')) ?? goi[0])?.ten ?? 'tsucontact_<phiên bản>_windows-x64-setup.exe';
 ---
-<Trang tieuDe="Tải về" moTa="Tải Tsu Contact cho Windows 10/11: bộ cài không cần quyền quản trị hoặc bản zip chạy ngay, kèm mã SHA-256, SBOM và cách kiểm chứng nguồn gốc bản build." duongDan="/tai-ve/">
+<Trang tieuDe="Tải về" moTa="Tải TsuContact cho Windows 10/11: bộ cài không cần quyền quản trị hoặc bản zip chạy ngay, kèm mã SHA-256, SBOM và cách kiểm chứng nguồn gốc bản build." duongDan="/tai-ve/">
   <div class="khung tai-lieu">
     <nav class="tai-lieu__menu" aria-label="Tải về">
       <p>Tải về</p>
@@ -23,12 +23,12 @@ const vd = (goi.find((g) => g.ten.endsWith('.exe')) ?? goi[0])?.ten ?? 'tsuconta
     <article class="van-ban">
       {ban ? (
         <>
-          <h1>Tải Tsu Contact {ban.phienBan}</h1>
+          <h1>Tải TsuContact {ban.phienBan}</h1>
           <p>Phát hành ngày {ban.ngay}. Tệp được GitHub Actions build từ mã nguồn công khai; trang này chỉ dẫn tới <a href={ban.url} target="_blank" rel="noopener noreferrer">trang phát hành trên GitHub</a>, không lưu bản sao.</p>
         </>
       ) : (
         <>
-          <h1>Tải Tsu Contact</h1>
+          <h1>Tải TsuContact</h1>
           <div class="chu-y">
             <p><strong>Phiên bản mới đang được chuẩn bị.</strong> Khi có, tệp tải kèm mã SHA-256 sẽ hiện ngay tại đây và ở <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">trang phát hành trên GitHub</a>.</p>
           </div>
@@ -66,7 +66,7 @@ const vd = (goi.find((g) => g.ten.endsWith('.exe')) ?? goi[0])?.ten ?? 'tsuconta
       <pre tabindex="0"><code>gh attestation verify .\{vd} --repo {REPO}</code></pre>
       <p>Cách bản phát hành được dựng, ký và duyệt: <a href="/code-signing-policy/" lang="en">Code signing policy</a>.</p>
       <div class="chu-y">
-        <p><strong>Chỉ tải từ trang này hoặc từ <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">github.com/{REPO}</a>.</strong> Mọi nơi khác tự xưng "bản chính thức" đều không liên quan tới tsudev.</p>
+        <p><strong>Chỉ tải từ trang này hoặc từ <a href={`${REPO_URL}/releases`} target="_blank" rel="noopener noreferrer">github.com/{REPO}</a>.</strong> Mọi nơi khác tự xưng "bản chính thức" đều không liên quan tới TsuMIND.</p>
       </div>
 
       <h2 id="chay">Chạy lần đầu</h2>
@@ -77,7 +77,7 @@ const vd = (goi.find((g) => g.ten.endsWith('.exe')) ?? goi[0])?.ten ?? 'tsuconta
 
       <h2 id="cap-nhat">Cập nhật, gỡ bỏ</h2>
       <p>Ứng dụng không tự kết nối mạng nên không tự cập nhật. Cài qua Scoop thì <code>scoop update *</code> lấy bản mới; tải tay thì chạy bộ cài bản mới (tự thay bản cũ) hoặc giải nén bản zip mới đè lên thư mục cũ. Theo dõi repo trên GitHub (<em>Watch</em>, chọn <em>Releases</em>) để được báo khi có bản mới.</p>
-      <p>Gỡ bỏ: bản cài thì vào <em>Cài đặt → Ứng dụng</em>, chọn Tsu Contact, <em>Gỡ cài đặt</em>; bản zip thì xóa thư mục đã giải nén. Lựa chọn giao diện nằm ở <code>%LOCALAPPDATA%\tsucontact</code>, xóa thư mục này nếu muốn sạch hẳn. Ứng dụng không ghi gì vào Registry; bộ cài chỉ ghi mục gỡ cài đặt chuẩn của Windows.</p>
+      <p>Gỡ bỏ: bản cài thì vào <em>Cài đặt → Ứng dụng</em>, chọn TsuContact, <em>Gỡ cài đặt</em>; bản zip thì xóa thư mục đã giải nén. Lựa chọn giao diện nằm ở <code>%LOCALAPPDATA%\tsucontact</code>, xóa thư mục này nếu muốn sạch hẳn. Ứng dụng không ghi gì vào Registry; bộ cài chỉ ghi mục gỡ cài đặt chuẩn của Windows.</p>
     </article>
   </div>
 </Trang>

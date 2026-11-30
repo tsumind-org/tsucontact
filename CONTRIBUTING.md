@@ -1,8 +1,8 @@
-# Đóng góp cho Tsu Contact
+# Đóng góp cho TsuContact
 
 _English summary below._
 
-Cảm ơn bạn quan tâm. Tsu Contact là công cụ ngoại tuyến chuyển danh bạ CSV sang vCard (.vcf).
+Cảm ơn bạn quan tâm. TsuContact là công cụ ngoại tuyến chuyển danh bạ CSV sang vCard (.vcf).
 
 ## Báo lỗi, đề xuất
 

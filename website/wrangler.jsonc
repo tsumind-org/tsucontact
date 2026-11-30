@@ -1,7 +1,7 @@
-// contact.tsudev.com: Cloudflare Workers Static Assets (gói miễn phí), chỉ phục vụ tệp tĩnh trong dist/ - không có mã
+// Trang sản phẩm TsuContact: Cloudflare Workers Static Assets (gói miễn phí), chỉ phục vụ tệp tĩnh trong dist/ - không có mã
 // Worker nào chạy. Chọn Workers thay vì Pages vì Custom Domain của Workers tự tạo bản ghi DNS + chứng chỉ trong zone
-// tsudev.com cùng tài khoản (Pages cần thêm CNAME bằng tay, phiên `wrangler login` không có quyền ghi DNS).
-// public/_headers vẫn áp dụng như trên Pages. Cùng khung với files.tsudev.com, trafficmonitor.tsudev.com.
+// tên miền gốc hệ sinh thái cùng tài khoản (Pages cần thêm CNAME bằng tay, phiên `wrangler login` không có quyền ghi DNS).
+// public/_headers vẫn áp dụng như trên Pages. Cùng khung với trang TsuFiles, TsuTramon.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tsucontact",

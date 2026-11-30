@@ -3,7 +3,7 @@
 
 STRINGS = {
     'app.tagline': 'Convert CSV contacts to vCard',
-    'app.windowTitle': 'Tsu Contact - Convert CSV contacts to vCard',
+    'app.windowTitle': 'TsuContact - Convert CSV contacts to vCard',
     'common.cancel': 'Cancel',
     'common.close': 'Close',
     'common.ok': 'OK',
@@ -143,8 +143,8 @@ STRINGS = {
     'about.version': 'Version {version}',
     'about.description': 'Converts contacts from a CSV file to vCard (.vcf) for importing into a phone. Everything runs on your computer; the app never connects to the Internet.',
     'about.product': 'Product page',
-    'about.ecosystem': 'A tsudev product',
+    'about.ecosystem': 'Part of the TsuMIND ecosystem (formerly TsuDEV)',  # TMNC-EXCEPTION: transition wording, ECOSYSTEM_IDENTITY 4.4
     'about.source': 'Source code',
-    'about.donate': 'Support TsuDEV',
-    'about.donateNote': 'Support is voluntary, goes 100% to the developer and unlocks no features. The button opens tsudev.com/ung-ho in your browser.',
+    'about.donate': 'Support TsuMIND',
+    'about.donateNote': 'Support is voluntary, goes 100% to the developer and unlocks no features. The button opens the ecosystem support page in your browser.',
 }

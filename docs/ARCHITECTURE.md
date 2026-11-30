@@ -1,4 +1,4 @@
-# ARCHITECTURE.md - Kiến trúc Tsu Contact
+# ARCHITECTURE.md - Kiến trúc TsuContact
 
 > Ghi một lần, các phiên sau tham chiếu file này thay vì đọc lại mã nguồn.
 > Quy ước chung: `.standards/AGENTS.md`. Lịch sử bản tkinter (<= 26.8.2002): git log trước PR #10.

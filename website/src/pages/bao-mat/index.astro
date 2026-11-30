@@ -3,7 +3,7 @@ import TaiLieu from '../../components/TaiLieu.astro';
 import { REPO_URL, renderMd } from '../../lib/noi-dung';
 const { html } = renderMd('SECURITY.md');
 ---
-<TaiLieu tieuDe="Bảo mật" moTa="Chính sách bảo mật của Tsu Contact: cách báo cáo lỗ hổng riêng tư, cam kết thời gian phản hồi, phạm vi và cách tự kiểm chứng bản tải về." duongDan="/bao-mat/" html={html} nguon="SECURITY.md">
+<TaiLieu tieuDe="Bảo mật" moTa="Chính sách bảo mật của TsuContact: cách báo cáo lỗ hổng riêng tư, cam kết thời gian phản hồi, phạm vi và cách tự kiểm chứng bản tải về." duongDan="/bao-mat/" html={html} nguon="SECURITY.md">
   <h2 id="tu-kiem-tra">Tự kiểm tra</h2>
   <ul>
     <li>Kiểm mã SHA-256 và chứng thực nguồn gốc của tệp trước khi chạy: xem trang <a href="/tai-ve/#kiem-tra">Tải về</a>.</li>

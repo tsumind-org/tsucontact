@@ -83,7 +83,7 @@ def test_ngon_ngu_theo_he_thong_muc_1_4(system, expected):
 
 
 def test_bang_mau_den_tim_dat_tuong_phan():
-    # Lớp bản sắc products/contact.json (tsudev-standards v5.0.0) phải được áp lên lớp nền chung, và các cặp
+    # Lớp bản sắc products/contact.json (tsumind-standards v5.0.0) phải được áp lên lớp nền chung, và các cặp
     # chữ/nền đạt WCAG AA ở cả hai chế độ
     import json
 
@@ -124,7 +124,7 @@ def test_bang_mau_den_tim_dat_tuong_phan():
 
 def test_xoa_csdl_tam_cua_ban_cu(tmp_path, monkeypatch):
     monkeypatch.setattr(settingsModule.tempfile, 'gettempdir', lambda: str(tmp_path))
-    legacy = tmp_path / 'tsudev-contact'
+    legacy = tmp_path / settingsModule.LEGACY_DIRNAME
     legacy.mkdir()
     (legacy / 'contacts_data.db').write_bytes(b'PII')
     (legacy / 'khac.txt').write_text('giữ lại', encoding='utf-8')
@@ -169,7 +169,7 @@ def test_dinh_dang_so_theo_ngon_ngu():
 
 
 def test_di_tru_thu_muc_cau_hinh_ten_cu(tmp_path):
-    old = tmp_path / 'tsudev-contact'
+    old = tmp_path / settingsModule.LEGACY_DIRNAME
     old.mkdir()
     (old / 'settings.json').write_text('{"theme": "light"}', encoding='utf-8')
     assert settingsModule.migrateLegacyConfig(str(tmp_path)) is True
@@ -181,7 +181,7 @@ def test_di_tru_thu_muc_cau_hinh_ten_cu(tmp_path):
 
 
 def test_di_tru_khong_ghi_de_thu_muc_moi(tmp_path):
-    (tmp_path / 'tsudev-contact').mkdir()
+    (tmp_path / settingsModule.LEGACY_DIRNAME).mkdir()
     (tmp_path / 'tsucontact').mkdir()
     assert settingsModule.migrateLegacyConfig(str(tmp_path)) is False
-    assert (tmp_path / 'tsudev-contact').exists()
+    assert (tmp_path / settingsModule.LEGACY_DIRNAME).exists()

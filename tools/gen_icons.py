@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Sinh bộ icon desktop của Tsu Contact từ dấu hiệu thu gọn tsudev.
+"""Sinh bộ icon desktop của TsuContact từ dấu hiệu thu gọn của sản phẩm.
 
-Nguồn: assets/brand/app/icon-512.png - logo SẢN PHẨM Tsu Contact (chủ dự án giao
+Nguồn: assets/brand/app/icon-512.png - logo SẢN PHẨM TsuContact (chủ dự án giao
 13/11/2026), bản vuông bo góc do website/scripts/brand-assets.mjs sinh từ ảnh gốc DUY NHẤT
 assets/brand/source/logo-contact.png. Đổi logo: thay ảnh gốc, chạy brand-assets.mjs, rồi chạy
 script này. (Trước 13/11 nguồn là con cú dùng chung, ghim SHA-256; ghim đó bỏ vì CI đã chạy
 `brand-assets.mjs --check` để bắt mọi lệch giữa ảnh gốc và bản sinh.)
-Đối chiếu SHA-256 ở BRAND_SHA256 bên dưới; lệch nghĩa là nguồn đã đổi, lấy lại từ repo tsudev.
+Đối chiếu SHA-256 ở BRAND_SHA256 bên dưới; lệch nghĩa là nguồn đã đổi, lấy lại từ repo tsumind.
 
 Chạy: python tools/gen_icons.py   (cần Pillow)
 Quy tắc: .standards/docs/BRAND_ASSETS.md mục 7 - .ico nhiều lớp 16..256, nội suy LANCZOS, giữ alpha.

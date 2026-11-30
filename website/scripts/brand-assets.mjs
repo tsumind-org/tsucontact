@@ -36,7 +36,7 @@ const require = createRequire(path.join(WEB, 'package.json'));
 const sharp = require('sharp');
 
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/brand/brand.json'), 'utf8'));
-// Màu nhấn của og-image lấy từ lớp bản sắc tsudev-standards v5.0.0 (chế độ Tối, vì ảnh chia sẻ nền tối), không chép tay.
+// Màu nhấn của og-image lấy từ lớp bản sắc tsumind-standards v5.0.0 (chế độ Tối, vì ảnh chia sẻ nền tối), không chép tay.
 const PRODUCT = JSON.parse(fs.readFileSync(path.join(ROOT, `.standards/tokens/products/${CFG.id}.json`), 'utf8'));
 const OG_ACCENT = PRODUCT.colors.dark.primary;
 const OG_MOTIF = PRODUCT.colors.dark.accent;
@@ -78,7 +78,7 @@ async function tile(buf) {
 
 /**
  * Logo VECTOR xoá nền (BRAND_ASSETS 15.4, 24/11/2026): `vector.dark` (nền Tối), `vector.light` (nền Sáng),
- * `vector.adaptive` (theo prefers-color-scheme) sinh bởi tsudev `packages/brand/build-vector-marks.js` từ ảnh gốc
+ * `vector.adaptive` (theo prefers-color-scheme) sinh bởi tsumind `packages/brand/build-vector-marks.js` từ ảnh gốc
  * PNG ở trên. Ô nền đặc (favicon.ico dự phòng, icon ứng dụng, apple-touch, maskable) dựng từ SVG nên sắc ở mọi cỡ;
  * `mark` là logo trong suốt cho og-image.
  */

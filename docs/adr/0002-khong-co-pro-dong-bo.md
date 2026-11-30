@@ -1,8 +1,8 @@
-# ADR-0002 - Tsu Contact không có gói Pro, không đồng bộ/sao lưu đám mây
+# ADR-0002 - TsuContact không có gói Pro, không đồng bộ/sao lưu đám mây
 
 - **Trạng thái**: Chấp nhận - 21/11/2026
 - **Bối cảnh**: phiếu toàn hệ `20261119-PRO1` (lưu cục bộ mặc định, Pro mới có đồng bộ/sao lưu đám mây; gói chung
-  TsuDEV Pro 49.000 ₫/tháng - 490.000 ₫/năm, hợp đồng chung ở phiếu gốc mục 9). Bản sao phiếu:
+  TsuMIND Pro 49.000 ₫/tháng - 490.000 ₫/năm, hợp đồng chung ở phiếu gốc mục 9). Bản sao phiếu:
   `logs/handover/20261119-PRO1_luu-cuc-bo-pro-dong-bo.md`.
 
 ## Kiểm kê dữ liệu rời thiết bị (đo 21/11/2026 trên `main`)

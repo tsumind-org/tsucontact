@@ -1,0 +1,47 @@
+# allowlist-legacy.txt - dòng được giữ tên cũ TsuDEV/tsudev (phiếu TM7 B2, .standards/scripts/check-naming.sh).
+# Mỗi dòng: biểu thức grep CƠ BẢN (BRE - check-naming.sh dùng `grep -v "^<dòng>"`; ( ) | + ? là ký tự thường) khớp đầu "<tệp>:<số dòng>:<nội dung>". Chỉ cho phần giữ nguyên văn có lý do.
+
+# 1. Lịch sử: nhật ký, phiếu bàn giao, mục phát hành cũ, ADR đổi tên, hồ sơ antivirus của bản 26.11.2101.
+^logs/
+^CHANGELOG\.md:
+^docs/adr/0001-ten-san-pham-tsu-contact\.md:
+^docs/store/antivirus\.md:
+
+# 2. Manifest winget ĐÃ NỘP (tsudev.TsuContact 26.11.1601, 26.11.2201 - PR winget-pkgs #486443 đang chờ duyệt).
+#    ID mới tsumind.TsuContact làm ở TM7b/B10 (docs/PLAN.md).
+^packaging/winget/manifests/t/tsudev/
+
+# 3. Tệp của bộ quy ước chép vào repo (đổi ở trung tâm).
+^scripts/sync-standards\.sh:
+^scripts/check-standards\.sh:
+
+# 4. TM7 B9 CHỜ: tên miền *.tsudev.com còn đang phục vụ, *.tsumind.com chưa phân giải (30/11/2026). Mã nguồn đã gom về
+#    src/app_info.py (DOMAIN_ROOT) và website/ten-mien.mjs; các dòng dưới là liên kết trong tài liệu/tệp tĩnh/hạ tầng,
+#    đổi một lượt khi https://contact.tsumind.com trả 200 (docs/PLAN.md Phase TM7b).
+^[^:]*:[0-9]*:.*tsudev\.com
+
+# 5. Bộ cài Inno: xoá lối tắt tên cũ "Tsu Contact" khi nâng cấp (Inno không có chú thích cuối dòng).
+^packaging/inno/tsucontact\.iss:[0-9]*:Type: files; Name: "{auto[a-z]*}\\Tsu Contact\.lnk"
+^packaging/inno/tsucontact\.iss:[0-9]*:; Bản <= 26\.11\.2201 cài vào
+^packaging/inno/tsucontact\.iss:[0-9]*:; TM7 (30/11/2026): lối tắt đổi tên
+
+# 6. Scoop: tên bucket cục bộ "tsudev" theo .standards/docs/PACKAGING.md (đổi ở bộ quy ước trước).
+^README[.a-z]*\.md:[0-9]*:scoop bucket add tsudev 
+^README[.a-z]*\.md:[0-9]*:scoop install tsudev/
+
+# 7. Giấy phép / nhãn hiệu: tên cũ vẫn là nhãn hiệu của chủ sở hữu.
+^NOTICE:[0-9]*:"TsuMIND" (formerly "TsuDEV")
+
+# 8. Tệp cũ của repo đã đổi tên (link GitHub cũ tự chuyển hướng) - nêu để người dùng tìm.
+^README[.a-z]*\.md:[0-9]*:.*`tsudev-contact`
+
+# 9. Kiểm chứng thực bản <= 26.11.2201: chứng thư Sigstore ghi org cũ (đã thử: --repo tsumind-org báo lỗi
+#    SourceRepositoryOwnerURI) - xem AKB LES-20261130-1813-00ad.
+^[^:]*:[0-9]*:.*--repo tsudev-org/tsucontact
+
+# 10. TM7 B10 CHỜ: winget ID tsudev.TsuContact (PR #486443 đang chờ duyệt); ID mới tsumind.TsuContact khi B10 mở khoá.
+^packaging/package\.json:[0-9]*:  "winget": "tsudev\.TsuContact"
+^tools/signpath/nop-don\.mjs:[0-9]*:.*tsudev[/.]TsuContact
+
+# 11. Kế hoạch chuyển đổi: docs/PLAN.md mô tả tên cũ → mới của TM7/TM7b.
+^docs/PLAN\.md:

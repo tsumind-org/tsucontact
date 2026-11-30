@@ -1,7 +1,7 @@
-; Bộ cài Windows của Tsu Contact (Inno Setup 6) - đóng gói thư mục PyInstaller onedir (TSU_ONEDIR=1).
+; Bộ cài Windows của TsuContact (Inno Setup 6) - đóng gói thư mục PyInstaller onedir (TSU_ONEDIR=1).
 ; Lý do có bộ cài: PyInstaller onefile bị phần mềm diệt virus học máy báo nhầm (DISTRIBUTION_TRUST mục 3,
 ; ISS-20261121-2340-3857). Đo VirusTotal 22/11/2026: lzma2/max KHÔNG solid = 0/74; solid = 1/74; zip = 1/74 - giữ mặc định. Cài theo người dùng, KHÔNG cần quyền quản trị; có lối tắt Start Menu và trình gỡ cài đặt.
-; Dựng: iscc /DAppVersion=<v> /DSourceDir=<dist\tsucontact> /DOutputBase=<tên tệp không đuôi> /O<thư mục ra> tsucontact.iss
+; Dựng: qua scripts/build-win.ps1 (truyền /DAppVersion /DSourceDir /DOutputBase /DPublisher /DPublisherUrl /DSupportUrl /DUpdatesUrl /DCopyright).
 
 #ifndef AppVersion
   #error Thiếu /DAppVersion
@@ -18,24 +18,41 @@
 #ifndef OutputBase
   #error Thiếu /DOutputBase
 #endif
+; Định danh hiển thị + URL lấy từ src/app_info.py (một chỗ cấu hình, TM7 B9) qua scripts/build-win.ps1.
+#ifndef Publisher
+  #error Thiếu /DPublisher (PUBLISHER_DISPLAY)
+#endif
+#ifndef PublisherUrl
+  #error Thiếu /DPublisherUrl (ECOSYSTEM_URL)
+#endif
+#ifndef SupportUrl
+  #error Thiếu /DSupportUrl (SUPPORT_URL)
+#endif
+#ifndef UpdatesUrl
+  #error Thiếu /DUpdatesUrl (REPO_URL/releases)
+#endif
+#ifndef Copyright
+  #error Thiếu /DCopyright (COPYRIGHT)
+#endif
 
 [Setup]
 ; AppId cố định - KHÔNG đổi, đổi là bản cài mới không nhận ra bản cũ để nâng cấp/gỡ.
 AppId={{6F1C2B7E-4A0D-4E5B-9C3A-7D2E1B8F4C60}
-AppName=Tsu Contact
+AppName=TsuContact
 AppVersion={#AppVersion}
-AppVerName=Tsu Contact {#AppVersion}
-AppPublisher=TsuDEV
-AppPublisherURL=https://tsudev.com
-AppSupportURL=https://contact.tsudev.com
-AppUpdatesURL=https://github.com/tsumind-org/tsucontact/releases
-AppCopyright=Copyright (c) 2026 TsuDEV
+AppVerName=TsuContact {#AppVersion}
+AppPublisher={#Publisher}
+AppPublisherURL={#PublisherUrl}
+AppSupportURL={#SupportUrl}
+AppUpdatesURL={#UpdatesUrl}
+AppCopyright={#Copyright}
 VersionInfoVersion={#AppVersion}.0
-VersionInfoCompany=TsuDEV
-VersionInfoDescription=Tsu Contact - bộ cài
-VersionInfoProductName=Tsu Contact
-DefaultDirName={autopf}\Tsu Contact
-DefaultGroupName=Tsu Contact
+VersionInfoCompany={#Publisher}
+VersionInfoDescription=TsuContact - bộ cài
+VersionInfoProductName=TsuContact
+; Bản <= 26.11.2201 cài vào "{autopf}\Tsu Contact": UsePreviousAppDir (mặc định yes) giữ thư mục đó khi nâng cấp.
+DefaultDirName={autopf}\TsuContact
+DefaultGroupName=TsuContact
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
@@ -45,7 +62,7 @@ MinVersion=10.0
 LicenseFile=..\..\LICENSE
 SetupIconFile=..\..\assets\icons\app.ico
 UninstallDisplayIcon={app}\tsucontact.exe
-UninstallDisplayName=Tsu Contact
+UninstallDisplayName=TsuContact
 OutputBaseFilename={#OutputBase}
 Compression={#Compression}
 SolidCompression={#Solid}
@@ -61,9 +78,14 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+[InstallDelete]
+; TM7 (30/11/2026): lối tắt đổi tên "Tsu Contact" -> "TsuContact"; xoá lối tắt tên cũ để không còn hai biểu tượng sau nâng cấp.
+Type: files; Name: "{autoprograms}\Tsu Contact.lnk"
+Type: files; Name: "{autodesktop}\Tsu Contact.lnk"
+
 [Icons]
-Name: "{autoprograms}\Tsu Contact"; Filename: "{app}\tsucontact.exe"
-Name: "{autodesktop}\Tsu Contact"; Filename: "{app}\tsucontact.exe"; Tasks: desktopicon
+Name: "{autoprograms}\TsuContact"; Filename: "{app}\tsucontact.exe"
+Name: "{autodesktop}\TsuContact"; Filename: "{app}\tsucontact.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\tsucontact.exe"; Description: "{cm:LaunchProgram,Tsu Contact}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\tsucontact.exe"; Description: "{cm:LaunchProgram,TsuContact}"; Flags: nowait postinstall skipifsilent

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Đọc token giao diện theo hai lớp của tsudev-standards v5.0.0 (DESIGN_SYSTEM mục 1.2):
+"""Đọc token giao diện theo hai lớp của tsumind-standards v5.0.0 (DESIGN_SYSTEM mục 1.2):
 lớp nền chung `.standards/tokens/design-tokens.json` + lớp bản sắc `.standards/tokens/products/contact.json`
 (màu nhấn hồng san hô, bộ bo góc `tron`, font tiêu đề). Cả hai là bản sao chỉ-đọc - repo này KHÔNG tự khai màu.
 Chỉ hai chế độ: light, dark (chế độ Ấm đã bỏ).

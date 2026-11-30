@@ -75,7 +75,7 @@ class MainWindow(QMainWindow):
         root.setSpacing(0)
         root.addWidget(self._buildHeader())
 
-        # Bố cục chữ ký `cong-cu` (tsudev-standards v5.0.0 DESIGN_SYSTEM 1.2.2): chưa có tệp thì màn đầu CHỈ là vùng
+        # Bố cục chữ ký `cong-cu` (tsumind-standards v5.0.0 DESIGN_SYSTEM 1.2.2): chưa có tệp thì màn đầu CHỈ là vùng
         # thao tác chính (kéo thả / chọn tệp) căn giữa; nạp tệp xong mới sang bố cục làm việc 3 bước.
         work = QWidget()
         body = QHBoxLayout(work)

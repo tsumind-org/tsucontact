@@ -1,4 +1,4 @@
-/* Giao diện contact.tsudev.com - hai lớp token của tsudev-standards v5.0.0, nạp thẳng từ .standards/ (không chép màu):
+/* Giao diện trang sản phẩm TsuContact - hai lớp token của tsumind-standards v5.0.0, nạp thẳng từ .standards/ (không chép màu):
    tokens.css (nền chung đen tuyền/trắng) + products.css với <html data-product="contact"> (hồng san hô, bo góc `tron`,
    font tiêu đề Nunito - DESIGN_SYSTEM mục 1.2). Mọi bo góc dùng biến --radius-*, không ghi số px. Ngôn ngữ thiết kế kiểu Supabase theo phiếu logs/handover/20261110-05 mục 4: MỘT nền liền mạch từ
    header tới footer (không dải nền khác màu, không viền ngang cắt trang), màu nhấn chỉ ở điểm nhấn, không chuyển động nền.
@@ -62,8 +62,10 @@ pre {
 .thuong-hieu picture { display: inline-flex; }
 .thuong-hieu img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
 [data-theme="light"] .thuong-hieu .logo-toi, :root:not([data-theme="light"]) .thuong-hieu .logo-sang { display: none; }
-.thuong-hieu--nho { font-size: 1rem; }
-.thuong-hieu--nho img { width: 1.75rem; height: 1.75rem; }
+/* Khối "Thuộc hệ sinh thái TsuMIND" (ECOSYSTEM_IDENTITY mục 4.4): logo ngang cao 32px, bản nền tối/sáng theo giao diện. */
+.he-sinh-thai { display: inline-flex; }
+.he-sinh-thai img { height: 2rem; width: auto; display: block; }
+[data-theme="light"] .he-sinh-thai .logo-toi, :root:not([data-theme="light"]) .he-sinh-thai .logo-sang { display: none; }
 .menu { display: flex; gap: 0.15rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .menu a { display: block; padding: 0.4rem 0.7rem; border-radius: var(--radius-control); color: var(--text-secondary); text-decoration: none; font-size: 0.94rem; font-weight: 500; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--text-primary); }
@@ -156,7 +158,7 @@ pre {
   background: color-mix(in srgb, var(--primary) 10%, var(--bg-surface));
   border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); color: var(--text-link);
 }
-/* Tsu Contact: ảnh minh họa rộng hết khung, đặt dưới lưới thẻ */
+/* TsuContact: ảnh minh họa rộng hết khung, đặt dưới lưới thẻ */
 .minh-hoa--rong { margin-top: 2rem; max-width: 64rem; margin-left: auto; margin-right: auto; }
 .nhom-dinh-dang { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0.6rem 1rem; list-style: none; padding: 0; margin: 0; }
 .nhom-dinh-dang li { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0.7rem 1rem; color: var(--text-secondary); }
@@ -203,7 +205,7 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
 .bang tr:last-child td { border-bottom: 0; }
 .giay-phep { white-space: pre-wrap; font-size: 0.85rem; }
 
-/* Chân trang: cùng nền trang; hàng cuối "© TsuDEV" + bộ chọn giao diện */
+/* Chân trang: cùng nền trang; hàng cuối "© TsuMIND" + bộ chọn giao diện */
 .chan-trang { padding: 3rem 0 2rem; margin-top: 2rem; }
 .chan-trang__trong { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
 .chan-trang__cot { max-width: 34rem; }

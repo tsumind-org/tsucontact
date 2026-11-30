@@ -4,7 +4,8 @@
 - Windows: %LOCALAPPDATA%\\tsucontact\\settings.json
 - Linux/macOS: $XDG_CONFIG_HOME/tsucontact (mặc định ~/.config/tsucontact)
 
-Bản <= 26.11.1001 dùng thư mục `tsudev-contact`: lần chạy đầu tự chuyển sang tên mới (`migrateLegacyConfig`).
+Bản <= 26.11.1001 dùng thư mục `tsudev-contact` (TMNC-EXCEPTION: tên cũ cần cho bước chuyển):
+lần chạy đầu tự chuyển sang tên mới (`migrateLegacyConfig`).
 
 KHÔNG dùng thư mục temp dùng chung (bản cũ dùng %TEMP% / /tmp: đường dẫn đoán trước được,
 máy nhiều người dùng trên Linux có thể bị cài symlink). File này chỉ chứa tùy chọn hiển
@@ -18,7 +19,7 @@ import sys
 import tempfile
 
 APP_DIRNAME = 'tsucontact'
-LEGACY_DIRNAME = 'tsudev-contact'   # tên trước 16/11/2026
+LEGACY_DIRNAME = 'tsudev-contact'   # tên trước 16/11/2026 - TMNC-EXCEPTION: đọc thư mục cũ để chuyển dữ liệu
 SETTINGS_FILE = 'settings.json'
 MAX_SETTINGS_BYTES = 64 * 1024
 
@@ -26,7 +27,7 @@ THEMES = ('light', 'dark', 'system')   # chế độ Ấm đã bỏ (phiếu 202
 LANGUAGES = ('system', 'vi', 'en')    # 'system' = theo ngôn ngữ hệ điều hành (PRODUCT_POLICY mục 1)
 PAGE_SIZES = (10, 20, 50, 100, 200)       # .standards/docs/DATA_TABLE.md mục 2
 
-# Lần chạy đầu theo hệ thống (tsudev-standards PRODUCT_POLICY mục 1, phiếu 20261119-T3).
+# Lần chạy đầu theo hệ thống (tsumind-standards PRODUCT_POLICY mục 1, phiếu 20261119-T3).
 DEFAULTS = {
     'theme': 'system',
     'language': 'system',
@@ -57,7 +58,7 @@ def configDir() -> str:
 
 
 def migrateLegacyConfig(base: str | None = None) -> bool:
-    """Chuyển thư mục cấu hình tên cũ `tsudev-contact` sang `tsucontact` (một lần).
+    """Chuyển thư mục cấu hình tên cũ `tsudev-contact` sang `tsucontact` (một lần). TMNC-EXCEPTION: tên cũ
 
     Chỉ đổi tên khi thư mục mới chưa có và thư mục cũ là thư mục thật (không theo symlink).
     Lỗi bất kỳ: bỏ qua, app dùng mặc định - tệp chỉ chứa tùy chọn hiển thị.
@@ -157,7 +158,7 @@ def removeLegacyData() -> list[str]:
     """Xóa dữ liệu các bản cũ để lại trong thư mục temp, gồm CSDL chứa danh bạ (PII).
 
     Bản <= 26.8.2002 ghi `contacts_data.db` (toàn bộ danh bạ lần chuyển gần nhất) vào
-    %TEMP%\\tsudev-contact (tên cũ) và không bao giờ xóa. Chỉ xóa đúng các tên file app đã tạo,
+    %TEMP%\\tsudev-contact (tên cũ, TMNC-EXCEPTION) và không bao giờ xóa. Chỉ xóa đúng các tên file app đã tạo,
     và chỉ khi đó là file thường (không theo symlink).
     """
     removed = []

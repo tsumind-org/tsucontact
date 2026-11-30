@@ -1,9 +1,9 @@
 // Điền đơn SignPath Foundation (https://signpath.org/apply, biểu mẫu HubSpot) từ tools/signpath/don.json
-// + ~/.config/tsudev/signpath-applicant.json (họ tên/email, NGOÀI repo).
+// + ~/.config/tsumind/signpath-applicant.json (họ tên/email, NGOÀI repo; bản cũ ở ~/.config/tsudev vẫn đọc). // TMNC-EXCEPTION: đường dẫn cũ
 // Mặc định: điền thử, chụp ảnh, KHÔNG gửi. Gửi thật: thêm --submit (chỉ khi đạt >= 4/6 ngưỡng, phiếu 20261113-02 mục 5).
 // Chạy từ thư mục website/ (có playwright):  node ../tools/signpath/nop-don.mjs [--submit] [--headed] [--anh <tệp.png>]
 // reCAPTCHA ẩn có thể chặn trình duyệt headless: lỗi gửi thì chạy lại với --headed.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,9 @@ const guiThat = arg.includes('--submit');
 const anh = arg.includes('--anh') ? arg[arg.indexOf('--anh') + 1] : 'signpath-don.png';
 const thuMuc = dirname(fileURLToPath(import.meta.url));
 const don = JSON.parse(readFileSync(join(thuMuc, 'don.json'), 'utf8'));
-const nguoi = JSON.parse(readFileSync(join(homedir(), '.config/tsudev/signpath-applicant.json'), 'utf8'));
+const tepNguoi = ['tsumind', 'tsudev'].map((d) => join(homedir(), '.config', d, 'signpath-applicant.json')).find((p) => existsSync(p)); // TMNC-EXCEPTION: đọc thư mục cũ nếu mới chưa có
+if (!tepNguoi) throw new Error('Thiếu ~/.config/tsumind/signpath-applicant.json');
+const nguoi = JSON.parse(readFileSync(tepNguoi, 'utf8'));
 const REPO = 'tsumind-org/tsucontact';
 
 // Số đo thật lúc chạy - không gõ tay.

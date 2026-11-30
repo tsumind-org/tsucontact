@@ -1,9 +1,9 @@
-# Website contact.tsudev.com
+# Website TsuContact
 
-Trang sản phẩm của Tsu Contact. Khung dùng chung với `files.tsudev.com`: [Astro](https://astro.build) dựng trang
+Trang sản phẩm của TsuContact. Khung dùng chung với trang TsuFiles: [Astro](https://astro.build) dựng trang
 tĩnh; JavaScript phía trình duyệt chỉ có `public/theme.js` (nút đổi giao diện Sáng/Tối/Hệ thống ở chân trang, mặc định Hệ thống, khóa
-`tsudev-theme` như tsudev.com); host trên Cloudflare Workers Static Assets (Worker `tsucontact`, không có mã
-chạy; tên miền con `contact.tsudev.com`, cấu hình ở `wrangler.jsonc`).
+`tsudev-theme` như trang chủ hệ sinh thái - TMNC-EXCEPTION: khoá chung toàn hệ); host trên Cloudflare Workers Static Assets (Worker `tsucontact`, không có mã
+chạy; tên miền con `contact.<tên miền gốc>`: route ở `wrangler.jsonc`, URL dựng trang ở `ten-mien.mjs`).
 
 * Tài liệu lấy trực tiếp từ tệp của repo (`SECURITY.md`, `docs/ARCHITECTURE.md`, `CHANGELOG.md`,
   `THIRD-PARTY-NOTICES.md`) - sửa ở đó, không sửa trong `website/`. Trang Hướng dẫn, Chuẩn bị CSV, Tải về viết tay
@@ -23,7 +23,7 @@ npm run dev          # http://localhost:4321
 npm run build        # dựng vào dist/ và kiểm tra
 npm run check:a11y   # axe-core WCAG 2.2 AA, Sáng + Tối (lần đầu: npx playwright install chromium)
 npm run check:theme  # nút đổi giao diện với CSP của production
-npm run deploy       # build rồi `wrangler deploy` (cần `npx wrangler login` với tài khoản tsudev)
+npm run deploy       # build rồi `wrangler deploy` (cần `npx wrangler login` với tài khoản Cloudflare của hệ sinh thái)
 ```
 
 Sau mỗi lần phát hành bản mới, chạy lại `npm run deploy` để trang Tải về cập nhật phiên bản và mã SHA-256.

@@ -77,7 +77,7 @@ def test_toi_da_bay_o_phan_trang(current, last, expected):
 
 
 def test_man_dau_cong_cu_roi_sang_bo_cuc_lam_viec(app, window, samples):
-    # Bố cục cong-cu (tsudev-standards v5.0.0): chưa có tệp thì chỉ có vùng kéo thả căn giữa; nạp xong sang 3 bước
+    # Bố cục cong-cu (tsumind-standards v5.0.0): chưa có tệp thì chỉ có vùng kéo thả căn giữa; nạp xong sang 3 bước
     assert window.stack.currentIndex() == 0
     assert window.startZone.isVisible() and window.startZone.browseButton.property('variant') == 'primary'
     assert not window.previewCard.isVisible()
@@ -213,3 +213,26 @@ def test_giao_dien_he_thong_dung_bang_mau_muc_1_4(app, tmp_path, monkeypatch, sc
     w.close()
     w.deleteLater()
     app.processEvents()
+
+
+@pytest.mark.parametrize('theme', THEMES)
+def test_gioi_thieu_co_khoi_he_sinh_thai_tsumind(app, theme):
+    # TM7 (ECOSYSTEM_IDENTITY mục 4.4): hộp Giới thiệu có logo ngang TsuMIND đúng bản nền, tên TsuContact, bản quyền
+    # TsuMIND; mọi liên kết vẫn nằm trong danh sách cho phép (không mở URL tuỳ ý).
+    from PySide6.QtWidgets import QLabel
+
+    from src.app_info import APP_NAME, COPYRIGHT, DONATE_URL, ECOSYSTEM_URL, SUPPORT_URL
+    from src.ui.about import AboutDialog, openTrustedUrl
+
+    dlg = AboutDialog(loadTokens(theme))
+    try:
+        labels = dlg.findChildren(QLabel)
+        eco = [w for w in labels if w.accessibleName() == 'TsuMIND']
+        assert len(eco) == 1 and not eco[0].pixmap().isNull() and eco[0].pixmap().height() == 32
+        texts = {w.text() for w in labels}
+        assert APP_NAME == 'TsuContact' and APP_NAME in texts and COPYRIGHT in texts
+        assert 'TsuMIND' in COPYRIGHT
+    finally:
+        dlg.deleteLater()
+    assert DONATE_URL.startswith(ECOSYSTEM_URL) and SUPPORT_URL.startswith('https://contact.')
+    assert openTrustedUrl('https://evil.example') is False

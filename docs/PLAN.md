@@ -1,0 +1,42 @@
+# PLAN - tsucontact (TsuContact)
+
+Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.1-4.3). Nguồn sự thật cho phiên sau; hàng đợi việc nhỏ
+ở `logs/STATE.md`.
+
+## Phase TM7 - Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md`)
+
+- [x] B0 Bộ quy ước v10.7.0 (`tsumind-org/tsumind-standards`) - PR #49
+- [x] B11 URL GitHub `tsudev-org` → `tsumind-org` (9 dòng gãy + 74 dòng khác) - PR #49
+- [x] B1 Kiểm kê, B2 `allowlist-legacy.txt`
+- [x] B3 Văn bản hiển thị: TsuContact, TsuMIND, khối "Thuộc hệ sinh thái TsuMIND" (web + Giới thiệu), `© TsuMIND`
+- [x] B4 Định danh code: bình luận/khoá `tsudev-standards` → `tsumind-standards`; khoá giao diện web `tsudev-theme`
+      GIỮ (hợp đồng chung `ECOSYSTEM_IDENTITY.md` mục 3, đổi ở bộ quy ước trước)
+- [x] B5 Logo TsuMIND (`horizontal/tsumind-logo-horizontal{,-light}-240w`) thay logo tsudev ở chân trang web + app
+- [x] B6 Không có `/home/devtsuitstmy` (đo 30/11/2026: 0 dòng)
+- [x] B7 CI: bước `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` trong `standards.yml`
+- [x] B8 Định danh app: `PUBLISHER` `tsudev` → `tsumind` (QSettings org + AppUserModelID; app không lưu gì theo
+      PUBLISHER nên không cần bước chuyển), thư mục cài/lối tắt `TsuContact` (+ xoá lối tắt cũ, giữ thư mục cài cũ),
+      Inno AppId KHÔNG đổi, chưa có khoá ký nào đổi
+- [x] B9 (phần làm ngay) Tên miền gom một chỗ: app `src/app_info.py` `DOMAIN_ROOT`; bộ cài nhận từ `app_info` qua
+      `scripts/build-win.ps1`; website `website/ten-mien.mjs` (`TSUCONTACT_DOMAIN_ROOT`)
+- [ ] B13 Báo về phiên điều phối (mục 7 phiếu)
+
+Tiêu chí nghiệm thu: mục 6 của phiếu.
+
+## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
+
+- [ ] **B9 bật tên miền mới** - mở khoá khi `curl -sI https://contact.tsumind.com` trả `200` (TM4 + TM6; 30/11/2026:
+      chưa phân giải). Việc: `DOMAIN_ROOT = "tsumind.com"` (`src/app_info.py`), mặc định `website/ten-mien.mjs`, thêm
+      route `contact.tsumind.com` vào `website/wrangler.jsonc` (GIỮ route cũ tới TM11), sửa `public/robots.txt`,
+      `public/.well-known/security.txt`, `assets/brand/brand.json` `domain` (chạy `brand-assets.mjs`), liên kết trong
+      README/README.en/CODE_SIGNING_POLICY/ADR-0002/best-practices/`tools/signpath/don.json`/`packaging/package.json`;
+      bỏ mục 4 của `allowlist-legacy.txt`; deploy website.
+- [ ] **B10 updater + gói** - mở khoá khi kênh `*.tsumind.com` phục vụ được. App không có updater (ngoại tuyến 100%).
+      Gói: winget ID mới `tsumind.TsuContact` (PR winget-pkgs mới, giữ `tsudev.TsuContact` đã có), Scoop `tsucontact`
+      (đã đúng tên), cập nhật `packaging/package.json` + `tools/signpath/nop-don.mjs`; bỏ mục 10 của allowlist.
+      [OWNER] không cần tạo listing cửa hàng (chưa có app trên cửa hàng).
+- [ ] **Email `@tsumind.com`** - mở khoá khi TM10 báo xong (repo hiện không ghi email nào).
+- [ ] **Scoop bucket alias `tsudev`** - đổi khi `.standards/docs/PACKAGING.md` đổi lệnh mẫu (mục 6 allowlist).
+- [ ] **Khoá giao diện web `tsudev-theme`** - đổi khi `ECOSYSTEM_IDENTITY.md` mục 3 đổi khoá (đọc khoá cũ nếu mới trống).
+- [ ] **Bản phát hành kế** (sau TM7): bản đầu tiên ký chứng thực dưới `tsumind-org`; kiểm `gh attestation verify --repo
+      tsumind-org/tsucontact` trên tệp thật.
