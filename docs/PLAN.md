@@ -25,6 +25,8 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
+> Kiểm 30/11/2026 tối: `contact.tsumind.com` chưa phân giải; winget #486443 OPEN (Validation-Completed, chờ moderator).
+
 - [ ] **B9 bật tên miền mới** - mở khoá khi `curl -sI https://contact.tsumind.com` trả `200` (TM4 + TM6; 30/11/2026:
       chưa phân giải). Việc: `DOMAIN_ROOT = "tsumind.com"` (`src/app_info.py`), mặc định `website/ten-mien.mjs`, thêm
       route `contact.tsumind.com` vào `website/wrangler.jsonc` (GIỮ route cũ tới TM11), sửa `public/robots.txt`,
