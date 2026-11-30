@@ -3,13 +3,10 @@
 > **Phiên kế tiếp:** đọc `docs/PLAN.md` (Phase TM7b - phần chờ của đổi tên TsuMIND) + phiếu
 > `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` mục 7. Kiểm điều kiện mở khoá trước: `curl -sI https://contact.tsumind.com`
 > (200 ⇒ làm B9 ngay), `gh pr view 486443 -R microsoft/winget-pkgs` (winget). Các phiếu 22-27/11 trong `logs/handover/` là
-> phiếu toàn hệ đã nhận; 30/11 đã làm UI2 (A+B), SEC2 (ĐÓNG), GH1 (phần agent) - còn MỞ chưa làm: LG2/LG4, QR1, INT1,
+> phiếu toàn hệ đã nhận; 30/11 đã làm UI2 (ĐÓNG), SEC2 (ĐÓNG), GH1 (phần agent; còn Fuzzing atheris) - còn MỞ chưa làm: LG2/LG4, QR1, INT1,
 > PRO3, SYN1, SEC3, AV1, SEC1, 20261113-xx (đọc mục áp dụng cho `tsucontact` trước khi nhận).
 
 ## Hàng đợi task (làm từ trên xuống)
-- [ ] 👤 **bestpractices.dev dự án 16836**: sửa `repo_url` `tsudev-org/tsucontact` → `https://github.com/tsumind-org/tsucontact` (Scorecard CII-Best-Practices = 0 vì không khớp; hồ sơ Edge `tsudev-bp` của công cụ `bp.cjs` không còn trên máy - phiếu GH1).
-- [ ] 👤 **Xoá 3 nhánh đã gộp** `chore/winget-tsucontact`, `docs/best-practices`, `docs/huy-hieu-best-practices` (PR #29-#31 MERGED, ahead 0; auto mode chặn agent): `git push origin --delete <nhánh>`.
-- [ ] 👤 **Chốt `font-display: optional`** cho website (UI2): production CLS 0-0,29 ngẫu nhiên lúc nét 600/700 tới sau lần vẽ đầu; tsucwico đã chốt optional (#123, 16/16 CLS 0). Đồng ý ⇒ đổi `swap` → `optional` ở `website/src/styles/fonts.css`, đo lại production.
 - [ ] **GH1 Fuzzing** (Scorecard 0): harness atheris cho `src/engine` (đọc CSV/vCard) + job CI riêng; Hypothesis đã có nhưng Scorecard không nhận.
 - [ ] 👤 **Xoá Worker rác `tsucontact` ở tài khoản Cloudflare OAuth `098cc…`** (phiên tsucontact-d8 lỡ deploy nhầm 30/11/2026, không route, không phục vụ gì; auto mode chặn agent xoá): `npx wrangler delete --name tsucontact` dưới phiên `wrangler login` - KIỂM `wrangler whoami` trước, KHÔNG nạp `cloudflare.env` (tài khoản đó là bản thật).
 - [ ] **TM7b** (`docs/PLAN.md`): B9 bật `*.tsumind.com` khi đích 200 (một dòng `DOMAIN_ROOT` + `website/ten-mien.mjs` + route wrangler); B10 winget `tsumind.TsuContact`; email TM10.
@@ -28,6 +25,7 @@
 |---|---|---|
 
 ## Đã hoàn thành (mới nhất trên cùng)
+- 30/11/2026 - **Phiên c27d - việc 👤 được ủy quyền, đều đã đo lại**: PR #56 `font-display: optional` (deploy 6b827ab1, production CLS 0,0007; phiếu UI2 ĐÓNG); xoá 3 nhánh đã gộp (remote chỉ còn `main`); hồ sơ bestpractices.dev 16836 `repo_url` → `https://github.com/tsumind-org/tsucontact` (JSON xác nhận, vẫn `passing`; Scorecard CII cập nhật ở lượt quét kế).
 - 30/11/2026 - **Phiên agent-tsucontact (c27d) - TM7b chưa mở khoá** (`contact.tsumind.com` chưa phân giải, winget #486443 vẫn OPEN, đã kiểm định) ⇒ làm phiếu: **UI2** PR #52 (preload + font dự phòng đo số, CLS cục bộ 0,301 → 0,013), #53 (hoạ tiết đầu/chân trang, nền thẻ theo thể loại, đầu trang 360 px một hàng, catalog thử lại); **SEC2** PR #54 (trang `/security/` + `docs/security/trust.json`, security.txt mailto, SSL Labs A+ ×4, Observatory A+ 140) - phiếu ĐÓNG; **GH1** đo: 0 Dependabot/secret/PR/issue, CI xanh, 4 cảnh báo Scorecard tư thế (lý do ở phiếu). Deploy `76eca204` bằng `cloudflare.env`. AKB LES-20261130-1948-9642.
 - 30/11/2026 - **Phiên tsucontact-d8 - TM7 đổi tên TsuMIND**: PR #49 (bộ quy ước v10.7.0 + URL `tsumind-org`), PR #50 (hiển thị TsuContact/TsuMIND, logo TsuMIND, PUBLISHER `tsumind`, tên miền gom một chỗ, cổng tên NAMING_STRICT vào CI, 715 → 0 dòng); deploy contact.tsudev.com bằng `~/.config/tsumind/cloudflare.env` (zone đã sang tài khoản đó - OAuth deploy nhầm, AKB ISS). Phát hiện: chứng thực bản cũ chỉ kiểm được bằng org cũ (AKB LES-20261130-1813-00ad).
 - 22/11/2026 - **Lượt 2 (tsucontact-6b)**: xoá Release nháp v26.11.2101 (giữ thẻ); trang Code signing policy + hồ sơ SignPath soạn sẵn, HOÃN nộp (PR #46, deploy); winget #486443 qua bước 1-7 kiểm định.
