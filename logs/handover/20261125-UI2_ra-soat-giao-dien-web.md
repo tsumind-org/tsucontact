@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261125-UI2 (phiếu con của `~/projects/logs/handover/20261125-UI2_ra-soat-giao-dien-web-toan-he.md`)
 - **Từ**: chủ dự án (25/11/2026), phát bởi phiên `tsudev-3e` - **Đến**: agent của repo `tsucontact`
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (30/11/2026)
 - **Phạm vi**: A + B (thuộc hệ sinh thái TsuDEV)
 - **Ủy quyền**: chủ dự án cho agent TỰ MỞ TRÌNH DUYỆT (Playwright/Chromium headless) để rà website của repo này.
 
@@ -29,3 +29,4 @@
   catalog `pkg` thử lại có giới hạn (fetch failed thoáng qua 2/6 lần).
   **Còn**: production (đo sau deploy, máy đo chỉ có DejaVu) CLS 0-0,29 ngẫu nhiên ở lần vẽ đầu trước khi các nét 600/700
   (không preload) tới - như tsucwico; cách tsucwico dùng `font-display: optional` cần 👤 chốt cho repo này.
+  **Đóng (30/11/2026, c27d)**: chủ dự án ủy quyền chọn phương án ⇒ PR #56 `font-display: optional` (như tsucwico): không bao giờ đổi font giữa chừng; cục bộ 10 trang × 3 khổ × 2 chế độ × 2 lượt CLS 0; production sau deploy 6b827ab1 CLS 0,0007.
