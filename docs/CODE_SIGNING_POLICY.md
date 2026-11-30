@@ -13,13 +13,13 @@ Authenticode-signed yet. Once the project is accepted, every Windows release wil
 ## What is signed
 
 Only files built from this repository by the release workflow
-[`build-release-win.yml`](https://github.com/tsudev-org/tsucontact/blob/main/.github/workflows/build-release-win.yml) on
+[`build-release-win.yml`](https://github.com/tsumind-org/tsucontact/blob/main/.github/workflows/build-release-win.yml) on
 GitHub Actions, from a version tag `vYY.M.DDNN`:
 
 - `tsucontact.exe`: the application, built with PyInstaller from this repository's sources. The PyInstaller bootloader is
   compiled from its source on the build runner.
 - `tsucontact_<version>_windows-x64-setup.exe`: the Inno Setup installer built from
-  [`packaging/inno/tsucontact.iss`](https://github.com/tsudev-org/tsucontact/blob/main/packaging/inno/tsucontact.iss).
+  [`packaging/inno/tsucontact.iss`](https://github.com/tsumind-org/tsucontact/blob/main/packaging/inno/tsucontact.iss).
 
 Third-party binaries bundled with the application (the Python runtime, Qt for Python / PySide6 libraries) are upstream
 files. They are listed in the SBOM attached to each release and are not signed as our own. Release files carry the product
@@ -29,12 +29,12 @@ name `Tsu Contact` / `tsucontact` and a file version equal to the release versio
 
 | Role | Who |
 | --- | --- |
-| Authors (committers) | Members of the [tsudev-org](https://github.com/orgs/tsudev-org/people) GitHub organization with write access to this repository |
+| Authors (committers) | Members of the [tsumind-org](https://github.com/orgs/tsumind-org/people) GitHub organization with write access to this repository |
 | Reviewers | Repository maintainers. Every change reaches `main` through a pull request; the branch ruleset requires passing CI (lint, tests on Linux and Windows, secret scanning, standards check) and resolved review conversations |
-| Approvers | Owners of the tsudev-org organization. Each signing request is approved manually, one release at a time |
+| Approvers | Owners of the tsumind-org organization. Each signing request is approved manually, one release at a time |
 
 All team members use multi-factor authentication. Two-factor authentication is enforced for every member of the
-tsudev-org GitHub organization, and is required for SignPath accounts.
+tsumind-org GitHub organization, and is required for SignPath accounts.
 
 ## Privacy
 
@@ -58,11 +58,11 @@ application is also published.
 ## Verifying a download
 
 - `SHA256SUMS.txt` lists the hash of every release file and is signed with Sigstore (`SHA256SUMS.txt.sigstore.json`).
-- Build provenance (SLSA): `gh attestation verify <file> --repo tsudev-org/tsucontact`.
+- Build provenance (SLSA): `gh attestation verify <file> --repo tsumind-org/tsucontact`. Releases up to 26.11.2201 predate the organization rename: use `--repo tsudev-org/tsucontact` for them. <!-- TMNC-EXCEPTION: old provenance names the old org -->
 - Every release file is scanned on VirusTotal before the release is published; report links are in the release notes.
 
 ## Reporting a problem
 
 Report a security problem or a suspected mis-signed file privately as described in
-[SECURITY.md](https://github.com/tsudev-org/tsucontact/blob/main/SECURITY.md). The team will cooperate with any
+[SECURITY.md](https://github.com/tsumind-org/tsucontact/blob/main/SECURITY.md). The team will cooperate with any
 investigation by SignPath Foundation.

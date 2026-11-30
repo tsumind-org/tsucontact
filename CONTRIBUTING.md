@@ -6,7 +6,7 @@ Cảm ơn bạn quan tâm. Tsu Contact là công cụ ngoại tuyến chuyển d
 
 ## Báo lỗi, đề xuất
 
-- **Lỗi**: mở [issue](https://github.com/tsudev-org/tsucontact/issues/new/choose) theo mẫu "Báo lỗi" - ghi phiên bản,
+- **Lỗi**: mở [issue](https://github.com/tsumind-org/tsucontact/issues/new/choose) theo mẫu "Báo lỗi" - ghi phiên bản,
   Windows, các bước tái hiện. **Đừng đính kèm danh bạ thật**: dùng tệp CSV giả lập.
 - **Đề xuất tính năng**: mẫu "Đề xuất".
 - **Lỗ hổng bảo mật**: KHÔNG mở issue công khai - xem [SECURITY.md](SECURITY.md).

@@ -9,7 +9,7 @@
     "en": "Convert CSV contact lists to vCard (.vcf) for phones, fully offline"
   },
   "release": {
-    "repo": "tsudev-org/tsucontact",
+    "repo": "tsumind-org/tsucontact",
     "tagRegex": "^v(?<version>\\d+\\.\\d+\\.\\d+)$",
     "sums": "SHA256SUMS.txt"
   },

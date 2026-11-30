@@ -20,12 +20,12 @@ Một sản phẩm của [TsuDEV](https://tsudev.com).
 Cài bằng [Scoop](https://scoop.sh) (tự kiểm SHA-256, tự cập nhật):
 
 ```powershell
-scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket
+scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
 scoop install tsudev/tsucontact
 ```
 
 Hoặc tải tay:
-[**Trang phát hành → Releases**](https://github.com/tsudev-org/tsucontact/releases/latest)
+[**Trang phát hành → Releases**](https://github.com/tsumind-org/tsucontact/releases/latest)
 → tải bộ cài `tsucontact_{version}_windows-x64-setup.exe` trong mục *Assets* (cài cho riêng tài khoản đang dùng,
 **không cần quyền quản trị**, có lối tắt Start Menu và gỡ cài đặt chuẩn), hoặc bản chạy ngay
 `tsucontact_{version}_windows-x64-portable.zip` (giải nén rồi mở `tsucontact.exe`). **Không cần cài Python**. Lần đầu SmartScreen có thể cảnh báo (chưa có chứng
@@ -105,7 +105,9 @@ Tên file lấy từ `RELEASE_BASENAME` trong `src/app_info.py` - mỗi bản m�
 Workflow `.github/workflows/build-release-win.yml` sẽ chạy trên `windows-latest`: cài phụ thuộc theo hash,
 chạy test, đối chiếu tag với `APP_VERSION`, gọi `scripts/build-win.ps1`, ký **chứng thực nguồn gốc bản build**
 và đính `.exe` + SBOM (`.cdx.json`) + `SHA256SUMS.txt` vào Release của tag đó. Người tải kiểm chứng:
-`gh attestation verify <file>.exe --repo tsudev-org/tsucontact`.
+`gh attestation verify <file>.exe --repo tsumind-org/tsucontact`.
+Bản đến 26.11.2201 dựng trước khi đổi tên org: kiểm bằng `--repo tsudev-org/tsucontact`, hoặc ngoại tuyến
+`gh attestation download <file> --repo tsumind-org/tsucontact` rồi `gh attestation verify <file> --bundle sha256:<digest>.jsonl --repo tsudev-org/tsucontact`. <!-- TMNC-EXCEPTION: chứng thực bản cũ ghi tên org cũ -->
 Chỉ chạy khi có tag (không chạy mỗi lần push) - giữ thói quen tiết kiệm phút Actions.
 
 > Repo để **public** nên Actions chạy miễn phí không giới hạn. Nếu vì lý do nào đó Actions không

@@ -104,7 +104,7 @@ def test_bang_mau_den_tim_dat_tuong_phan():
     assert THEMES == ('light', 'dark')
     assert loadTokens('dark').color('bg-base') == '#0A0A0A'
     assert loadTokens('dark').color('primary') == product['colors']['dark']['primary'] == '#F182BA'
-    assert loadTokens('light').color('primary') == product['colors']['light']['primary'] == '#AD447C'
+    assert loadTokens('light').color('primary') == product['colors']['light']['primary'] == '#AB437B'
     # Bộ bo góc `tron`: nút viên thuốc, nhưng Qt chỉ nhận bán kính <= nửa chiều cao
     t = loadTokens('dark')
     assert (t.radius('sm'), t.radius('md'), t.radius('lg'), t.radius('control')) == (8, 14, 20, 999)

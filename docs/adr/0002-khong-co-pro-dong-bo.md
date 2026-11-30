@@ -24,7 +24,7 @@
 3. N5/N6 của phiếu gốc (giới hạn tần suất, giới hạn thân, lùi thời gian thử lại, không log nội dung liên hệ) **không có
    bề mặt để áp**: không có máy chủ. Trần đầu vào của lõi (`src/engine`: kích thước tệp, số dòng, số cột, độ dài ô) đã
    có và có test.
-4. Nếu sau này cần đồng bộ (ví dụ lưu mẫu ghép cột), làm theo hợp đồng chung PRO1 mục 9 qua `tsudev-org/tsusync`, chỉ
+4. Nếu sau này cần đồng bộ (ví dụ lưu mẫu ghép cột), làm theo hợp đồng chung PRO1 mục 9 qua `tsumind-org/tsusync`, chỉ
    cho cấu hình - KHÔNG BAO GIỜ cho nội dung danh bạ - và mở ADR mới thay ADR này.
 
 ## Hệ quả

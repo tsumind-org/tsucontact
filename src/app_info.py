@@ -18,7 +18,7 @@ PUBLISHER_DISPLAY = "TsuDEV"
 ECOSYSTEM_URL = "https://tsudev.com"
 # Trang sản phẩm - thay cho liên kết Facebook cũ (chủ project không còn dùng, 10/11/2026).
 SUPPORT_URL = "https://contact.tsudev.com"
-REPO_URL = "https://github.com/tsudev-org/tsucontact"
+REPO_URL = "https://github.com/tsumind-org/tsucontact"
 # Ủng hộ tự nguyện: app chỉ mở trang trung tâm, không nhúng số tài khoản/QR
 # (phiếu 20261112-01 + quyết định 20261112-02 mục 2).
 DONATE_URL = "https://tsudev.com/ung-ho"

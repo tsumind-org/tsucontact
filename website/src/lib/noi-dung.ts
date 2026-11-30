@@ -4,7 +4,7 @@ import { dirname, join, normalize } from 'node:path';
 import { Marked } from 'marked';
 
 export const SAN_PHAM = 'Tsu Contact';
-export const REPO = 'tsudev-org/tsucontact';
+export const REPO = 'tsumind-org/tsucontact';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const SITE = 'https://contact.tsudev.com';
@@ -184,8 +184,8 @@ export interface NhomCai { heDieuHanh: string; lenh: LenhCai[] }
 
 export const NGUON_CATALOG = {
   pkg: 'https://pkg.tsudev.com/catalog.json',
-  scoop: 'https://raw.githubusercontent.com/tsudev-org/scoop-bucket/main/catalog.json',
-  brew: 'https://raw.githubusercontent.com/tsudev-org/homebrew-tap/main/catalog.json',
+  scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
+  brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 } as const;
 
 type GoiCatalog = { name: string; homepage?: string; replacedBy?: string | null; install?: unknown; installFull?: unknown };

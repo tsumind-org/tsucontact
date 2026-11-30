@@ -17,19 +17,23 @@ A [TsuDEV](https://tsudev.com) product. Website: <https://contact.tsudev.com>. F
 With [Scoop](https://scoop.sh) (verifies SHA-256, updates automatically):
 
 ```powershell
-scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket
+scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
 scoop install tsudev/tsucontact
 ```
 
 Or download the installer `tsucontact_<version>_windows-x64-setup.exe` (per-user, no admin rights, Start Menu shortcut,
 standard uninstall) or the portable `tsucontact_<version>_windows-x64-portable.zip` from the
-[latest release](https://github.com/tsudev-org/tsucontact/releases/latest); no Python needed. Verify it before running:
+[latest release](https://github.com/tsumind-org/tsucontact/releases/latest); no Python needed. Verify it before running:
 
 ```powershell
 Get-FileHash .\tsucontact_<version>_windows-x64-setup.exe -Algorithm SHA256   # compare with SHA256SUMS.txt
-gh attestation verify .\tsucontact_<version>_windows-x64-setup.exe --repo tsudev-org/tsucontact
-gh attestation verify .\SHA256SUMS.txt --repo tsudev-org/tsucontact    # SHA256SUMS is Sigstore-signed
+gh attestation verify .\tsucontact_<version>_windows-x64-setup.exe --repo tsumind-org/tsucontact
+gh attestation verify .\SHA256SUMS.txt --repo tsumind-org/tsucontact    # SHA256SUMS is Sigstore-signed
 ```
+
+Releases up to 26.11.2201 were built before the organization was renamed: verify them with
+`--repo tsudev-org/tsucontact`, or offline: `gh attestation download <file> --repo tsumind-org/tsucontact`, then
+`gh attestation verify <file> --bundle sha256:<digest>.jsonl --repo tsudev-org/tsucontact`. <!-- TMNC-EXCEPTION: provenance of old releases names the old org -->
 
 The executable is not yet Authenticode-signed, so Windows SmartScreen may warn on first run.
 
