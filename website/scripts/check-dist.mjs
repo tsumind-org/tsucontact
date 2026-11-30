@@ -66,5 +66,24 @@ for (const [ten, duong] of lienKet) {
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết nội bộ gãy: ${duong}`);
 }
 for (const l of loi) console.error('[check-dist] LỖI', l);
+// security.txt (RFC 9116, phiếu 20261125-SEC2 E4): có mailto security@tsudev.com, Policy trỏ /security/, Canonical đúng
+// tên miền đang dùng (SITE), Expires còn >= 30 ngày và không quá 1 năm tính từ lúc build - sắp hạn thì dừng build để gia hạn.
+{
+  const st = readFileSync(join(dist, '.well-known/security.txt'), 'utf8');
+  const site = SITE.replace(/[.]/g, '\\.');
+  if (!/^Contact: mailto:security@tsudev\.com$/m.test(st)) loi.push('security.txt: thiếu Contact: mailto:security@tsudev.com');
+  if (!new RegExp(`^Policy: ${site}/security/$`, 'm').test(st)) loi.push(`security.txt: Policy phải là ${SITE}/security/`);
+  if (!new RegExp(`^Canonical: ${site}/\\.well-known/security\\.txt$`, 'm').test(st)) loi.push('security.txt: Canonical sai tên miền');
+  const het = Date.parse(st.match(/^Expires: (\S+)$/m)?.[1] ?? '');
+  const conNgay = (het - Date.now()) / 86_400_000;
+  if (!(conNgay >= 30 && conNgay <= 366)) loi.push(`security.txt: Expires còn ${Math.round(conNgay)} ngày (cần 30-366)`);
+}
+// Trang /security/ phải có nội dung thật (phiếu SEC2 mục 2): mục Báo lỗ hổng + ít nhất một liên kết "Kiểm chứng".
+{
+  const f = join(dist, 'security/index.html');
+  const h = existsSync(f) ? readFileSync(f, 'utf8') : '';
+  if (!h.includes('id="bao-lo-hong"') || !h.includes('mailto:security@tsudev.com') || !h.includes('Kiểm chứng ↗')) loi.push('security/: thiếu nội dung Báo lỗ hổng hoặc bảng bằng chứng');
+}
+
 console.log(`[check-dist] ${loi.length} lỗi`);
 process.exit(loi.length ? 1 : 0);

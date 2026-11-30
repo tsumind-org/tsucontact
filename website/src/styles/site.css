@@ -300,3 +300,18 @@ kbd { border: 1px solid var(--border-strong); border-bottom-width: 2px; border-r
 .cai-lenh__du pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* Chuỗi dài không dấu cách (vd. "Entry/Combobox/Button/..." trong nhật ký) không được đẩy trang tràn ngang ở 390px */
 .van-ban { overflow-wrap: anywhere; }
+/* Ghi chú dưới tên bằng chứng ở bảng /security/ (phiếu SEC2) */
+.bang--tin-cay th[scope="row"] { white-space: normal; min-width: 14rem; }   /* tên bằng chứng dài + ghi chú: xuống dòng */
+.bang--tin-cay td { overflow-wrap: normal; min-width: 7rem; }
+.bang--tin-cay td:last-child { white-space: nowrap; min-width: 0; }
+/* Màn hẹp: mỗi bằng chứng là một khối dọc, nhãn cột hiện bằng data-nhan (thead vẫn còn cho trình đọc màn hình) */
+@media (max-width: 640px) {
+  .bang--tin-cay thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .bang--tin-cay tr, .bang--tin-cay th[scope="row"], .bang--tin-cay td { display: block; min-width: 0; }
+  .bang--tin-cay tr { border-bottom: 1px solid var(--border); }
+  .bang--tin-cay th[scope="row"], .bang--tin-cay td { border-bottom: 0; }
+  .bang--tin-cay td { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+  .bang--tin-cay td[data-nhan]::before { content: attr(data-nhan) ": "; color: var(--text-muted); }
+  .bang--tin-cay td:last-child { padding-bottom: 0.7rem; }
+}
+.bang__ghi-chu { margin: 0.3rem 0 0; font-weight: 400; font-size: 0.85rem; color: var(--text-secondary); }
