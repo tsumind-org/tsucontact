@@ -70,7 +70,7 @@ for (const l of loi) console.error('[check-dist] LỖI', l);
 // tên miền đang dùng (SITE), Expires còn >= 30 ngày và không quá 1 năm tính từ lúc build - sắp hạn thì dừng build để gia hạn.
 {
   const st = readFileSync(join(dist, '.well-known/security.txt'), 'utf8');
-  const site = SITE.replace(/[.]/g, '\\.');
+  const site = SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');   // thoát MỌI ký tự đặc biệt của RegExp
   if (!/^Contact: mailto:security@tsudev\.com$/m.test(st)) loi.push('security.txt: thiếu Contact: mailto:security@tsudev.com');
   if (!new RegExp(`^Policy: ${site}/security/$`, 'm').test(st)) loi.push(`security.txt: Policy phải là ${SITE}/security/`);
   if (!new RegExp(`^Canonical: ${site}/\\.well-known/security\\.txt$`, 'm').test(st)) loi.push('security.txt: Canonical sai tên miền');
