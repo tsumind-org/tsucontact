@@ -4,7 +4,7 @@
 STRINGS = {
     # --- Chung ---
     'app.tagline': 'Chuyển danh bạ CSV sang vCard',
-    'app.windowTitle': 'Tsu Contact - Chuyển danh bạ CSV sang vCard',
+    'app.windowTitle': 'TsuContact - Chuyển danh bạ CSV sang vCard',
     'common.cancel': 'Hủy',
     'common.close': 'Đóng',
     'common.ok': 'Đồng ý',
@@ -155,8 +155,8 @@ STRINGS = {
     'about.version': 'Phiên bản {version}',
     'about.description': 'Chuyển danh bạ từ tệp CSV sang vCard (.vcf) để nạp vào điện thoại. Mọi xử lý diễn ra trên máy của bạn, ứng dụng không kết nối Internet.',
     'about.product': 'Trang sản phẩm',
-    'about.ecosystem': 'Một sản phẩm của TsuDEV',
+    'about.ecosystem': 'Thuộc hệ sinh thái TsuMIND (trước đây là TsuDEV)',  # TMNC-EXCEPTION: câu chuyển tiếp theo ECOSYSTEM_IDENTITY 4.4
     'about.source': 'Mã nguồn',
-    'about.donate': 'Ủng hộ TsuDEV',
-    'about.donateNote': 'Ủng hộ là tự nguyện, 100% tới nhà phát triển và không mở khóa tính năng nào. Nút mở trang tsudev.com/ung-ho trên trình duyệt.',
+    'about.donate': 'Ủng hộ TsuMIND',
+    'about.donateNote': 'Ủng hộ là tự nguyện, 100% tới nhà phát triển và không mở khóa tính năng nào. Nút mở trang ủng hộ của hệ sinh thái trên trình duyệt.',
 }

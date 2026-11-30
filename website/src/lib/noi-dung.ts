@@ -2,12 +2,13 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { Marked } from 'marked';
+import { SITE, TEN_MIEN, TRANG_CHU_HE } from '../../ten-mien.mjs';
 
-export const SAN_PHAM = 'Tsu Contact';
+export const SAN_PHAM = 'TsuContact';
 export const REPO = 'tsumind-org/tsucontact';
 export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
-export const SITE = 'https://contact.tsudev.com';
+export { SITE, TRANG_CHU_HE };
 
 // Gốc repo: build chạy trong thư mục website/ (npm run build), nên gốc là thư mục cha.
 const GOC = normalize(join(process.cwd(), '..'));
@@ -48,7 +49,7 @@ function viTriLienKet(href: string, tepMd: string): string {
   return `${REPO_URL}/${loai}/main/${encodeURI(tuyetDoi)}${neo ? '#' + neo : ''}`;
 }
 
-/** Liên kết ngoài = http(s) tới host khác trang này (so hostname, không so chuỗi đầu: "contact.tsudev.com.evil.example" là ngoài). */
+/** Liên kết ngoài = http(s) tới host khác trang này (so hostname, không so chuỗi đầu: "contact.<tên miền>.evil.example" là ngoài). */
 export function laNgoai(href: string): boolean {
   if (!/^https?:/i.test(href)) return false;
   try {
@@ -183,7 +184,7 @@ export interface LenhCai { kenh: string; lenh: string; lenhDu: string }
 export interface NhomCai { heDieuHanh: string; lenh: LenhCai[] }
 
 export const NGUON_CATALOG = {
-  pkg: 'https://pkg.tsudev.com/catalog.json',
+  pkg: `https://pkg.${TEN_MIEN}/catalog.json`,
   scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
   brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 } as const;

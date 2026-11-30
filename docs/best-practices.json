@@ -1,12 +1,12 @@
 {
   "fields": {
-    "name": "Tsu Contact",
+    "name": "TsuContact",
     "homepage_url": "https://contact.tsudev.com"
   },
   "criteria": {
     "description_good": [
       "Met",
-      "README.md (Vietnamese) and README.en.md describe what Tsu Contact does: convert CSV contact lists to vCard (.vcf) for phones, fully offline: https://github.com/tsumind-org/tsucontact/blob/main/README.en.md"
+      "README.md (Vietnamese) and README.en.md describe what TsuContact does: convert CSV contact lists to vCard (.vcf) for phones, fully offline: https://github.com/tsumind-org/tsucontact/blob/main/README.en.md"
     ],
     "interact": [
       "Met",

@@ -11,7 +11,7 @@ const base = goc ?? mayChu.base;
 const browser = await chromium.launch();
 for (const cheDo of ['light', 'dark']) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  await context.addInitScript((c) => { try { localStorage.setItem('tsudev-theme', c); } catch { /* bỏ qua */ } }, cheDo);
+  await context.addInitScript((c) => { try { localStorage.setItem('tsudev-theme', c); } catch { /* bỏ qua */ } }, cheDo); // TMNC-EXCEPTION: khoá giao diện chung toàn hệ
   const page = await context.newPage();
   await page.goto(`${base}/`, { waitUntil: 'networkidle' });
   await page.screenshot({ path: `${ra}/trang-chu-${cheDo}.png` });

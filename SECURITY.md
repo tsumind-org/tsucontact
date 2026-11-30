@@ -1,4 +1,4 @@
-# Chính sách bảo mật - Tsu Contact
+# Chính sách bảo mật - TsuContact
 
 ## Báo lỗ hổng
 

@@ -2,7 +2,7 @@
 import Trang from '../layouts/Trang.astro';
 import { banMoiNhat, kenhCai, REPO_URL } from '../lib/noi-dung';
 
-// Bố cục chữ ký `cong-cu` (tsudev-standards v5.0.0 DESIGN_SYSTEM mục 1.2.2): vùng thao tác chính - tải tệp .exe hoặc
+// Bố cục chữ ký `cong-cu` (tsumind-standards v5.0.0 DESIGN_SYSTEM mục 1.2.2): vùng thao tác chính - tải tệp .exe hoặc
 // chép lệnh cài - nằm ngay màn đầu, căn giữa; ảnh, các bước và giới thiệu xếp phía dưới.
 const ban = await banMoiNhat();
 const tep = ban?.goi.find((g) => g.ten.endsWith('.exe')) ?? ban?.goi[0];
@@ -20,7 +20,7 @@ const tinhNang = [
   { t: 'Báo cáo lỗi để sửa', d: 'Xuất các dòng có vấn đề ra tệp CSV mở bằng Excel, sửa xong nạp lại. Tệp báo cáo được chống chèn công thức.' },
   { t: 'vCard chuẩn RFC', d: 'Chạy với Android, iPhone, Google Contacts, Outlook. Họ tên tiếng Việt hiển thị nguyên vẹn, không bị đảo thứ tự.' },
   { t: 'Bảng xem trước nhanh', d: 'Lọc Hợp lệ, Cảnh báo, Lỗi; tìm không dấu; phân trang 10 tới 200 dòng. Chạy mượt với 100.000 liên hệ.' },
-  { t: 'Sáng, Tối, Hệ thống', d: 'Mặc định Tối, hoặc theo hệ điều hành; giao diện tiếng Việt mặc định, có tiếng Anh. Thiết kế đồng bộ hệ sinh thái TsuDEV.' },
+  { t: 'Sáng, Tối, Hệ thống', d: 'Mặc định Tối, hoặc theo hệ điều hành; giao diện tiếng Việt mặc định, có tiếng Anh. Thiết kế đồng bộ hệ sinh thái TsuMIND.' },
 ];
 const baoMat = [
   { t: 'Danh bạ không rời khỏi máy', d: 'Ứng dụng không có mã kết nối mạng, không tài khoản, không thu thập gì. Dữ liệu chỉ nằm trong bộ nhớ khi đang mở.' },
@@ -29,7 +29,7 @@ const baoMat = [
   { t: 'Bản build kiểm chứng được', d: 'Build trên GitHub Actions từ mã nguồn công khai, kèm SHA-256, SBOM và chứng thực nguồn gốc. Phụ thuộc khóa bằng mã băm.' },
 ];
 ---
-<Trang moTa="Tsu Contact: chuyển danh bạ CSV sang vCard để nạp vào điện thoại, kiểm tra từng dòng, chuẩn hóa số Việt Nam, chạy ngoại tuyến, giao diện tiếng Việt." duongDan="/">
+<Trang moTa="TsuContact: chuyển danh bạ CSV sang vCard để nạp vào điện thoại, kiểm tra từng dòng, chuẩn hóa số Việt Nam, chạy ngoại tuyến, giao diện tiếng Việt." duongDan="/">
   <section class="mo-dau mo-dau--cong-cu">
     <!-- Hoạ tiết chữ ký `the-xep`: thẻ danh bạ xếp chồng lệch, TĨNH, vẽ bằng --accent/--glow, phủ <= 15% (mục 1.2.4) -->
     <svg class="hoa-tiet" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
@@ -48,18 +48,18 @@ const baoMat = [
       <div>
         <span class="nhan">{ban ? `Phiên bản ${ban.phienBan} · ${ban.ngay}` : 'Bản mới đang được chuẩn bị'}</span>
         <h1>Danh bạ từ Excel vào điện thoại, <span class="chu-tim">đúng và đủ</span></h1>
-        <p class="mo-dau__phu">Tsu Contact chuyển tệp CSV thành vCard (.vcf), kiểm tra từng số điện thoại trước khi xuất và chỉ cho bạn dòng nào cần sửa. Chạy hoàn toàn trên máy của bạn, không cần mạng, không cần tài khoản.</p>
+        <p class="mo-dau__phu">TsuContact chuyển tệp CSV thành vCard (.vcf), kiểm tra từng số điện thoại trước khi xuất và chỉ cho bạn dòng nào cần sửa. Chạy hoàn toàn trên máy của bạn, không cần mạng, không cần tài khoản.</p>
       </div>
 
       <div class="thao-tac" aria-labelledby="thao-tac-tieu-de">
-        <h2 id="thao-tac-tieu-de" class="an-di">Tải và cài Tsu Contact</h2>
-        <ol class="thao-tac__luong" aria-label="Tsu Contact làm gì">
+        <h2 id="thao-tac-tieu-de" class="an-di">Tải và cài TsuContact</h2>
+        <ol class="thao-tac__luong" aria-label="TsuContact làm gì">
           {luong.map((b) => <li>{b}</li>)}
         </ol>
         {tep ? (
           <a class="nut nut--chinh nut--lon" href={tep.url}>Tải cho Windows <span class="nut__phu">.exe · {mb(tep.kichThuoc)}</span></a>
         ) : (
-          <a class="nut nut--chinh nut--lon" href="/tai-ve/">Tải Tsu Contact</a>
+          <a class="nut nut--chinh nut--lon" href="/tai-ve/">Tải TsuContact</a>
         )}
         {lenhCai && (
           <div class="thao-tac__lenh">
@@ -84,7 +84,7 @@ const baoMat = [
   <section class="muc muc--anh" aria-label="Ảnh ứng dụng">
     <div class="khung">
       <figure class="minh-hoa">
-        <img src="/anh/ung-dung-sang.png" alt="Cửa sổ Tsu Contact: bên trái chọn tệp CSV và ghép cột, bên phải bảng xem trước danh bạ có cột trạng thái Hợp lệ, Cảnh báo, Lỗi" width="1280" height="820" loading="lazy">
+        <img src="/anh/ung-dung-sang.png" alt="Cửa sổ TsuContact: bên trái chọn tệp CSV và ghép cột, bên phải bảng xem trước danh bạ có cột trạng thái Hợp lệ, Cảnh báo, Lỗi" width="1280" height="820" loading="lazy">
         <figcaption>Ba bước trên một màn hình, dữ liệu mẫu</figcaption>
       </figure>
     </div>
@@ -102,7 +102,7 @@ const baoMat = [
   <section class="muc" aria-labelledby="tinh-nang">
     <div class="khung">
       <h2 id="tinh-nang">Làm kỹ phần khó nhất: dữ liệu thật</h2>
-      <p class="muc__dan">Danh bạ gõ tay trong Excel hiếm khi sạch. Tsu Contact được làm để bắt đúng những lỗi hay gặp nhất.</p>
+      <p class="muc__dan">Danh bạ gõ tay trong Excel hiếm khi sạch. TsuContact được làm để bắt đúng những lỗi hay gặp nhất.</p>
       <ul class="the-luoi">
         {tinhNang.map((x) => <li class="the"><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
@@ -116,7 +116,7 @@ const baoMat = [
   <section class="muc" aria-labelledby="bao-mat">
     <div class="khung">
       <h2 id="bao-mat">Riêng tư và an toàn</h2>
-      <p class="muc__dan">Hạng sản phẩm C theo quy ước TsuDEV: chạy ngoại tuyến, không tài khoản. Chi tiết ở trang <a href="/bao-mat/">Bảo mật</a> và <a href="/bao-mat/kien-truc/">Kiến trúc bảo mật</a>.</p>
+      <p class="muc__dan">Hạng sản phẩm C theo quy ước TsuMIND: chạy ngoại tuyến, không tài khoản. Chi tiết ở trang <a href="/bao-mat/">Bảo mật</a> và <a href="/bao-mat/kien-truc/">Kiến trúc bảo mật</a>.</p>
       <ul class="the-luoi">
         {baoMat.map((x) => <li class="the"><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>

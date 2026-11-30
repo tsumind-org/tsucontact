@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# Đóng gói Tsu Contact (PySide6) dạng THƯ MỤC (onedir): dist/tsucontact/ gồm tsucontact.exe + _internal/.
+# Đóng gói TsuContact (PySide6) dạng THƯ MỤC (onedir): dist/tsucontact/ gồm tsucontact.exe + _internal/.
 # Thư mục này được bộ cài Inno Setup (packaging/inno/tsucontact.iss) và gói zip portable đóng gói - scripts/build-win.ps1.
 # Tên file theo .standards/docs/VERSIONING.md mục 2 - lấy từ src/app_info.py (nguồn duy nhất).
 import sys
@@ -22,7 +22,7 @@ VERSION_INFO = VSVersionInfo(
     kids=[
         StringFileInfo([StringTable('042a04b0', [
             StringStruct('CompanyName', PUBLISHER_DISPLAY),
-            StringStruct('FileDescription', 'Tsu Contact - Chuyển danh bạ CSV sang vCard'),
+            StringStruct('FileDescription', 'TsuContact - Chuyển danh bạ CSV sang vCard'),
             StringStruct('FileVersion', APP_VERSION),
             StringStruct('InternalName', APP_SLUG),
             StringStruct('LegalCopyright', COPYRIGHT),
@@ -56,6 +56,8 @@ a = Analysis(
         ('assets/icons/app-64.png', 'assets/icons'),
         ('assets/icons/app-128.png', 'assets/icons'),
         ('assets/icons/app-256.png', 'assets/icons'),
+        ('assets/brand/tsumind/tsumind-logo-horizontal-240w.png', 'assets/brand/tsumind'),
+        ('assets/brand/tsumind/tsumind-logo-horizontal-light-240w.png', 'assets/brand/tsumind'),
         ('assets/fonts/Inter-Regular.ttf', 'assets/fonts'),
         ('assets/fonts/Inter-Medium.ttf', 'assets/fonts'),
         ('assets/fonts/Inter-SemiBold.ttf', 'assets/fonts'),

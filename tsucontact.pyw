@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Tsu Contact - một sản phẩm của tsudev (https://tsudev.com)
+# TsuContact - thuộc hệ sinh thái TsuMIND (trang chủ: src/app_info.py ECOSYSTEM_URL)
 # Điểm khởi chạy mỏng. Toàn bộ mã nguồn nằm trong src/ (xem docs/ARCHITECTURE.md).
 import os
 import sys

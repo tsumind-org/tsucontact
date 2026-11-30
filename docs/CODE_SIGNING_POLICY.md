@@ -1,6 +1,6 @@
 # Code signing policy
 
-Tsu Contact is free, open-source software (Apache-2.0) by [TsuDEV](https://tsudev.com). This page describes how its Windows
+TsuContact is free, open-source software (Apache-2.0) by [TsuMIND](https://tsudev.com). This page describes how its Windows
 release files are built and signed.
 
 ## Signing provider
@@ -23,7 +23,7 @@ GitHub Actions, from a version tag `vYY.M.DDNN`:
 
 Third-party binaries bundled with the application (the Python runtime, Qt for Python / PySide6 libraries) are upstream
 files. They are listed in the SBOM attached to each release and are not signed as our own. Release files carry the product
-name `Tsu Contact` / `tsucontact` and a file version equal to the release version.
+name `TsuContact` / `tsucontact` and a file version equal to the release version.
 
 ## Team roles
 
@@ -41,7 +41,7 @@ tsumind-org GitHub organization, and is required for SignPath accounts.
 This program will not transfer any information to other networked systems unless specifically requested by the user or
 the person installing or operating it.
 
-Tsu Contact runs fully offline: the network module of Qt is excluded from the build, there is no telemetry and no update
+TsuContact runs fully offline: the network module of Qt is excluded from the build, there is no telemetry and no update
 check. Contact data stays in memory and is written only to files the user chooses. Web links (for example the project
 website) open in the user's browser only when the user clicks them. Privacy policy:
 [tsudev.com/privacy](https://tsudev.com/privacy). Security architecture:

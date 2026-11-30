@@ -23,3 +23,11 @@ jobs:
 
       - name: Đối chiếu với bộ quy ước trung tâm
         run: ./scripts/sync-standards.sh --check
+
+      # TM7 B7 (30/11/2026): chặn tên cũ quay lại (TMNC-EXCEPTION: trích tên cũ). Dòng được giữ nằm trong allowlist-legacy.txt hoặc
+      # có TMNC-EXCEPTION trên cùng dòng.
+      - name: Cổng tên TsuMIND (không còn tên cũ ngoài danh sách cho phép)
+        env:
+          NAMING_LEGACY: full
+          NAMING_STRICT: '1'
+        run: .standards/scripts/check-naming.sh
