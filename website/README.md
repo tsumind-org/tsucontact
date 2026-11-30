@@ -23,7 +23,10 @@ npm run dev          # http://localhost:4321
 npm run build        # dựng vào dist/ và kiểm tra
 npm run check:a11y   # axe-core WCAG 2.2 AA, Sáng + Tối (lần đầu: npx playwright install chromium)
 npm run check:theme  # nút đổi giao diện với CSP của production
-npm run deploy       # build rồi `wrangler deploy` (cần `npx wrangler login` với tài khoản Cloudflare của hệ sinh thái)
+npm run deploy       # build rồi `wrangler deploy` - TRƯỚC đó `set -a; . ~/.config/tsumind/cloudflare.env; set +a` (tài khoản sở hữu zone)
 ```
 
 Sau mỗi lần phát hành bản mới, chạy lại `npm run deploy` để trang Tải về cập nhật phiên bản và mã SHA-256.
+
+Lưu ý (30/11/2026): zone tên miền đã sang tài khoản Cloudflare của token `~/.config/tsumind/cloudflare.env`. `wrangler deploy`
+bằng phiên `wrangler login` (OAuth) sẽ đẩy vào tài khoản khác và báo lỗi `code: 10082` (không suy ra được zone).

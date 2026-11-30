@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261130-TM7-tsucontact
 - **Từ**: phiên điều phối `tsudev-standards` (lane B `TM-B-phieu-repo`, phiếu gốc `20261130-TM7R`) - **Đến**: phiên agent của repo `tsucontact`
 - **Thời điểm**: 02:41 30/11/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG phần làm ngay (B0-B9, B11) - phần chờ ở `docs/PLAN.md` Phase TM7b
 - **Phiên bản phiếu**: 3 (30/11/2026, theo D-14..D-18; thay bản 1-2 cùng ngày)
 - **Nhánh git**: tự tạo `chore/tm7-doi-ten-tsumind` từ `main` (một PR riêng, không trộn tính năng)
 
@@ -25,27 +25,27 @@ Phân loại repo: **sản phẩm**.
 
 ## 1. Việc cần làm
 
-- [ ] **B0. Đồng bộ quy ước** lên bản có cổng kiểm tên đầy đủ: `./scripts/sync-standards.sh --ref v10.6.0` (chạy hai lượt;
+- [x] **B0. Đồng bộ quy ước** lên bản có cổng kiểm tên đầy đủ: `./scripts/sync-standards.sh --ref v10.6.0` (chạy hai lượt;
       chưa có nhãn `v10.6.0` thì dùng `--ref main` và ghi lại để nâng nhãn sau). PR riêng nếu repo quen tách đồng bộ.
-- [ ] **B1. Kiểm kê** (dán số vào PR):
+- [x] **B1. Kiểm kê** (dán số vào PR):
       `NAMING_LEGACY=full .standards/scripts/check-naming.sh | tail -3` và theo nhóm:
       `git grep -I -i -c -E 'tsu ?dev' -- . ':!.standards/' | awk -F: '{print $1}' | sed -E 's|/.*||' | sort | uniq -c | sort -rn`.
       Số đo lúc phát phiếu ở mục 4.
-- [ ] **B2. Lập `allowlist-legacy.txt`** ở gốc repo (mỗi dòng một biểu thức đầu dòng `<tệp>:`), chỉ cho phần giữ nguyên văn:
+- [x] **B2. Lập `allowlist-legacy.txt`** ở gốc repo (mỗi dòng một biểu thức đầu dòng `<tệp>:`), chỉ cho phần giữ nguyên văn:
       `^logs/`, `^CHANGELOG.md:` (mục phát hành cũ), tài liệu lịch sử, và dòng trong danh sách KHÔNG ĐỔI (mục 3) không gắn được
       `TMNC-EXCEPTION`. Ngoại lệ tại chỗ: comment `TMNC-EXCEPTION: <lý do>` trên cùng dòng.
-- [ ] **B3. Văn bản hiển thị** (UI, i18n, About, title bar, README, tài liệu, mô tả cửa hàng nháp): `TsuDEV` → `TsuMIND`;
+- [x] **B3. Văn bản hiển thị** (UI, i18n, About, title bar, README, tài liệu, mô tả cửa hàng nháp): `TsuDEV` → `TsuMIND`;
       tên sản phẩm có `Tsu` viết liền (`Tsu Cwico` → `TsuCwico`). Câu tác giả/chủ sở hữu: "Nguyễn Trang Tình Sử (Tsu)" giữ nguyên. TMNC-EXCEPTION: trích dạng cũ để chỉ cách sửa.
-- [ ] **B4. Định danh code** theo bảng mục 2 (lớp, hàm, biến, namespace, module, khoá cấu hình, khoá i18n, CSS,
+- [x] **B4. Định danh code** theo bảng mục 2 (lớp, hàm, biến, namespace, module, khoá cấu hình, khoá i18n, CSS,
       tên tệp/thư mục `tsudev*` thuộc repo). Đổi tên tệp bằng `git mv`. Khoá lưu trạng thái người dùng (localStorage,
       SharedPreferences, registry, tệp cấu hình): **đọc khoá cũ nếu khoá mới trống, ghi khoá mới** - không làm mất cài đặt.
-- [ ] **B5. Tài sản thương hiệu**: thay logo/favicon/icon/OG TsuDEV bằng bộ TsuMIND trong `.standards/assets/brand/tsumind/`
+- [x] **B5. Tài sản thương hiệu**: thay logo/favicon/icon/OG TsuDEV bằng bộ TsuMIND trong `.standards/assets/brand/tsumind/`
       (sau B0) theo `.standards/docs/BRAND_ASSETS.md` mục 16; giữ màu nhấn riêng của sản phẩm (`tokens/products/<id>.json`).
-- [ ] **B6. Đường dẫn máy cũ**: thay `/home/devtsuitstmy` bằng `$HOME`/đường dẫn tương đối khi chạm tới (symlink tương thích còn
+- [x] **B6. Đường dẫn máy cũ**: thay `/home/devtsuitstmy` bằng `$HOME`/đường dẫn tương đối khi chạm tới (symlink tương thích còn
       giữ; không sửa log lịch sử).
-- [ ] **B7. CI**: thêm bước `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` vào workflow PR **sau khi**
+- [x] **B7. CI**: thêm bước `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` vào workflow PR **sau khi**
       B3-B5 xong (cổng đỏ thường trực thì vô tác dụng).
-- [ ] **B8. Định danh app/gói** (D-16, mục 0.5 của `TSUMIND_MIGRATION.md`): đổi `applicationId`/bundle ID/AppUserModelID/
+- [x] **B8. Định danh app/gói** (D-16, mục 0.5 của `TSUMIND_MIGRATION.md`): đổi `applicationId`/bundle ID/AppUserModelID/
       thư mục dữ liệu/registry/URL scheme/mutex/launchd label sang dạng TsuMIND; viết **bước chuyển dữ liệu lần chạy đầu**
       (đọc chỗ cũ nếu chỗ mới trống, không xoá chỗ cũ tới TM11) kèm test; giữ nguyên keystore/khoá ký/khoá updater.
       Nếu app đã có trên cửa hàng: ghi việc [OWNER] tạo listing mới vào `docs/PLAN.md`, không tự gỡ listing cũ.
@@ -55,14 +55,14 @@ Phân loại repo: **sản phẩm**.
       `@tsumind.com` khi TM10 báo xong. CSP/CORS/OAuth redirect: thêm tên mới, **giữ tên cũ** tới TM11.
 - [ ] **B10. Updater + gói** (TM9): kênh cập nhật mới trên `*.tsumind.com`; **bản cầu nối** cuối của kênh/ID cũ cài bản ID mới;
       manifest gói mới theo mục 0.5 (winget ID mới, Scoop/Homebrew rename, APT/RPM gói chuyển tiếp).
-- [ ] **B11. Org/repo GitHub** (D-18, `TSUMIND_MIGRATION.md` mục 0.6): repo này **không tự đổi tên org/repo** - phiên điều
+- [x] **B11. Org/repo GitHub** (D-18, `TSUMIND_MIGRATION.md` mục 0.6): repo này **không tự đổi tên org/repo** - phiên điều
       phối đổi tên org `tsudev-org` → `tsumind-org` (và repo `tsudev*` → `tsumind*`) một lần cho cả hệ rồi nhắn/ghi phiếu. Ngay khi
       có thông báo đó: `git remote set-url origin https://github.com/tsumind-org/<repo>.git`, thay mọi `github.com/tsudev-org`
       trong workflow, manifest, updater, README, badge; kiểm Pages/webhook/OIDC subject (`repo:tsumind-org/...`). Trước thông báo:
       chỉ gom các URL GitHub về một chỗ cấu hình để đổi một dòng. **TUYỆT ĐỐI không tạo lại repo tên cũ.**
-- [ ] **B12. Phần chờ**: mục nào trong B8-B11 chưa mở khoá (mục 5) thì ghi vào `docs/PLAN.md` của repo dưới
+- [x] **B12. Phần chờ**: mục nào trong B8-B11 chưa mở khoá (mục 5) thì ghi vào `docs/PLAN.md` của repo dưới
       `## Phase TM7b - ...` kèm điều kiện mở khoá; làm ngay khi điều kiện đạt, không chờ phiếu mới.
-- [ ] **B13. Báo về**: ghi mục 7 phiếu này (PR, số dòng trước/sau, ngoại lệ, phần chờ); có phiên `tsudev-standards` đang chạy
+- [x] **B13. Báo về**: ghi mục 7 phiếu này (PR, số dòng trước/sau, ngoại lệ, phần chờ); có phiên `tsudev-standards` đang chạy
       thì `SendMessage` một dòng; không thì phiên điều phối tự đo lại khi cập nhật `logs/TM7_TRACKER.md`.
 
 ## 2. Bảng ánh xạ cho repo này
@@ -127,7 +127,28 @@ Phân loại repo: **sản phẩm**.
 
 ## 7. Kết quả xử lý (agent repo `tsucontact` điền)
 
--
+Phiên `tsucontact-d8` (30/11/2026):
+
+- **PR #49** (merge): B0 + B11 - `.standards` v5.0.0 → **v10.7.0** (`tsumind-org/tsumind-standards`); mọi URL
+  `tsudev-org` → `tsumind-org` (9 dòng GÃY + còn lại), `uses: tsumind-org/.github/...@8a393eb` giữ SHA. Bẫy: script
+  `sync-standards.sh` cũ tìm thư mục `tsudev-standards-*` nên không tự nâng được - thay bằng bản v10.7.0 rồi chạy
+  (AKB `LES-20261130-1813-03cc`).
+- **Phát hiện cho phiên điều phối**: `gh attestation verify --repo tsumind-org/<repo>` THẤT BẠI với mọi bản build
+  trước khi đổi tên org (`expected SourceRepositoryOwnerURI ... got https://github.com/tsudev-org`); `--signer-repo`,
+  `--cert-identity-regex` không cứu. Bản cũ chỉ kiểm được bằng `--repo tsudev-org/<repo>` (cần chuyển hướng còn sống)
+  hoặc ngoại tuyến `gh attestation download --repo tsumind-org/<repo>` + `verify --bundle ... --repo tsudev-org/<repo>`.
+  ⇒ Bước 5 mục 0.6 (org trống `tsudev-org`) sẽ làm gãy kiểm chứng trực tuyến bản cũ của MỌI repo; nên ghi cách
+  `--bundle` vào tài liệu kiểm chứng toàn hệ trước bước 5 (AKB `LES-20261130-1813-00ad`).
+- **PR #50**: B1-B9 phần làm ngay. Số dòng `NAMING_LEGACY=full` (ngoài `.standards/`): **715 → 0** ngoài allowlist/
+  `TMNC-EXCEPTION`; `NAMING_STRICT=1` vào CI (`standards.yml`). Logo TsuMIND ở chân trang web + hộp Giới thiệu app.
+  PUBLISHER `tsumind` (không có dữ liệu lưu theo khoá ⇒ không cần bước chuyển), thư mục cài/lối tắt `TsuContact`
+  (Inno AppId, khoá ký: không đổi). Tên miền gom về `src/app_info.py` `DOMAIN_ROOT` + `website/ten-mien.mjs`.
+- **Ngoại lệ**: lịch sử (logs, CHANGELOG cũ, ADR-0001, antivirus 26.11.2101, manifest winget đã nộp); khoá web
+  `tsudev-theme` + Scoop alias `tsudev` (bộ quy ước còn ghi tên cũ - đề nghị trung tâm đổi `ECOSYSTEM_IDENTITY.md`
+  mục 3, `PACKAGING.md`); `ECOSYSTEM_IDENTITY.md` 2.2 còn ghi `| TsuDEV` cho `<title>`/`og:site_name` (repo dùng TsuMIND).
+  Bộ quy ước v10.7.0 đổi nền Sáng `#FAFAFA` → `#EEF1F5`: repo nào chép tay `theme-color` sẽ lệch (đã sửa ở đây).
+- **Phần chờ** (`docs/PLAN.md` Phase TM7b): B9 bật `*.tsumind.com` (30/11/2026 chưa phân giải), B10 winget
+  `tsumind.TsuContact` (PR #486443 ID cũ còn chờ duyệt), email TM10.
 
 ---
 
@@ -138,9 +159,9 @@ repo `tsudev` → `tsumind`, `tsudev-standards` → `tsumind-standards`, `tsudev
 `TsuGameLabs/tsudev-*` → `tsumind-*`. Bảo mật trước/sau: không lệch. URL cũ còn chuyển hướng tới bước 5. **B11 mở khoá - làm ngay:**
 
 - [x] `git remote` trên máy đã đổi: `https://github.com/tsumind-org/tsucontact.git`
-- [ ] Sửa 83 dòng còn `tsudev-org/` hoặc `TsuGameLabs/tsudev-` (ngoài `logs/`, `.standards/`, CHANGELOG):
+- [x] Sửa 83 dòng còn `tsudev-org/` hoặc `TsuGameLabs/tsudev-` (ngoài `logs/`, `.standards/`, CHANGELOG):
       `git grep -nE 'github\.com/tsudev-org|tsudev-org/|TsuGameLabs/tsudev-' -- . ':!logs/' ':!.standards/'`
-- [ ] **Ưu tiên - 9 dòng GÃY thật** (chuyển hướng không cứu; bản phát hành kế sẽ đỏ/sai):
+- [x] **Ưu tiên - 9 dòng GÃY thật** (chuyển hướng không cứu; bản phát hành kế sẽ đỏ/sai):
       - `.github/workflows/build-release-win.yml:3:# Người tải kiểm: gh attestation verify <file>.exe --repo tsudev-org/tsucontact`
       - `.github/workflows/build-release-win.yml:70:      # gh attestation verify SHA256SUMS.txt --repo tsudev-org/tsucontact (phiếu 20261115-01 mục 2.1).`
       - `.github/workflows/build-release-win.yml:111:    uses: tsudev-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d`
@@ -152,6 +173,6 @@ repo `tsudev` → `tsumind`, `tsudev-standards` → `tsumind-standards`, `tsudev
       - `docs/store/antivirus.md:40:| Build | GitHub Actions `build-release-win.yml`, run 44925260875 - chứng thực nguồn gốc SLSA: `gh attestation verify tsucontact_26.1`
       `certificate-identity-regexp`/`--repo`: đổi sang `tsumind-org` cho bản MỚI; tài liệu kiểm bản CŨ giữ tên cũ.
       `uses: tsudev-org/.github/...@<SHA>` → `uses: tsumind-org/.github/...@<SHA>` (giữ nguyên SHA).
-- [ ] Nâng bộ quy ước: `./scripts/sync-standards.sh --ref v10.7.0` (mặc định mới `tsumind-org/tsumind-standards`).
-- [ ] Tên repo cũ BẤT KHẢ XÂM PHẠM (`~/.claude/CLAUDE.md`); KHÔNG tạo lại.
-- [ ] Xong: ghi mục 7, PR xanh. Bước 5 (tạo org trống `tsudev-org`) chỉ làm khi mọi repo về 0 dòng.
+- [x] Nâng bộ quy ước: `./scripts/sync-standards.sh --ref v10.7.0` (mặc định mới `tsumind-org/tsumind-standards`).
+- [x] Tên repo cũ BẤT KHẢ XÂM PHẠM (`~/.claude/CLAUDE.md`); KHÔNG tạo lại.
+- [x] Xong: ghi mục 7, PR xanh. Bước 5 (tạo org trống `tsudev-org`) chỉ làm khi mọi repo về 0 dòng.

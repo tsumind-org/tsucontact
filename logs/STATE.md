@@ -1,10 +1,13 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
-> **Phiên kế tiếp:** đọc phiếu `logs/handover/20261122-01_*`. Phiếu toàn hệ 20261117-P2: đọc `~/projects/logs/handover/20261117-P2_ke-hoach-phan-phoi-tin-cay-da-nen-tang.md` hàng 1 (`tsucontact`) ở mục 3
-> + `.standards/docs/DISTRIBUTION_TRUST.md` (chuẩn v3.7.0) + `.standards/docs/VERSIONING.md` mục 2. Khuôn thẻ/tên tệp mới chỉ áp
-> cho bản phát hành KẾ TIẾP, đọc mục 2.4 (updater đã cài) trước khi đổi.
+> **Phiên kế tiếp:** đọc `docs/PLAN.md` (Phase TM7b - phần chờ của đổi tên TsuMIND) + phiếu
+> `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` mục 7. Kiểm điều kiện mở khoá trước: `curl -sI https://contact.tsumind.com`
+> (200 ⇒ làm B9 ngay), `gh pr view 486443 -R microsoft/winget-pkgs` (winget). Các phiếu 22-27/11 trong `logs/handover/` là
+> phiếu toàn hệ đã nhận, chưa xử lý ở repo này - đọc mục áp dụng cho `tsucontact` trước khi nhận việc mới.
 
 ## Hàng đợi task (làm từ trên xuống)
+- [ ] 👤 **Xoá Worker rác `tsucontact` ở tài khoản Cloudflare OAuth `098cc…`** (phiên tsucontact-d8 lỡ deploy nhầm 30/11/2026, không route, không phục vụ gì; auto mode chặn agent xoá): `npx wrangler delete --name tsucontact` dưới phiên `wrangler login` - KIỂM `wrangler whoami` trước, KHÔNG nạp `cloudflare.env` (tài khoản đó là bản thật).
+- [ ] **TM7b** (`docs/PLAN.md`): B9 bật `*.tsumind.com` khi đích 200 (một dòng `DOMAIN_ROOT` + `website/ten-mien.mjs` + route wrangler); B10 winget `tsumind.TsuContact`; email TM10.
 - [ ] **SignPath Foundation - HOÃN** (👤 chọn 22/11/2026): chỉ nộp khi đạt >= 4/6 ngưỡng (phiếu toàn hệ `20261113-02` mục 5; 22/11 đạt 1/6: 0 sao, 0 người đóng góp ngoài, 149 lượt tải; lotus-share bị từ chối 12/11 vì lý do này) VÀ toàn hệ chọn tsucontact là dự án nộp. Đã sẵn: trang https://contact.tsudev.com/code-signing-policy/ (nguồn `docs/CODE_SIGNING_POLICY.md`), nội dung đơn `tools/signpath/don.json`, người nộp `~/.config/tsudev/signpath-applicant.json` (NGOÀI repo), công cụ `cd website && node ../tools/signpath/nop-don.mjs [--submit] [--headed]` (mặc định chỉ điền thử + chụp ảnh). Được duyệt ⇒ đổi mục "Signing provider" của chính sách sang câu ghi công, tích hợp action SignPath vào `build-release-win.yml`.
 - [ ] **winget** `tsudev.TsuContact` ⏳ CHỜ MODERATOR: PR cũ #477388 bị bot ĐÓNG (nhánh rỗng). 22/11/2026 gửi mới **winget-pkgs #486443** - 26.11.2201, `InstallerType: inno`, `Scope: user`, ProductCode `{6F1C2B7E-4A0D-4E5B-9C3A-7D2E1B8F4C60}_is1`, `winget validate` đạt; manifest ở `packaging/winget/manifests/`. Khi merge: thêm `"winget"` vào `channels` + khai `winget: 'tsudev.TsuContact'` ở tsudev `packages/ui/src/lib/ecosystem.ts`. Bản sau: tự động hoá (komac chưa cài ở WSL; `WINGET_TOKEN` có trong secret repo). Gửi PR bằng tài khoản gh mặc định `tsudev-tsudev` (chủ fork), qua API, không clone.
 - [x] **Best Practices passing** ✅ 17/11/2026 (phiên tsudev-27): hồ sơ [16836](https://www.bestpractices.dev/projects/16836) passing 100% - câu trả lời `docs/best-practices.json` (mỗi Met có bằng chứng), thêm CONTRIBUTING.md + mẫu issue (#30); huy hiệu ở README. Còn: good first issue (phiếu 20261113-03).
@@ -20,6 +23,7 @@
 |---|---|---|
 
 ## Đã hoàn thành (mới nhất trên cùng)
+- 30/11/2026 - **Phiên tsucontact-d8 - TM7 đổi tên TsuMIND**: PR #49 (bộ quy ước v10.7.0 + URL `tsumind-org`), PR #50 (hiển thị TsuContact/TsuMIND, logo TsuMIND, PUBLISHER `tsumind`, tên miền gom một chỗ, cổng tên NAMING_STRICT vào CI, 715 → 0 dòng); deploy contact.tsudev.com bằng `~/.config/tsumind/cloudflare.env` (zone đã sang tài khoản đó - OAuth deploy nhầm, AKB ISS). Phát hiện: chứng thực bản cũ chỉ kiểm được bằng org cũ (AKB LES-20261130-1813-00ad).
 - 22/11/2026 - **Lượt 2 (tsucontact-6b)**: xoá Release nháp v26.11.2101 (giữ thẻ); trang Code signing policy + hồ sơ SignPath soạn sẵn, HOÃN nộp (PR #46, deploy); winget #486443 qua bước 1-7 kiểm định.
 - 22/11/2026 - **Phiên agent-tsucontact (tsucontact-6)**: VirusTotal bản 26.11.2101 lên 3/74 (thêm Microsoft `Wacatac.B!ml`) ⇒ bỏ bản đó (giữ nháp). Đo 7 cách đóng gói trên CI ⇒ PR #44: onedir + bootloader PyInstaller dựng từ nguồn + bộ cài Inno Setup (lzma2/max không solid) + zip portable. Phát hành **v26.11.2201** (Release nháp trước, tag build: cả hai tệp **0/74**, SHA256SUMS + attestation đạt, cài/chạy/gỡ thật trên Windows) rồi công bố; deploy contact.tsudev.com (trang Tải về hiện bộ cài + zip); Scoop `tsucontact` 26.11.2201 dùng zip (scoop-bucket#27, CI cài thật xanh); winget-pkgs #486443. Phiếu `20261122-01`.
 - 21/11/2026 - **Phiên agent-contact (tsucontact-5b)**: phiếu STD50 đóng (PR #39 bản sắc hồng san hô + Nunito + bo `tron`; PR #40 bố cục `cong-cu` + hoạ tiết `the-xep`, trang Bắt đầu của app; deploy contact.tsudev.com 2 lần); phiếu PRO1 đóng (ADR-0002: không Pro, không đồng bộ, không dữ liệu rời máy); phiếu V1 áp cho bản **26.11.2101** (`tsucontact_{v}_windows-x64-setup.exe`, tiêu đề `Tsu Contact {v}`); `.standards` v5.0.0.
@@ -47,6 +51,7 @@
 - 19/08/2026 - Khởi tạo bộ quy ước v1.0.0
 
 ## Quyết định quan trọng
+- 30/11/2026 - **TM7**: tên miền gom ở `src/app_info.py` `DOMAIN_ROOT` (app + bộ cài qua `build-win.ps1` `/D...`) và `website/ten-mien.mjs`; KHÔNG rải URL `tsudev.com`/`tsumind.com` vào mã. Dòng giữ tên cũ phải nằm trong `allowlist-legacy.txt` (cú pháp grep BRE) hoặc có `TMNC-EXCEPTION`; CI chặn bằng `NAMING_STRICT=1`. Kiểm màu nền web đọc từ `.standards/tokens/tokens.css`, không chép tay.
 - 22/11/2026 - **Đóng gói Windows = onedir + bộ cài Inno Setup + zip portable** (bỏ PyInstaller một tệp): onefile bị antivirus học máy gắn cờ kể cả khi tự dựng bootloader. `-setup.exe` là bộ cài theo người dùng (không admin), AppId Inno `{6F1C2B7E-4A0D-4E5B-9C3A-7D2E1B8F4C60}` KHÔNG đổi. Scoop dùng zip; winget dùng bộ cài. Bootloader dựng từ sdist có hash (`PYINSTALLER_COMPILE_BOOTLOADER=1`) trong workflow. Phát hành: tạo Release NHÁP trước rồi mới đẩy tag; VirusTotal sạch mới `--draft=false`.
 - 21/11/2026 - **Bản sắc sản phẩm** (tsudev-standards v5.0.0): màu/bo góc/font/hoạ tiết CHỈ đọc từ `.standards/tokens/products/contact.json` (web: `products.css` + `data-product`; app: `src/services/tokens.py`). KHÔNG tự khai màu ở repo này; muốn đổi ⇒ PR vào tsudev-standards.
 - 21/11/2026 - **Không có Pro/đồng bộ** (ADR-0002): app không gọi mạng; nếu sau này cần thì chỉ đồng bộ cấu hình, không bao giờ nội dung danh bạ.
