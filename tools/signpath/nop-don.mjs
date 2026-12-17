@@ -26,14 +26,14 @@ const gh = async (u) => (await fetch(`https://api.github.com/${u}`, { headers: {
 const repo = await gh(`repos/${REPO}`);
 const rel = (await gh(`repos/${REPO}/releases?per_page=100`)).filter((r) => !r.draft);
 const sc = await (await fetch(`https://api.securityscorecards.dev/projects/github.com/${REPO}`)).json();
-const wg = await fetch('https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/t/tsudev/TsuContact', { headers: { 'User-Agent': 'tsucontact-signpath' } });
+const wg = await fetch('https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/t/tsumind/TsuContact', { headers: { 'User-Agent': 'tsucontact-signpath' } });
 const so = {
   so_ban: rel.length,
   ban_moi: rel[0]?.tag_name ?? '',
   luot_tai: rel.flatMap((r) => r.assets).reduce((t, a) => t + a.download_count, 0),
   sao: repo.stargazers_count,
   scorecard: sc.score ?? 'n/a',
-  winget: wg.ok ? ' and winget (winget install tsudev.TsuContact)' : '',
+  winget: wg.ok ? ' and winget (winget install tsumind.TsuContact)' : '',
 };
 const thay = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => String(so[k] ?? ''));
 console.log('Số đo:', so);
