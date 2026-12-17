@@ -8,7 +8,7 @@
 ^docs/store/antivirus\.md:
 
 # 2. Manifest winget ĐÃ NỘP (tsudev.TsuContact 26.11.1601, 26.11.2201 - PR winget-pkgs #486443 đang chờ duyệt).
-#    ID mới tsumind.TsuContact làm ở TM7b/B10 (docs/PLAN.md).
+#    ID mới tsumind.TsuContact ở packaging/winget/manifests/t/tsumind/ (DP-0006); giữ bản cũ tới khi đóng PR đó.
 ^packaging/winget/manifests/t/tsudev/
 
 # 3. Tệp của bộ quy ước chép vào repo (đổi ở trung tâm).
@@ -39,9 +39,9 @@
 #    SourceRepositoryOwnerURI) - xem AKB LES-20261130-1813-00ad.
 ^[^:]*:[0-9]*:.*--repo tsudev-org/tsucontact
 
-# 10. TM7 B10 CHỜ: winget ID tsudev.TsuContact (PR #486443 đang chờ duyệt); ID mới tsumind.TsuContact khi B10 mở khoá.
-^packaging/package\.json:[0-9]*:  "winget": "tsudev\.TsuContact"
-^tools/signpath/nop-don\.mjs:[0-9]*:.*tsudev[/.]TsuContact
+# 10. Manifest winget mã mới: mục gỡ cài đặt mà bộ cài 26.11.2201 ghi thật trên Windows (Publisher, DisplayName cũ).
+^packaging/winget/manifests/t/tsumind/TsuContact/26\.11\.2201/.*Publisher: TsuDEV
+^packaging/winget/manifests/t/tsumind/TsuContact/26\.11\.2201/.*DisplayName: Tsu Contact
 
 # 11. Kế hoạch chuyển đổi: docs/PLAN.md mô tả tên cũ → mới của TM7/TM7b.
 ^docs/PLAN\.md:

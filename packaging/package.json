@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "tsucontact",
-  "winget": "tsudev.TsuContact",
+  "winget": "tsumind.TsuContact",
   "homepage": "https://contact.tsudev.com",
   "license": "Apache-2.0",
   "description": {
