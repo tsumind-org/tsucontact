@@ -249,7 +249,7 @@ def test_mo_trinh_duyet_phai_qua_xac_nhan(app, monkeypatch, accept):
     monkeypatch.setattr(about.QDesktopServices, 'openUrl', lambda u: opened.append(u.toString()) or True)
 
     def fakeExec(self):
-        assert not opened
+        assert len(opened) == (len(asked) if accept else 0)   # đang hỏi thì địa chỉ này chưa mở
         assert self.cancelButton.isDefault() and not self.openButton.isDefault()
         asked.append(self.windowTitle())
         return QDialog.DialogCode.Accepted if accept else QDialog.DialogCode.Rejected
