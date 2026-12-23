@@ -144,7 +144,10 @@ STRINGS = {
     'about.description': 'Converts contacts from a CSV file to vCard (.vcf) for importing into a phone. Everything runs on your computer; the app never connects to the Internet.',
     'about.product': 'Product page',
     'about.ecosystem': 'Part of the TsuMIND ecosystem (formerly TsuDEV)',  # TMNC-EXCEPTION: transition wording, ECOSYSTEM_IDENTITY 4.4
-    'about.source': 'Source code',
-    'about.donate': 'Support TsuMIND',
-    'about.donateNote': 'Support is voluntary, goes 100% to the developer and unlocks no features. The button opens the ecosystem support page in your browser.',
+    'exit.title': 'Open the {target} on {host}?',
+    'exit.body': 'TsuContact will open the address below in your browser. You can come back to TsuContact at any time.',
+    'exit.open': 'Open the {target}',
+    'exit.cancel': 'Cancel',
+    'exit.home': 'home page',
+    'exit.product': 'product page',
 }

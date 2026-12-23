@@ -90,7 +90,7 @@ $appVersion = (& $Python -c "from src.app_info import APP_VERSION; print(APP_VER
 $portableName = (& $Python -c "from src.app_info import PORTABLE_BASENAME; print(PORTABLE_BASENAME)").Trim()
 Write-Step "Bộ cài: $releaseName.exe"
 # Tên hiển thị + URL: nguồn duy nhất src/app_info.py (TM7 B9 - đổi tên miền chỉ sửa một dòng DOMAIN_ROOT).
-$innoInfo = (& $Python -c "import json; from src import app_info as a; print(json.dumps({'Publisher': a.PUBLISHER_DISPLAY, 'PublisherUrl': a.ECOSYSTEM_URL, 'SupportUrl': a.SUPPORT_URL, 'UpdatesUrl': a.REPO_URL + '/releases', 'Copyright': a.COPYRIGHT}))") | ConvertFrom-Json
+$innoInfo = (& $Python -c "import json; from src import app_info as a; print(json.dumps({'Publisher': a.PUBLISHER_DISPLAY, 'PublisherUrl': a.ECOSYSTEM_URL, 'SupportUrl': a.SUPPORT_URL, 'UpdatesUrl': a.SUPPORT_URL + '/tai-ve/', 'Copyright': a.COPYRIGHT}))") | ConvertFrom-Json
 $innoDefs = @($innoInfo.PSObject.Properties | ForEach-Object { "/D$($_.Name)=$($_.Value)" })
 & $Iscc /Qp "/DAppVersion=$appVersion" "/DSourceDir=$appDir" "/DOutputBase=$releaseName" @innoDefs "/O$releaseDir" (Join-Path $repoRoot 'packaging\inno\tsucontact.iss')
 Invoke-Checked 'Inno Setup'
