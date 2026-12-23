@@ -2,7 +2,7 @@
 
 ## Báo lỗ hổng
 
-**KHÔNG mở issue công khai.** Dùng [Báo cáo lỗ hổng riêng tư của GitHub](https://github.com/tsumind-org/tsucontact/security/advisories/new).
+**KHÔNG mở issue công khai.** Viết thư tới [security@tsumind.com](mailto:security@tsumind.com) hoặc dùng [Báo cáo lỗ hổng riêng tư của GitHub](https://github.com/tsumind-org/tsucontact/security/advisories/new).
 Vui lòng gửi: phiên bản, cách tái hiện (tệp CSV mẫu **không chứa dữ liệu thật**), tác động.
 
 Cam kết phản hồi trong 7 ngày, bản sửa cho lỗi nghiêm trọng trong 30 ngày. Quy trình chung của hệ

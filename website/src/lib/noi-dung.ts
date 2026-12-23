@@ -2,18 +2,17 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { Marked } from 'marked';
-import { SITE, TEN_MIEN, TRANG_CHU_HE } from '../../ten-mien.mjs';
+import { SITE, TRANG_CHU_HE } from '../../ten-mien.mjs';
 
 export const SAN_PHAM = 'TsuContact';
-export const REPO = 'tsumind-org/tsucontact';
-export const REPO_URL = `https://github.com/${REPO}`;
-export const RELEASES_URL = `${REPO_URL}/releases/latest`;
+// Chỉ để đọc bản phát hành lúc build. MUST NOT đưa ra trang (PRODUCT_POLICY 3.10, ADR-0046 bộ quy ước).
+const REPO = 'tsumind-org/tsucontact'; // GHLINK-MAY: gọi API đọc bản phát hành lúc build
 export { SITE, TRANG_CHU_HE };
 
 // Gốc repo: build chạy trong thư mục website/ (npm run build), nên gốc là thư mục cha.
 const GOC = normalize(join(process.cwd(), '..'));
 
-/** Tệp .md của repo -> đường dẫn trên website. Tệp khác của repo trỏ về GitHub. */
+/** Tệp .md của repo -> đường dẫn trên website. Tệp khác không có trang: chỉ hiện chữ, không liên kết. */
 export const TRANG_MD: Record<string, string> = {
   'README.md': '/',
   'SECURITY.md': '/bao-mat/',
@@ -39,14 +38,17 @@ export function slug(text: string): string {
   return s.replace(/&[a-z#0-9]+;/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 }
 
-function viTriLienKet(href: string, tepMd: string): string {
-  if (/^(https?:|mailto:|#)/.test(href)) return href;
+// Địa chỉ mã nguồn của hệ trên GitHub: website không dẫn tới (PRODUCT_POLICY 3.10).
+const LA_GITHUB_HE = /(github\.com|githubusercontent\.com)(\/|%2F)(orgs(\/|%2F))?(tsumind-org|tsudev-org|tsudev-tsudev|tsumind-dev|tsumind-tsudev)\b/i;   // TMNC-EXCEPTION: regex chặn tên tổ chức cũ
+
+// Đích của liên kết trong tệp .md; null = không có trang tương ứng, bỏ liên kết.
+function viTriLienKet(href: string, tepMd: string): string | null {
+  if (/^(https?:|mailto:|#)/.test(href)) return LA_GITHUB_HE.test(href) ? null : href;
   const [duong, neo] = href.split('#', 2);
   const tuyetDoi = normalize(join(dirname(tepMd), decodeURI(duong))).replace(/\\/g, '/').replace(/\/$/, '');
   const trang = TRANG_MD[tuyetDoi];
   if (trang) return neo ? `${trang.split('#')[0]}#${neo}` : trang;
-  const loai = /\.[A-Za-z0-9_-]+$/.test(tuyetDoi) ? 'blob' : 'tree';
-  return `${REPO_URL}/${loai}/main/${encodeURI(tuyetDoi)}${neo ? '#' + neo : ''}`;
+  return null;
 }
 
 /** Liên kết ngoài = http(s) tới host khác trang này (so hostname, không so chuỗi đầu: "contact.<tên miền>.evil.example" là ngoài). */
@@ -80,11 +82,13 @@ export function renderMd(tepMd: string, opts: { boTieuDeDau?: boolean; md?: stri
       link({ href, title, tokens }) {
         const text = this.parser.parseInline(tokens);
         const dich = viTriLienKet(href, tepMd);
+        if (dich === null) return text;
         const ngoai = laNgoai(dich) ? ' target="_blank" rel="noopener noreferrer"' : '';
         return `<a href="${thoat(dich)}"${title ? ` title="${thoat(title)}"` : ''}${ngoai}>${text}</a>`;
       },
       image({ href, title, text }) {
-        return `<img src="${thoat(viTriLienKet(href, tepMd))}" alt="${thoat(text)}"${title ? ` title="${thoat(title)}"` : ''} loading="lazy">`;
+        const nguon = viTriLienKet(href, tepMd);
+        return nguon === null ? thoat(text) : `<img src="${thoat(nguon)}" alt="${thoat(text)}"${title ? ` title="${thoat(title)}"` : ''} loading="lazy">`;
       },
     },
   });
@@ -111,7 +115,7 @@ export function changelogMoiNhat(soMuc: number): string {
 // Bản phát hành
 
 export interface GoiTai { nenTang: string; ten: string; url: string; sha256: string; kichThuoc: number; loai: string }
-export interface BanPhatHanh { tag: string; phienBan: string; ngay: string; url: string; goi: GoiTai[]; tepSums: { ten: string; url: string }[] }
+export interface BanPhatHanh { tag: string; phienBan: string; ngay: string; goi: GoiTai[] }
 
 /** Nền tảng theo hậu tố tên tệp (scripts/build-win.ps1). Thứ tự = thứ tự hiển thị. */
 export const NEN_TANG: { ma: string; ten: string; mau: RegExp }[] = [
@@ -134,7 +138,7 @@ let boNho: Promise<BanPhatHanh | null> | undefined;
 
 /**
  * Bản phát hành mới nhất, lấy lúc build từ GitHub (SHA-256 từ các tệp *SHA256SUMS.txt).
- * Trả null khi repo chưa có bản phát hành nào (API trả 404): trang vẫn build và chỉ tới trang phát hành.
+ * Trả null khi repo chưa có bản phát hành nào (API trả 404): trang vẫn build, không có nút tải.
  * Lỗi mạng/API khác: dừng build, đừng đưa lên trang một danh sách tải sai.
  */
 export function banMoiNhat(): Promise<BanPhatHanh | null> {
@@ -144,7 +148,7 @@ export function banMoiNhat(): Promise<BanPhatHanh | null> {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers });
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-    const r = await res.json() as { tag_name: string; published_at: string; html_url: string; assets: { name: string; browser_download_url: string; size: number }[] };
+    const r = await res.json() as { tag_name: string; published_at: string; assets: { name: string; browser_download_url: string; size: number }[] };
     const bang = new Map<string, string>();
     const tepSums = r.assets.filter((a) => a.name.endsWith('SHA256SUMS.txt'));
     for (const s of tepSums) {
@@ -160,16 +164,16 @@ export function banMoiNhat(): Promise<BanPhatHanh | null> {
       // Bộ cài .exe trước, zip portable sau.
       const hop = r.assets.filter((x) => nt.mau.test(x.name)).sort((x, y) => Number(y.name.endsWith('.exe')) - Number(x.name.endsWith('.exe')));
       for (const a of hop) {
-        goi.push({ nenTang: nt.ma, ten: a.name, url: a.browser_download_url, sha256: bang.get(a.name) ?? '', kichThuoc: a.size, loai: loaiGoi(a.name) });
+        // Nút tải đi qua chính website: public/_redirects chuyển tiếp /tai/<thẻ>/<tệp> (ADR-0046 mục 2.1).
+        const url = `/tai/${encodeURIComponent(r.tag_name)}/${encodeURIComponent(a.name)}`;
+        goi.push({ nenTang: nt.ma, ten: a.name, url, sha256: bang.get(a.name) ?? '', kichThuoc: a.size, loai: loaiGoi(a.name) });
       }
     }
     return {
       tag: r.tag_name,
       phienBan: r.tag_name.replace(/^v/, ''),
       ngay: r.published_at.slice(0, 10).split('-').reverse().join('/'),
-      url: r.html_url,
       goi,
-      tepSums: tepSums.map((s) => ({ ten: s.name, url: s.browser_download_url })),
     };
   })();
   return boNho;
@@ -184,9 +188,7 @@ export interface LenhCai { kenh: string; lenh: string; lenhDu: string }
 export interface NhomCai { heDieuHanh: string; lenh: LenhCai[] }
 
 export const NGUON_CATALOG = {
-  pkg: `https://pkg.${TEN_MIEN}/catalog.json`,
-  scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
-  brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
+  scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json', // GHLINK-MAY: đọc catalog lúc build
 } as const;
 
 type GoiCatalog = { name: string; homepage?: string; replacedBy?: string | null; install?: unknown; installFull?: unknown };
@@ -219,7 +221,7 @@ let boNhoCai: Promise<NhomCai[]> | undefined;
 
 export function kenhCai(): Promise<NhomCai[]> {
   boNhoCai ??= (async () => {
-    const [pkg, scoop, brew] = await Promise.all([taiCatalog('pkg'), taiCatalog('scoop'), taiCatalog('brew')]);
+    const scoop = await taiCatalog('scoop');
     const khai = JSON.parse(docTep('packaging/package.json')) as { winget?: string; channels?: string[] };
     const win: LenhCai[] = [];
     if (khai.winget && khai.channels?.includes('winget')) {
@@ -227,20 +229,8 @@ export function kenhCai(): Promise<NhomCai[]> {
       win.push({ kenh: 'winget', lenh, lenhDu: lenh });
     }
     for (const g of scoop.filter(cuaSite)) win.push({ kenh: 'Scoop', lenh: chuoi(g.install), lenhDu: chuoi(g.installFull) || chuoi(g.install) });
-    const mac: LenhCai[] = brew.filter(cuaSite).map((g) => ({ kenh: 'Homebrew', lenh: chuoi(g.install), lenhDu: chuoi(g.installFull) || chuoi(g.install) }));
-    const linux: LenhCai[] = [];
-    for (const g of pkg.filter(cuaSite)) {
-      const ngan = (g.install ?? {}) as Record<string, unknown>;
-      const du = (g.installFull ?? {}) as Record<string, unknown>;
-      for (const [k, nhan] of [['apt', 'APT (Debian, Ubuntu)'], ['dnf', 'DNF (Fedora, RHEL)']] as const) {
-        if (chuoi(ngan[k])) linux.push({ kenh: nhan, lenh: chuoi(ngan[k]), lenhDu: chuoi(du[k]) || chuoi(ngan[k]) });
-      }
-    }
-    const nhom: NhomCai[] = [
-      { heDieuHanh: 'Windows', lenh: win },
-      { heDieuHanh: 'macOS', lenh: mac },
-      { heDieuHanh: 'Linux', lenh: linux },
-    ];
+    // Chỉ Windows: không liệt kê nền tảng không phát triển (PRODUCT_POLICY 5.1 điểm 4a).
+    const nhom: NhomCai[] = [{ heDieuHanh: 'Windows', lenh: win }];
     return nhom.map((n) => ({ ...n, lenh: n.lenh.filter((l) => l.lenh) })).filter((n) => n.lenh.length > 0);
   })();
   return boNhoCai;

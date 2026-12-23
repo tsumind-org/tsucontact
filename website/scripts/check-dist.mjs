@@ -23,6 +23,11 @@ function kiemTra(tep, html) {
   if (!/^(.+ - )?TsuContact \| TsuMIND$/.test(title)) loi.push(`${ten}: title sai khuôn: ${title}`);
   if (!html.includes('<meta property="og:site_name" content="TsuMIND">')) loi.push(`${ten}: thiếu og:site_name TsuMIND`);
   if (!html.includes(`<link rel="canonical" href="${SITE}/`)) loi.push(`${ten}: thiếu canonical`);
+  // Không dẫn hay nhắc tới kho mã nguồn của hệ, không kêu gọi góp tiền (PRODUCT_POLICY 3.7, 3.10; ADR-0046, ADR-0047).
+  // Chính sách bảo mật, chính sách ký mã, nhật ký: giữ nguyên văn tài liệu, chỉ bỏ liên kết và địa chỉ kho.
+  if (/github\.com\/(orgs\/)?tsu|(tsumind-org|tsudev-org|tsudev-tsudev)\/tsu/i.test(html)) loi.push(`${ten}: còn địa chỉ kho mã nguồn của hệ`);   // TMNC-EXCEPTION: regex chặn tên tổ chức cũ
+  if (!/^\/(bao-mat|nhat-ky|ban-quyen|code-signing-policy)\//.test(ten) && /github/i.test(html)) loi.push(`${ten}: còn nhắc GitHub`);
+  if (!/^\/nhat-ky\//.test(ten) && /ủng hộ|donate/i.test(html)) loi.push(`${ten}: còn lời kêu gọi ủng hộ`);   // UNGHO-MAY: chính lớp chặn lời kêu gọi ủng hộ
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
@@ -61,17 +66,21 @@ const scriptSrc = csp.split(';').map((x) => x.trim()).find((x) => x.startsWith('
 if (!scriptSrc.split(/\s+/).includes("'self'")) loi.push(`_headers: CSP thiếu script-src 'self' (theme.js sẽ bị chặn): ${csp}`);
 if (/'unsafe-(inline|eval)'/.test(csp)) loi.push(`_headers: CSP không được có 'unsafe-inline'/'unsafe-eval'`);
 if (!existsSync(join(dist, 'theme.js'))) loi.push('thiếu dist/theme.js');
+// Lớp chuyển tiếp nút tải (ADR-0046): phải có đúng dòng này, nếu không mọi nút Tải về ra 404.
+const DONG_TAI = '/tai/:the/:tep https://github.com/tsumind-org/tsucontact/releases/download/:the/:tep 302';   // GHLINK-MAY: so khớp dòng chuyển tiếp của _redirects
+if (!readFileSync(join(dist, '_redirects'), 'utf8').split(/\r?\n/).includes(DONG_TAI)) loi.push('_redirects: thiếu dòng chuyển tiếp /tai/:the/:tep');
 for (const [ten, duong] of lienKet) {
+  if (/^\/tai\/v[0-9][0-9A-Za-z.-]*\/[0-9A-Za-z._-]+$/.test(duong)) continue;   // chuyển tiếp qua _redirects
   const dich = join(dist, decodeURI(duong));
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết nội bộ gãy: ${duong}`);
 }
 for (const l of loi) console.error('[check-dist] LỖI', l);
-// security.txt (RFC 9116, phiếu 20261125-SEC2 E4): có mailto security@tsudev.com, Policy trỏ /security/, Canonical đúng
+// security.txt (RFC 9116, phiếu 20261125-SEC2 E4): có mailto security@tsumind.com, Policy trỏ /security/, Canonical đúng
 // tên miền đang dùng (SITE), Expires còn >= 30 ngày và không quá 1 năm tính từ lúc build - sắp hạn thì dừng build để gia hạn.
 {
   const st = readFileSync(join(dist, '.well-known/security.txt'), 'utf8');
   const site = SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');   // thoát MỌI ký tự đặc biệt của RegExp
-  if (!/^Contact: mailto:security@tsudev\.com$/m.test(st)) loi.push('security.txt: thiếu Contact: mailto:security@tsudev.com');
+  if (!/^Contact: mailto:security@tsumind\.com$/m.test(st)) loi.push('security.txt: thiếu Contact: mailto:security@tsumind.com');
   if (!new RegExp(`^Policy: ${site}/security/$`, 'm').test(st)) loi.push(`security.txt: Policy phải là ${SITE}/security/`);
   if (!new RegExp(`^Canonical: ${site}/\\.well-known/security\\.txt$`, 'm').test(st)) loi.push('security.txt: Canonical sai tên miền');
   const het = Date.parse(st.match(/^Expires: (\S+)$/m)?.[1] ?? '');
@@ -82,7 +91,7 @@ for (const l of loi) console.error('[check-dist] LỖI', l);
 {
   const f = join(dist, 'security/index.html');
   const h = existsSync(f) ? readFileSync(f, 'utf8') : '';
-  if (!h.includes('id="bao-lo-hong"') || !h.includes('mailto:security@tsudev.com') || !h.includes('Kiểm chứng ↗')) loi.push('security/: thiếu nội dung Báo lỗ hổng hoặc bảng bằng chứng');
+  if (!h.includes('id="bao-lo-hong"') || !h.includes('mailto:security@tsumind.com') || !h.includes('Kiểm chứng ↗')) loi.push('security/: thiếu nội dung Báo lỗ hổng hoặc bảng bằng chứng');
 }
 
 console.log(`[check-dist] ${loi.length} lỗi`);
