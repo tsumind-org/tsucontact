@@ -25,9 +25,6 @@
 ^packaging/inno/tsucontact\.iss:[0-9]*:; Bản <= 26\.11\.2201 cài vào
 ^packaging/inno/tsucontact\.iss:[0-9]*:; TM7 (30/11/2026): lối tắt đổi tên
 
-# 6. Scoop: tên bucket cục bộ "tsudev" theo .standards/docs/PACKAGING.md (đổi ở bộ quy ước trước).
-^README[.a-z]*\.md:[0-9]*:scoop bucket add tsudev 
-^README[.a-z]*\.md:[0-9]*:scoop install tsudev/
 
 # 7. Giấy phép / nhãn hiệu: tên cũ vẫn là nhãn hiệu của chủ sở hữu.
 ^NOTICE:[0-9]*:"TsuMIND" (formerly "TsuDEV")
