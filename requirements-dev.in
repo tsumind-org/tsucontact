@@ -3,7 +3,6 @@
 pytest
 hypothesis
 pyinstaller
-pillow            # chỉ dùng cho tools/gen_icons.py, KHÔNG đóng gói vào app
 ruff
 pip-audit
 cyclonedx-bom     # SBOM CycloneDX cho mỗi bản phát hành
