@@ -156,7 +156,10 @@ STRINGS = {
     'about.description': 'Chuyển danh bạ từ tệp CSV sang vCard (.vcf) để nạp vào điện thoại. Mọi xử lý diễn ra trên máy của bạn, ứng dụng không kết nối Internet.',
     'about.product': 'Trang sản phẩm',
     'about.ecosystem': 'Thuộc hệ sinh thái TsuMIND (trước đây là TsuDEV)',  # TMNC-EXCEPTION: câu chuyển tiếp theo ECOSYSTEM_IDENTITY 4.4
-    'about.source': 'Mã nguồn',
-    'about.donate': 'Ủng hộ TsuMIND',
-    'about.donateNote': 'Ủng hộ là tự nguyện, 100% tới nhà phát triển và không mở khóa tính năng nào. Nút mở trang ủng hộ của hệ sinh thái trên trình duyệt.',
+    'exit.title': 'Mở {target} trên {host}?',
+    'exit.body': 'TsuContact sẽ mở trình duyệt của bạn tới địa chỉ dưới đây. Bạn có thể quay lại TsuContact bất cứ lúc nào.',
+    'exit.open': 'Mở {target}',
+    'exit.cancel': 'Huỷ',
+    'exit.home': 'trang chủ',
+    'exit.product': 'trang sản phẩm',
 }

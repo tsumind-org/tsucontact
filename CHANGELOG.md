@@ -5,6 +5,8 @@ Quy ước đặt tên bản phát hành: `.standards/docs/VERSIONING.md` mục 
 
 ## Chưa phát hành
 
+- **Bỏ nút Ủng hộ và liên kết mã nguồn** trong hộp Giới thiệu: TsuContact không nhận tiền dưới bất kỳ hình thức nào.
+- **Hỏi trước khi mở trình duyệt**: liên kết trong hộp Giới thiệu hiện địa chỉ đầy đủ và chờ bạn đồng ý.
 - **TsuDEV đổi tên thành TsuMIND** (phiếu TM7): tên sản phẩm viết liền **TsuContact** (cửa sổ, Giới thiệu, bộ cài, lối
   tắt Start Menu); hộp Giới thiệu và chân trang website có khối "Thuộc hệ sinh thái TsuMIND" với logo mới; bản quyền
   `© TsuMIND`. Cài đặt của bạn giữ nguyên (thư mục `%LOCALAPPDATA%\tsucontact` không đổi). Bộ cài bản mới tự xoá lối

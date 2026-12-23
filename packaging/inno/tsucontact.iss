@@ -29,7 +29,7 @@
   #error Thiếu /DSupportUrl (SUPPORT_URL)
 #endif
 #ifndef UpdatesUrl
-  #error Thiếu /DUpdatesUrl (REPO_URL/releases)
+  #error Thiếu /DUpdatesUrl (SUPPORT_URL/tai-ve/)
 #endif
 #ifndef Copyright
   #error Thiếu /DCopyright (COPYRIGHT)

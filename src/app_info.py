@@ -16,16 +16,12 @@ APP_AUTHOR = "TsuMIND"
 PUBLISHER = "tsumind"
 PUBLISHER_DISPLAY = "TsuMIND"
 
-# Tên miền (TM7 B9): MỘT chỗ cấu hình cho app + bộ cài. Đổi sang "tsumind.com" khi `curl -sI https://contact.tsumind.com`
+# Tên miền trang sản phẩm (TM7 B9): MỘT chỗ cấu hình cho app + bộ cài. Đổi sang "tsumind.com" khi `curl -sI https://contact.tsumind.com`
 # trả 200 (30/11/2026: tên miền mới chưa phân giải).
 DOMAIN_ROOT = "tsudev.com"  # TMNC-EXCEPTION: tên miền cũ tới khi *.tsumind.com phục vụ (TM7 B9)
-ECOSYSTEM_URL = f"https://{DOMAIN_ROOT}"
+ECOSYSTEM_URL = "https://tsumind.com"
 # Trang sản phẩm - thay cho liên kết Facebook cũ (chủ project không còn dùng, 10/11/2026).
 SUPPORT_URL = f"https://contact.{DOMAIN_ROOT}"
-REPO_URL = "https://github.com/tsumind-org/tsucontact"
-# Ủng hộ tự nguyện: app chỉ mở trang trung tâm, không nhúng số tài khoản/QR
-# (phiếu 20261112-01 + quyết định 20261112-02 mục 2).
-DONATE_URL = f"{ECOSYSTEM_URL}/ung-ho"
 COPYRIGHT = "Copyright (c) 2026 TsuMIND"
 
 # Tên file phát hành (không phần mở rộng) - dùng cho PyInstaller và scripts/build-win.ps1.
