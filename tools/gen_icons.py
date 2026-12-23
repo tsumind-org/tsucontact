@@ -8,7 +8,8 @@ script này. (Trước 13/11 nguồn là con cú dùng chung, ghim SHA-256; ghim
 `brand-assets.mjs --check` để bắt mọi lệch giữa ảnh gốc và bản sinh.)
 Đối chiếu SHA-256 ở BRAND_SHA256 bên dưới; lệch nghĩa là nguồn đã đổi, lấy lại từ repo tsumind.
 
-Chạy: python tools/gen_icons.py   (cần Pillow)
+Chạy: python tools/gen_icons.py   (cần Pillow: `python -m pip install pillow`; không nằm trong
+requirements-dev vì CVE-2026-137940 chưa có bản vá và CI không dùng tới)
 Quy tắc: .standards/docs/BRAND_ASSETS.md mục 7 - .ico nhiều lớp 16..256, nội suy LANCZOS, giữ alpha.
 """
 from __future__ import annotations

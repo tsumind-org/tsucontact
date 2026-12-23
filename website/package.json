@@ -19,5 +19,11 @@
     "@axe-core/playwright": "4.14.0",
     "playwright": "1.65.0",
     "wrangler": "4.158.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
+    "ws": "^8.23.0"
   }
 }
