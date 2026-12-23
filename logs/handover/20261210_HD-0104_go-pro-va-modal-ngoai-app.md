@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0104
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, HD-0090 + HD-0091) - **Đến**: `tsumind-org/tsucontact`
 - **Thời điểm**: 02:30 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ 24/12/2026. A: không có mã Pro. B: hết hiệu lực, `HD-0251` và ADR-0047 bỏ nút ủng hộ (gỡ ở #71, #72). C: đã có (`src/ui/about.py`, `ExternalLinkDialog` và danh sách ghim). Đồng bộ bộ quy ước theo dõi ở `HD-0245`
 - **Ưu tiên / hạn**: cao - gộp vào lần phát hành kế tiếp
 - **Phiếu liên quan**: HD-0090, HD-0091 (repo website chính gửi bộ quy ước), ADR-0030
 
