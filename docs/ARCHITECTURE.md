@@ -74,7 +74,7 @@ Tệp CSV (kéo-thả hoặc chọn)  --Task nền-->  readCsv: kích thước <
 | Dữ liệu cá nhân còn trên đĩa | Chỉ giữ trong RAM; xóa `contacts_data.db` bản cũ để lại khi khởi động | `test_xoa_csdl_tam_cua_ban_cu` |
 | Ghi hỏng / ghi đè tệp nguồn | Ghi nguyên tử; chặn đích trùng tệp CSV nguồn; hộp thoại hỏi trước khi ghi đè | `test_loi_giua_chung_*`, `test_khong_ghi_de_tep_nguon` |
 | settings.json bị sửa tay / hỏng | Chỉ nhận khóa biết trước, kiểm từng giá trị, trần 64 KB | `test_gia_tri_hong_*` |
-| Mở URL lạ | Chỉ mở 3 URL cố định trong `app_info.py` (`openTrustedUrl`) | - |
+| Mở URL lạ | Chỉ mở 2 URL cố định trong `app_info.py` (`openTrustedUrl`), hỏi trước khi mở, mặc định Huỷ | `test_mo_trinh_duyet_phai_qua_xac_nhan` |
 | Dữ liệu CSV hiển thị như HTML | Nhãn hiển thị dữ liệu đặt `PlainText`; bảng dùng model, không render HTML | - |
 | Chuỗi cung ứng | Khóa hash, `--require-hashes`, pip-audit, SBOM CycloneDX, action ghim SHA (PR CI) | CI |
 | Đa luồng Qt | Thread nền chỉ phát Signal; kết quả tác vụ cũ bị bỏ nhờ `generation` | `test_ui.py` |
@@ -99,7 +99,6 @@ powershell -File scripts\test-gui-win.ps1 -Visible   # thấy cửa sổ thật
 
 ## 8. Nợ kỹ thuật
 
-1. Chưa có trình cài đặt (shortcut Start Menu, gỡ cài đặt) - bản phát hành là 1 file `.exe`.
-2. Chưa có chứng thư ký số OV/EV - SmartScreen vẫn cảnh báo lần đầu; đối chiếu `SHA256SUMS.txt`
+1. Chưa có chứng thư ký số OV/EV - SmartScreen vẫn cảnh báo lần đầu; đối chiếu `SHA256SUMS.txt`
    và chứng thực nguồn gốc bản build (GitHub attestation) thay thế.
-3. Đổi chủ đề áp lại QSS toàn app (~1 giây trên máy chậm) - chấp nhận được, tối ưu khi cần.
+2. Đổi chủ đề áp lại QSS toàn app (~1 giây trên máy chậm) - chấp nhận được, tối ưu khi cần.

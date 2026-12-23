@@ -63,6 +63,6 @@ application is also published.
 
 ## Reporting a problem
 
-Report a security problem or a suspected mis-signed file privately as described in
-[SECURITY.md](https://github.com/tsumind-org/tsucontact/blob/main/SECURITY.md). The team will cooperate with any
+Report a security problem or a suspected mis-signed file privately to
+[security@tsumind.com](mailto:security@tsumind.com). The team will cooperate with any
 investigation by SignPath Foundation.

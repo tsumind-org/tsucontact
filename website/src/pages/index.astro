@@ -1,6 +1,6 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { banMoiNhat, kenhCai, REPO_URL } from '../lib/noi-dung';
+import { banMoiNhat, kenhCai } from '../lib/noi-dung';
 
 // Bố cục chữ ký `cong-cu` (tsumind-standards v5.0.0 DESIGN_SYSTEM mục 1.2.2): vùng thao tác chính - tải tệp .exe hoặc
 // chép lệnh cài - nằm ngay màn đầu, căn giữa; ảnh, các bước và giới thiệu xếp phía dưới.
@@ -26,7 +26,7 @@ const baoMat = [
   { t: 'Danh bạ không rời khỏi máy', d: 'Ứng dụng không có mã kết nối mạng, không tài khoản, không thu thập gì. Dữ liệu chỉ nằm trong bộ nhớ khi đang mở.' },
   { t: 'Không thể chèn liên hệ giả', d: 'Mọi trường được thoát ký tự theo RFC 6350; ký tự vô hình và ký tự đảo chiều chữ dùng để giả mạo tên bị loại bỏ.' },
   { t: 'Chống tệp độc hại', d: 'Giới hạn kích thước, số dòng, số cột, độ dài từng ô; tệp nhị phân hay .xlsx đổi đuôi bị từ chối với thông báo rõ ràng.' },
-  { t: 'Bản build kiểm chứng được', d: 'Build trên GitHub Actions từ mã nguồn công khai, kèm SHA-256, SBOM và chứng thực nguồn gốc. Phụ thuộc khóa bằng mã băm.' },
+  { t: 'Bản build kiểm chứng được', d: 'Build tự động từ mã nguồn mở, kèm mã SHA-256 và SBOM để đối chiếu. Phụ thuộc khóa bằng mã băm.' },
 ];
 ---
 <Trang moTa="TsuContact: chuyển danh bạ CSV sang vCard để nạp vào điện thoại, kiểm tra từng dòng, chuẩn hóa số Việt Nam, chạy ngoại tuyến, giao diện tiếng Việt." duongDan="/">
@@ -125,10 +125,10 @@ const baoMat = [
 
   <section class="muc" aria-labelledby="ma-nguon">
     <div class="khung">
-      <h2 id="ma-nguon">Mã nguồn công khai</h2>
-      <p class="muc__dan">Toàn bộ mã nguồn, bộ kiểm thử và quy trình build nằm trên GitHub để bất kỳ ai cũng kiểm chứng được ứng dụng làm gì với danh bạ của bạn.</p>
+      <h2 id="ma-nguon">Phần mềm mã nguồn mở</h2>
+      <p class="muc__dan">TsuContact phát hành theo giấy phép Apache 2.0. Cách ứng dụng xử lý danh bạ của bạn được mô tả ở trang Kiến trúc bảo mật.</p>
       <div class="mo-dau__nut">
-        <a class="nut nut--phu" href={REPO_URL} target="_blank" rel="noopener noreferrer">Mã nguồn trên GitHub</a>
+        <a class="nut nut--phu" href="/bao-mat/kien-truc/">Kiến trúc bảo mật</a>
         <a class="nut nut--phu" href="/nhat-ky/">Nhật ký thay đổi</a>
       </div>
     </div>

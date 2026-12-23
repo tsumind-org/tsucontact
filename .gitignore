@@ -270,3 +270,4 @@ __pypackages__/
 *.vcf
 /logs/*.log
 /logs/*.tmp
+.wrangler/
