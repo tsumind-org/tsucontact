@@ -20,8 +20,8 @@ Một sản phẩm của [TsuMIND](https://tsudev.com).
 Cài bằng [Scoop](https://scoop.sh) (tự kiểm SHA-256, tự cập nhật):
 
 ```powershell
-scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
-scoop install tsudev/tsucontact
+scoop bucket add tsumind https://tsumind.com/git/scoop-bucket
+scoop install tsumind/tsucontact
 ```
 
 Hoặc tải tay:

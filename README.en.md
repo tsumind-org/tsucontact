@@ -17,8 +17,8 @@ A [TsuMIND](https://tsudev.com) product. Website: <https://contact.tsudev.com>. 
 With [Scoop](https://scoop.sh) (verifies SHA-256, updates automatically):
 
 ```powershell
-scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
-scoop install tsudev/tsucontact
+scoop bucket add tsumind https://tsumind.com/git/scoop-bucket
+scoop install tsumind/tsucontact
 ```
 
 Or download the installer `tsucontact_<version>_windows-x64-setup.exe` (per-user, no admin rights, Start Menu shortcut,
