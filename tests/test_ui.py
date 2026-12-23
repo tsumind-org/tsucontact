@@ -221,8 +221,8 @@ def test_gioi_thieu_co_khoi_he_sinh_thai_tsumind(app, theme):
     # TsuMIND; mọi liên kết vẫn nằm trong danh sách cho phép (không mở URL tuỳ ý).
     from PySide6.QtWidgets import QLabel
 
-    from src.app_info import APP_NAME, COPYRIGHT, DONATE_URL, ECOSYSTEM_URL, SUPPORT_URL
-    from src.ui.about import AboutDialog, openTrustedUrl
+    from src.app_info import APP_NAME, COPYRIGHT, ECOSYSTEM_URL, SUPPORT_URL
+    from src.ui.about import AboutDialog
 
     dlg = AboutDialog(loadTokens(theme))
     try:
@@ -234,5 +234,40 @@ def test_gioi_thieu_co_khoi_he_sinh_thai_tsumind(app, theme):
         assert 'TsuMIND' in COPYRIGHT
     finally:
         dlg.deleteLater()
-    assert DONATE_URL.startswith(ECOSYSTEM_URL) and SUPPORT_URL.startswith('https://contact.')
-    assert openTrustedUrl('https://evil.example') is False
+    assert ECOSYSTEM_URL == 'https://tsumind.com' and SUPPORT_URL.startswith('https://contact.')
+
+
+@pytest.mark.parametrize('accept', [False, True])
+def test_mo_trinh_duyet_phai_qua_xac_nhan(app, monkeypatch, accept):
+    # PRODUCT_POLICY 3.9: Huỷ thì không mở; đồng ý thì mở đúng một lần; ngoài danh sách thì không hỏi, không mở.
+    from PySide6.QtWidgets import QDialog
+
+    from src.app_info import ECOSYSTEM_URL, SUPPORT_URL
+    from src.ui import about
+
+    opened, asked = [], []
+    monkeypatch.setattr(about.QDesktopServices, 'openUrl', lambda u: opened.append(u.toString()) or True)
+
+    def fakeExec(self):
+        assert not opened
+        assert self.cancelButton.isDefault() and not self.openButton.isDefault()
+        asked.append(self.windowTitle())
+        return QDialog.DialogCode.Accepted if accept else QDialog.DialogCode.Rejected
+    monkeypatch.setattr(about.ExternalLinkDialog, 'exec', fakeExec)
+
+    t = loadTokens('light')
+    for bad in ('https://evil.example', 'https://github.com/tsumind-org/tsucontact', 'http://tsumind.com', 'https://tsumind.com.evil.vn'):
+        assert about.openTrustedUrl(bad, t) is False
+    assert asked == [] and opened == []
+    for url in (ECOSYSTEM_URL, SUPPORT_URL):
+        assert about.openTrustedUrl(url, t) is accept
+    assert len(asked) == 2 and opened == ([ECOSYSTEM_URL, SUPPORT_URL] if accept else [])
+
+
+def test_khong_con_loi_keu_goi_ung_ho_va_lien_ket_github():
+    # ADR-0046, ADR-0047 bộ quy ước.
+    import re
+    from pathlib import Path
+
+    for f in Path(__file__).resolve().parent.parent.joinpath('src').rglob('*.py'):
+        assert not re.search(r'ung-ho|donat|[Ủủ]ng hộ|github\.com', f.read_text(encoding='utf-8'), re.I), f.name
