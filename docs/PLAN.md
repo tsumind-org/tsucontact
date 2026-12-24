@@ -51,4 +51,4 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 - [ ] Modal khoá hai nút: Cập nhật, Xuất dữ liệu
 - [ ] Test: bản cũ thấy yêu cầu cập nhật; có bản mới mà chưa dưới mức tối thiểu vẫn khoá, không có nút bỏ qua; mất mạng thì không khoá
 - [ ] Khai đủ `update_gate`, `silent_update`, `version_raise`; bước `nang-ban-ke.py --kiem-da-noi` trong workflow phát hành; mục sản phẩm trong bản kê chung
-- [ ] Bộ cài đúng `INSTALL_LOCATIONS.md`, thử trên Windows thật
+- [ ] Bộ cài đúng `INSTALL_LOCATIONS.md`, thử trên Windows thật. Gồm ca bản cũ cài cho mọi người dùng ở Program Files: bản mới cài song song, nên nhật ký phát hành phải hướng dẫn gỡ bản cũ trước

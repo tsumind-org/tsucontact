@@ -50,8 +50,8 @@ VersionInfoVersion={#AppVersion}.0
 VersionInfoCompany={#Publisher}
 VersionInfoDescription=TsuContact - bộ cài
 VersionInfoProductName=TsuContact
-; Cài theo người dùng vào thư mục TsuMIND chung (INSTALL_LOCATIONS mục 2). Bản cũ cài ở "{userpf}\Tsu Contact" hoặc
-; "{userpf}\TsuContact": UsePreviousAppDir (mặc định yes) giữ thư mục đó khi nâng cấp.
+; Cài theo người dùng vào thư mục TsuMIND chung (INSTALL_LOCATIONS mục 2). Bản cũ cài theo người dùng: UsePreviousAppDir (mặc định yes)
+; giữ thư mục cũ khi nâng cấp. Bản cũ cài cho mọi người dùng (Program Files) không được nâng cấp: người dùng gỡ trước (Phase CN1).
 DefaultDirName={userpf}\TsuMIND\TsuContact
 DefaultGroupName=TsuMIND
 DisableProgramGroupPage=yes
