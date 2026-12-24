@@ -50,12 +50,12 @@ VersionInfoVersion={#AppVersion}.0
 VersionInfoCompany={#Publisher}
 VersionInfoDescription=TsuContact - bộ cài
 VersionInfoProductName=TsuContact
-; Bản <= 26.11.2201 cài vào "{autopf}\Tsu Contact": UsePreviousAppDir (mặc định yes) giữ thư mục đó khi nâng cấp.
-DefaultDirName={autopf}\TsuContact
-DefaultGroupName=TsuContact
+; Cài theo người dùng vào thư mục TsuMIND chung (INSTALL_LOCATIONS mục 2). Bản cũ cài ở "{userpf}\Tsu Contact" hoặc
+; "{userpf}\TsuContact": UsePreviousAppDir (mặc định yes) giữ thư mục đó khi nâng cấp.
+DefaultDirName={userpf}\TsuMIND\TsuContact
+DefaultGroupName=TsuMIND
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
@@ -82,9 +82,11 @@ Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs 
 ; TM7 (30/11/2026): lối tắt đổi tên "Tsu Contact" -> "TsuContact"; xoá lối tắt tên cũ để không còn hai biểu tượng sau nâng cấp.
 Type: files; Name: "{autoprograms}\Tsu Contact.lnk"
 Type: files; Name: "{autodesktop}\Tsu Contact.lnk"
+; Lối tắt chuyển vào nhóm TsuMIND của Start Menu: xoá lối tắt cũ ở gốc.
+Type: files; Name: "{autoprograms}\TsuContact.lnk"
 
 [Icons]
-Name: "{autoprograms}\TsuContact"; Filename: "{app}\tsucontact.exe"
+Name: "{autoprograms}\TsuMIND\TsuContact"; Filename: "{app}\tsucontact.exe"
 Name: "{autodesktop}\TsuContact"; Filename: "{app}\tsucontact.exe"; Tasks: desktopicon
 
 [Run]
