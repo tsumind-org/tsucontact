@@ -19,13 +19,13 @@ const don = JSON.parse(readFileSync(join(thuMuc, 'don.json'), 'utf8'));
 const tepNguoi = ['tsumind', 'tsudev'].map((d) => join(homedir(), '.config', d, 'signpath-applicant.json')).find((p) => existsSync(p)); // TMNC-EXCEPTION: đọc thư mục cũ nếu mới chưa có
 if (!tepNguoi) throw new Error('Thiếu ~/.config/tsumind/signpath-applicant.json');
 const nguoi = JSON.parse(readFileSync(tepNguoi, 'utf8'));
-const REPO = 'tsumind-org/tsucontact';
+const REPO = 'tsumind-org/tsucontact'; // GHLINK-MAY: công cụ của người giữ kho, chỉ đọc số đo để nộp đơn ký mã
 
 // Số đo thật lúc chạy - không gõ tay.
-const gh = async (u) => (await fetch(`https://api.github.com/${u}`, { headers: { 'User-Agent': 'tsucontact-signpath' } })).json();
+const gh = async (u) => (await fetch(`https://api.github.com/${u}`, { headers: { 'User-Agent': 'tsucontact-signpath' } })).json(); // GHLINK-MAY: công cụ của người giữ kho, chỉ đọc số đo để nộp đơn ký mã
 const repo = await gh(`repos/${REPO}`);
 const rel = (await gh(`repos/${REPO}/releases?per_page=100`)).filter((r) => !r.draft);
-const sc = await (await fetch(`https://api.securityscorecards.dev/projects/github.com/${REPO}`)).json();
+const sc = await (await fetch(`https://api.securityscorecards.dev/projects/github.com/${REPO}`)).json(); // GHLINK-MAY: công cụ của người giữ kho, chỉ đọc số đo để nộp đơn ký mã
 const wg = await fetch('https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/t/tsumind/TsuContact', { headers: { 'User-Agent': 'tsucontact-signpath' } });
 const so = {
   so_ban: rel.length,
