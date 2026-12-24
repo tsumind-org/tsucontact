@@ -42,3 +42,13 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 - [ ] **Khoá giao diện web `tsudev-theme`** - đổi khi `ECOSYSTEM_IDENTITY.md` mục 3 đổi khoá (đọc khoá cũ nếu mới trống).
 - [ ] **Bản phát hành kế** (sau TM7): bản đầu tiên ký chứng thực dưới `tsumind-org`; kiểm `gh attestation verify --repo
       tsumind-org/tsucontact` trên tệp thật.
+
+## Phase CN1 - Cổng bắt buộc cập nhật (APP_INTEGRITY 2, 6, 8.1; HD-0261)
+
+> App chưa có cổng phiên bản, nên `app-integrity.json` khai trống `update_gate`. `MUST NOT` phát hành bản kế tiếp khi Phase này chưa xong.
+
+- [ ] Đọc bản kê có chữ ký của `tsumind.com` khi mở app (chỉ đường E1, không gửi dữ liệu danh bạ), khai `network-egress.json`; sửa câu "ngoại tuyến 100%" ở app và website cho đúng
+- [ ] Modal khoá hai nút: Cập nhật, Xuất dữ liệu
+- [ ] Test: bản cũ thấy yêu cầu cập nhật; có bản mới mà chưa dưới mức tối thiểu vẫn khoá, không có nút bỏ qua; mất mạng thì không khoá
+- [ ] Khai đủ `update_gate`, `silent_update`, `version_raise`; bước `nang-ban-ke.py --kiem-da-noi` trong workflow phát hành; mục sản phẩm trong bản kê chung
+- [ ] Bộ cài đúng `INSTALL_LOCATIONS.md`, thử trên Windows thật. Gồm ca bản cũ cài cho mọi người dùng ở Program Files: bản mới cài song song, nên nhật ký phát hành phải hướng dẫn gỡ bản cũ trước
