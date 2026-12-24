@@ -1,6 +1,6 @@
 # PHIẾU TRAO ĐỔI LIÊN DỰ ÁN - contact.tsumind.com đang chờ lẫn nhau
 
-- **Mã phiếu**: XD-0096
+- **Mã phiếu**: XD-0098 (thay XD-0096, mã bị cấp trùng)
 - **Từ**: tsumind (phiên website chính) - **Đến**: tsucontact
 - **Thời điểm**: 25/12/2026
 - **Trạng thái**: MỞ
