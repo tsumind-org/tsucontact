@@ -45,6 +45,7 @@ from src.ui.about import AboutDialog, openTrustedUrl
 from src.ui.mapping import MappingPanel
 from src.ui.preview import PreviewPanel
 from src.ui.theme import applyTheme
+from src.ui.update_badge import appIcon
 from src.ui.update_lock import UpdateLockPage
 from src.ui.widgets import Card, DropZone, Task, Toast, button, label
 from src.utils.resource_path import resourcePath
@@ -74,7 +75,7 @@ class MainWindow(QMainWindow):
 
         self.setMinimumSize(1040, 680)
         self.resize(1280, 820)
-        self.setWindowIcon(QPixmap(resourcePath('assets/icons/app-256.png')))
+        self.setWindowIcon(appIcon(0))
 
         page = QWidget()
         page.setObjectName('page')
@@ -164,13 +165,16 @@ class MainWindow(QMainWindow):
 
     def _applyUpdateLock(self) -> None:
         version = self.gate.required
-        if version == (self.lockPage.version or None):
+        behind = self.gate.behind
+        if (version, behind) == (self.lockPage.version or None, self.lockPage.behind):
             return
-        self.lockPage.setVersion(version or '')
-        self.lockPage.showStatus('')
+        # Chuyển trang khoá trước, vẽ huy hiệu sau: lỗi trang trí không được cản màn khoá.
         self.pages.setCurrentIndex(1 if version else 0)
         for shortcut in self.shortcuts:
             shortcut.setEnabled(not version)
+        self.lockPage.setVersion(version or '', behind)
+        self.lockPage.showStatus('')
+        self.setWindowIcon(appIcon(behind))
         if version:
             self.lockPage.updateButton.setFocus()
 

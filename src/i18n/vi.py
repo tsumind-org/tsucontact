@@ -167,6 +167,8 @@ STRINGS = {
     # --- Bắt buộc cập nhật (APP_INTEGRITY 2.2) ---
     'update.title': 'Cần cập nhật ứng dụng',
     'update.body': 'Đã có phiên bản {new}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản {old} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.',
+    'update.badge.warning': 'Có phiên bản mới - cần cập nhật',
+    'update.badge.critical': 'Đã cũ nhiều phiên bản - cần cập nhật ngay',
     'update.now': 'Cập nhật ngay',
     'update.export': 'Xuất dữ liệu',
     'update.nothing': 'Chưa có danh bạ nào để xuất. TsuContact không lưu danh bạ trên máy, tệp CSV gốc của bạn vẫn còn nguyên.',

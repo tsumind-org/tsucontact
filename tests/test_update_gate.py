@@ -170,6 +170,37 @@ def test_coBanMoiChuaDuoiMucToiThieu_vanKhoa_khongCoNutBoQua(openWindow):
     assert not any(s.isEnabled() for s in window.shortcuts)
 
 
+@pytest.mark.parametrize(('entry', 'behind'), [
+    ({'latest': '99.12.3199', 'recent': ['99.12.3199', APP_VERSION]}, 1),
+    ({'latest': '99.12.3199', 'recent': ['99.12.3199', '99.12.3101', APP_VERSION]}, 2),
+    ({'latest': '99.12.3199'}, 1),
+    ({'latest': '99.12.3199', 'recent': ['99.12.3101', '99.12.3001']}, 1),
+    ({'latest': '99.12.3199', 'recent': ['99.12.3199', '99.12.3101', '99.12.3101']}, 1),
+    ({'latest': '99.12.3199', 'recent': ['99.12.3199', '99.12.3101', 7]}, 1),
+    ({'platforms': {'windows': {'latest': '99.12.3199', 'recent': ['99.12.3199', '99.12.3101']}}}, 2),
+    ({'latest': APP_VERSION, 'recent': [APP_VERSION]}, 0),
+])
+def test_demSoBanCham(entry, behind):
+    payload, signature = signed({'github': entry})
+    manifest = ug.verifyManifest(payload, signature, time.time(), KEYS)
+    assert manifest.behind(APP_VERSION, 'tsucontact', 'github', 'windows') == behind
+
+
+def test_huyHieuBanCu_doiBieuTuong_coNhan_roiGoKhiMoKhoa(openWindow):
+    from src.ui.update_badge import ICON_SIZES, appIcon
+    replies = [signed({'github': {**NEW, 'recent': ['99.12.3199', '99.12.3101', APP_VERSION]}})]
+    window = openWindow(lambda: replies[-1])
+    assert window.lockPage.logo.accessibleName() == 'Đã cũ nhiều phiên bản - cần cập nhật ngay'
+    assert sorted(s.width() for s in window.windowIcon().availableSizes()) == list(ICON_SIZES)
+    none, one, many = (appIcon(n).pixmap(64, 64).toImage() for n in (0, 1, 2))
+    assert none != one != many != none
+    replies.append(signed({'github': {'latest': APP_VERSION}}, issued=int(time.time()) + 1))
+    window.gate.check()
+    window._applyUpdateLock()
+    assert not window.isLocked
+    assert [s.width() for s in window.windowIcon().availableSizes()] == [256]
+
+
 def test_nutXuat_chuaCoDanhBa_noiRo_coDanhBa_ghiTep(openWindow, tmp_path, monkeypatch):
     from PySide6.QtWidgets import QApplication, QFileDialog
 

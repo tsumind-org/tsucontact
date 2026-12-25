@@ -15,6 +15,10 @@
     "no_skip_test": {
       "test": "tests/test_update_gate.py",
       "case": "test_coBanMoiChuaDuoiMucToiThieu_vanKhoa_khongCoNutBoQua"
+    },
+    "badge": {
+      "icons": "assets/icons-update",
+      "test": "tests/test_update_gate.py"
     }
   },
   "legacy_mechanism": null,

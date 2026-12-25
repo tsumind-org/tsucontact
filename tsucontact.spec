@@ -56,6 +56,7 @@ a = Analysis(
         ('assets/icons/app-64.png', 'assets/icons'),
         ('assets/icons/app-128.png', 'assets/icons'),
         ('assets/icons/app-256.png', 'assets/icons'),
+        ('assets/icons-update/*.png', 'assets/icons-update'),
         ('assets/brand/tsumind/tsumind-logo-horizontal-240w.png', 'assets/brand/tsumind'),
         ('assets/brand/tsumind/tsumind-logo-horizontal-light-240w.png', 'assets/brand/tsumind'),
         ('assets/fonts/Inter-Regular.ttf', 'assets/fonts'),
