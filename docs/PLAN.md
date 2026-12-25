@@ -27,7 +27,7 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 
 > Kiểm 30/11/2026 tối: `contact.tsumind.com` chưa phân giải; winget #486443 OPEN (Validation-Completed, chờ moderator).
 
-- [x] **B9 bật tên miền mới** (mã xong 25/12/2026: chính route này tạo bản ghi DNS và chứng chỉ, không có gì khác để chờ). Việc: `DOMAIN_ROOT = "tsumind.com"` (`src/app_info.py`), mặc định `website/ten-mien.mjs`, thêm
+- [x] **B9 bật tên miền mới** (đã triển khai 25/12/2026, trang trả 200: chính route này tạo bản ghi DNS và chứng chỉ, không có gì khác để chờ). Việc: `DOMAIN_ROOT = "tsumind.com"` (`src/app_info.py`), mặc định `website/ten-mien.mjs`, thêm
       route `contact.tsumind.com` vào `website/wrangler.jsonc` (GIỮ route cũ tới TM11), sửa `public/robots.txt`,
       `public/.well-known/security.txt`, `assets/brand/brand.json` `domain` (chạy `brand-assets.mjs`), liên kết trong
       README/README.en/CODE_SIGNING_POLICY/ADR-0002/best-practices/`tools/signpath/don.json`/`packaging/package.json`;

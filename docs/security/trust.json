@@ -1,30 +1,22 @@
 {
   "$comment": "Nguồn dữ liệu trang /security/ của website TsuContact (phiếu 20261125-SEC2). Chỉ ghi số đo THẬT: mỗi mục 'bang_chung' có liên kết tới trang kết quả do bên thứ ba lưu trữ + ngày đo (YYYY-MM-DD). Không có liên kết kiểm chứng => đưa vào 'chua_co' kèm lý do. website/src/lib/tin-cay.ts dừng build khi thiếu trường, liên kết trỏ về chính website, hoặc ngày đo cũ hơn 120 ngày so với 'cap_nhat'.",
-  "cap_nhat": "2026-11-30",
+  "cap_nhat": "2026-12-25",
   "bang_chung": [
     {
       "ma": "E5",
       "ten": "SSL Labs (Qualys)",
       "ket_qua": "A+ trên cả 4 địa chỉ IPv4/IPv6",
-      "lien_ket": "https://www.ssllabs.com/ssltest/analyze.html?d=contact.tsudev.com&hideResults=on",
-      "ngay_do": "2026-11-30",
+      "lien_ket": "https://www.ssllabs.com/ssltest/analyze.html?d=contact.tsumind.com&hideResults=on",
+      "ngay_do": "2026-12-25",
       "ghi_chu": "Kiểm cấu hình TLS của website; bấm liên kết để chạy lại (không công khai lên bảng xếp hạng)."
     },
     {
       "ma": "E6",
       "ten": "Mozilla HTTP Observatory",
       "ket_qua": "A+ (140 điểm, đạt 12/12 bài kiểm tra)",
-      "lien_ket": "https://developer.mozilla.org/en-US/observatory/analyze?host=contact.tsudev.com",
-      "ngay_do": "2026-11-30",
-      "ghi_chu": "Kiểm header bảo mật: CSP chặt (không script nội tuyến), HSTS có preload, X-Content-Type-Options, Referrer-Policy, chống nhúng khung."
-    },
-    {
-      "ma": "E7",
-      "ten": "HSTS preload (tên miền gốc tsudev.com)",
-      "ket_qua": "Đã có trong danh sách preload của trình duyệt (preloaded), phủ mọi tên miền con",
-      "lien_ket": "https://hstspreload.org/?domain=tsudev.com",
-      "ngay_do": "2026-11-30",
-      "ghi_chu": "Trình duyệt chỉ mở website qua HTTPS, kể cả lần truy cập đầu tiên."
+      "lien_ket": "https://developer.mozilla.org/en-US/observatory/analyze?host=contact.tsumind.com",
+      "ngay_do": "2026-12-25",
+      "ghi_chu": "Kiểm header bảo mật: CSP chặt (không script nội tuyến), HSTS, X-Content-Type-Options, Referrer-Policy, chống nhúng khung."
     },
     {
       "ma": "E1",
@@ -50,6 +42,11 @@
     }
   ],
   "chua_co": [
+    {
+      "ma": "E7",
+      "ten": "HSTS preload (tên miền gốc tsumind.com)",
+      "ly_do": "Chưa có trong danh sách preload của trình duyệt. Website đã bật HSTS nên từ lần truy cập thứ hai trình duyệt chỉ dùng HTTPS."
+    },
     {
       "ma": "E8",
       "ten": "Chữ ký số Authenticode cho bản Windows",
