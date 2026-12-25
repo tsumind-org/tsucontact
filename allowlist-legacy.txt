@@ -15,10 +15,15 @@
 ^scripts/sync-standards\.sh:
 ^scripts/check-standards\.sh:
 
-# 4. TM7 B9 CHỜ: tên miền *.tsudev.com còn đang phục vụ, *.tsumind.com chưa phân giải (30/11/2026). Mã nguồn đã gom về
-#    src/app_info.py (DOMAIN_ROOT) và website/ten-mien.mjs; các dòng dưới là liên kết trong tài liệu/tệp tĩnh/hạ tầng,
-#    đổi một lượt khi https://contact.tsumind.com trả 200 (docs/PLAN.md Phase TM7b).
-^[^:]*:[0-9]*:.*tsudev\.com
+# 4. Tên miền cũ còn đúng nghĩa: số đo ghi theo host đã đo (đổi khi đo lại trên contact.tsumind.com), ADR là lịch sử,
+#    route host cũ giữ tới TM11, bản đồ quy ước chép từ trung tâm.
+^docs/security/trust\.json:[0-9]*:.*tsudev\.com
+^docs/adr/[^:]*:[0-9]*:.*tsudev\.com
+^website/wrangler\.jsonc:[0-9]*:.*contact\.tsudev\.com
+^AGENTS\.md:[0-9]*:\| tsudev\.com
+
+# Tệp miễn trừ của cổng mã gói phải nêu tên cũ.
+^\.standards-ma-goi-bo-qua:
 
 # 5. Bộ cài Inno: xoá lối tắt tên cũ "Tsu Contact" khi nâng cấp (Inno không có chú thích cuối dòng).
 ^packaging/inno/tsucontact\.iss:[0-9]*:Type: files; Name: "{auto[a-z]*}\\Tsu Contact\.lnk"

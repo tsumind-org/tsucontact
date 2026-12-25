@@ -9,7 +9,7 @@
 A desktop tool that converts **CSV contact lists to vCard (.vcf)** for importing into phones. Contacts are processed on
 your computer: no account, no telemetry. The only network request checks `tsumind.com` for a newer version.
 
-A [TsuMIND](https://tsudev.com) product. Website: <https://contact.tsudev.com>. Formerly named `tsudev-contact`
+A [TsuMIND](https://tsumind.com) product. Website: <https://contact.tsumind.com>. Formerly named `tsudev-contact`
 (renamed 16/11/2026, [ADR-0001](docs/adr/0001-ten-san-pham-tsu-contact.md)); old repository links redirect here.
 
 ## Install (Windows 10/11 x64)
@@ -40,7 +40,7 @@ The executable is not yet Authenticode-signed, so Windows SmartScreen may warn o
 ## Code signing policy
 
 What is signed, team roles, multi-factor authentication and privacy: [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md)
-(web: https://contact.tsudev.com/code-signing-policy/). The project intends to apply for free code signing by the SignPath
+(web: https://contact.tsumind.com/code-signing-policy/). The project intends to apply for free code signing by the SignPath
 Foundation; once accepted: "Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
 [SignPath Foundation](https://signpath.org)".
 

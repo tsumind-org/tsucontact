@@ -7,7 +7,6 @@
   "store": [],
   "local_network": false,
   "allow_open_in_browser": [
-    "contact.tsudev.com",
     "contact.tsumind.com",
     "tsumind.com"
   ],

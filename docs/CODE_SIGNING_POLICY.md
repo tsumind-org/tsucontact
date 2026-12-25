@@ -1,6 +1,6 @@
 # Code signing policy
 
-TsuContact is free, open-source software (Apache-2.0) by [TsuMIND](https://tsudev.com). This page describes how its Windows
+TsuContact is free, open-source software (Apache-2.0) by [TsuMIND](https://tsumind.com). This page describes how its Windows
 release files are built and signed.
 
 ## Signing provider
@@ -44,8 +44,8 @@ the person installing or operating it.
 TsuContact processes contacts entirely on the computer and has no telemetry. Versions after 26.11.2201 only read a signed
 version manifest from tsumind.com to find out whether a new release exists; the request carries no user data. Contact data stays in memory and is written only to files the user chooses. Web links (for example the project
 website) open in the user's browser only when the user clicks them. Privacy policy:
-[tsudev.com/privacy](https://tsudev.com/privacy). Security architecture:
-[contact.tsudev.com/security/architecture/](https://contact.tsudev.com/security/architecture/).
+[tsumind.com/privacy](https://tsumind.com/privacy). Security architecture:
+[contact.tsumind.com/security/architecture/](https://contact.tsumind.com/security/architecture/).
 
 ## System changes and uninstall
 
