@@ -110,6 +110,14 @@ async function vectorTile(v) {
   return { rounded, square, mark: await render(big), svg };
 }
 
+/** Thu ảnh trong suốt vào ô `s` px, chừa `le` px mỗi cạnh để nét ngoài cùng không chạm mép (BRAND_ASSETS 15.2 điểm 1). */
+const chuaLe = (buf, s, le) =>
+  sharp(buf)
+    .resize(s - 2 * le, s - 2 * le, { fit: 'contain', background: CLEAR, kernel: 'lanczos3' })
+    .extend({ top: le, bottom: le, left: le, right: le, background: CLEAR })
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+
 /** Xoá nền trắng nối liền mép; giữ mọi mảng trắng nằm TRONG logo. */
 async function noWhite(buf, { inner = 12, outer = 40 } = {}) {
   const { data, info } = await sharp(buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -224,7 +232,8 @@ async function main() {
       emit(pub(`brand/logo-${CFG.id}-${s}.webp`), await base.clone().webp({ quality: 90, effort: 6 }).toBuffer());
     }
   }
-  emit(pub(`brand/logo-${CFG.id}.png`), await png(512));
+  // Bản PNG 512 cho nơi không đọc được SVG: có logo vector thì để nền trong suốt, chừa lề (BRAND_ASSETS 15.1, 15.2).
+  emit(pub(`brand/logo-${CFG.id}.png`), V ? await chuaLe(V.mark, 512, 16) : await png(512));
 
   // --- Favicon + PWA.
   emit(pub('favicon.ico'), await ico(rounded));
