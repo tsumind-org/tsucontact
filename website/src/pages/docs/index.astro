@@ -12,12 +12,12 @@ const mucLuc = [
   { id: 'su-co', ten: 'Xử lý sự cố' },
 ];
 ---
-<TaiLieu tieuDe="Hướng dẫn sử dụng" moTa="Hướng dẫn dùng TsuContact: chọn tệp CSV, ghép cột, đọc trạng thái từng dòng, xuất vCard, nạp danh bạ vào Android, iPhone và Google Contacts." duongDan="/huong-dan/" mucLuc={mucLuc}>
+<TaiLieu tieuDe="Hướng dẫn sử dụng" moTa="Hướng dẫn dùng TsuContact: chọn tệp CSV, ghép cột, đọc trạng thái từng dòng, xuất vCard, nạp danh bạ vào Android, iPhone và Google Contacts." duongDan="/docs/" mucLuc={mucLuc}>
   <h1>Hướng dẫn sử dụng</h1>
   <p>Cài bằng tệp <code>tsucontact_..._windows-x64-setup.exe</code> (không cần quyền quản trị) rồi mở TsuContact từ Start Menu, hoặc giải nén bản <code>-portable.zip</code> và mở <code>tsucontact.exe</code>. Màn đầu chỉ có một ô lớn để kéo thả hoặc chọn tệp; nạp tệp xong, cửa sổ chuyển sang ba bước xếp từ trái sang phải.</p>
 
   <h2 id="buoc-1">Bước 1: chọn tệp CSV</h2>
-  <p>Kéo tệp vào ô <em>Kéo thả tệp CSV vào đây</em>, hoặc bấm <strong>Chọn tệp...</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>). Ứng dụng tự nhận bảng mã (UTF-8, UTF-16, Windows-1258 của Excel tiếng Việt) và dấu phân cách (phẩy, chấm phẩy, tab, gạch đứng), rồi hiện số dòng đọc được. Chưa có tệp? Xem <a href="/huong-dan/csv/">Chuẩn bị tệp CSV</a>.</p>
+  <p>Kéo tệp vào ô <em>Kéo thả tệp CSV vào đây</em>, hoặc bấm <strong>Chọn tệp...</strong> (<kbd>Ctrl</kbd>+<kbd>O</kbd>). Ứng dụng tự nhận bảng mã (UTF-8, UTF-16, Windows-1258 của Excel tiếng Việt) và dấu phân cách (phẩy, chấm phẩy, tab, gạch đứng), rồi hiện số dòng đọc được. Chưa có tệp? Xem <a href="/docs/csv/">Chuẩn bị tệp CSV</a>.</p>
 
   <h2 id="buoc-2">Bước 2: ghép cột</h2>
   <p>Mỗi trường của danh bạ có một ô chọn cột CSV. Ứng dụng tự đoán theo tên cột tiếng Việt, tiếng Anh và tên cột của Google Contacts; bên dưới mỗi ô là giá trị mẫu lấy từ tệp để bạn kiểm tra nhanh. Hai trường bắt buộc là <strong>Họ tên</strong> và <strong>Số điện thoại</strong>; trường nào không có trong tệp thì để <em>(Không dùng)</em>.</p>
@@ -71,7 +71,7 @@ const mucLuc = [
     <li><strong>"Tệp không phải văn bản CSV"</strong>: tệp là bảng tính Excel (<code>.xlsx</code>). Mở bằng Excel, chọn <em>Lưu dưới dạng</em>, kiểu <em>CSV UTF-8 (phân cách bằng dấu phẩy)</em>.</li>
     <li><strong>Chữ tiếng Việt bị lỗi</strong>: tệp dùng bảng mã cũ (TCVN3, VNI) mà ứng dụng không đọc được. Chuyển sang Unicode bằng Unikey (Công cụ chuyển mã) rồi lưu lại dạng CSV UTF-8.</li>
     <li><strong>Nhiều dòng "Ô số điện thoại không chứa chữ số nào"</strong>: thường do lệch cột trong tệp gốc (chức vụ, ghi chú nằm nhầm cột số). Xuất báo cáo lỗi để sửa.</li>
-    <li><strong>Windows cảnh báo SmartScreen</strong> ở lần chạy đầu: xem <a href="/tai-ve/#kiem-tra">Kiểm tra tệp</a>, rồi chọn <em>Thông tin thêm</em>, <em>Vẫn chạy</em>.</li>
+    <li><strong>Windows cảnh báo SmartScreen</strong> ở lần chạy đầu: xem <a href="/download/#kiem-tra">Kiểm tra tệp</a>, rồi chọn <em>Thông tin thêm</em>, <em>Vẫn chạy</em>.</li>
   </ul>
   <p>Gặp lỗi khác? Viết thư tới <a href="mailto:contact@tsumind.com">contact@tsumind.com</a>. Đừng đính kèm danh bạ thật; hãy tạo tệp mẫu vài dòng với tên, số giả.</p>
 </TaiLieu>

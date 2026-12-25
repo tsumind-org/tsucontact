@@ -26,8 +26,8 @@ function kiemTra(tep, html) {
   // Không dẫn hay nhắc tới kho mã nguồn của hệ, không kêu gọi góp tiền (PRODUCT_POLICY 3.7, 3.10; ADR-0046, ADR-0047).
   // Chính sách bảo mật, chính sách ký mã, nhật ký: giữ nguyên văn tài liệu, chỉ bỏ liên kết và địa chỉ kho.
   if (/github\.com\/(orgs\/)?tsu|(tsumind-org|tsudev-org|tsudev-tsudev)\/tsu/i.test(html)) loi.push(`${ten}: còn địa chỉ kho mã nguồn của hệ`);   // TMNC-EXCEPTION: regex chặn tên tổ chức cũ
-  if (!/^\/(bao-mat|nhat-ky|ban-quyen|code-signing-policy)\//.test(ten) && /github/i.test(html)) loi.push(`${ten}: còn nhắc GitHub`);
-  if (!/^\/nhat-ky\//.test(ten) && /ủng hộ|donate/i.test(html)) loi.push(`${ten}: còn lời kêu gọi ủng hộ`);   // UNGHO-MAY: chính lớp chặn lời kêu gọi ủng hộ
+  if (!/^\/(security|changelog|license|code-signing-policy)\//.test(ten) && /github/i.test(html)) loi.push(`${ten}: còn nhắc GitHub`);
+  if (!/^\/changelog\//.test(ten) && /ủng hộ|donate/i.test(html)) loi.push(`${ten}: còn lời kêu gọi ủng hộ`);   // UNGHO-MAY: chính lớp chặn lời kêu gọi ủng hộ
   const mota = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const dai = [...mota.replace(/&[a-z#0-9]+;/g, 'x')].length;
   if (dai < 120 || dai > 160) loi.push(`${ten}: description ${dai} ký tự (cần 120-160)`);
@@ -53,7 +53,7 @@ function kiemTra(tep, html) {
   }
   // Em-dash/en-dash trong phần chữ do trang này viết. Nhật ký thay đổi và giấy phép bên thứ ba sao nguyên văn
   // từ upstream (ngoại lệ đã ghi trong logs/STATE.md) nên được bỏ qua.
-  if (!/^\/(nhat-ky|ban-quyen)\//.test(ten)) {
+  if (!/^\/(changelog|license)\//.test(ten)) {
     const chu = html.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, ' ');
     if (/[\u2013\u2014]/.test(chu)) loi.push(`${ten}: có em-dash/en-dash trong chữ hiển thị`);
   }
@@ -73,6 +73,16 @@ for (const [ten, duong] of lienKet) {
   if (/^\/tai\/v[0-9][0-9A-Za-z.-]*\/[0-9A-Za-z._-]+$/.test(duong)) continue;   // chuyển tiếp qua _redirects
   const dich = join(dist, decodeURI(duong));
   if (!existsSync(dich) && !existsSync(join(dich, 'index.html'))) loi.push(`${ten}: liên kết nội bộ gãy: ${duong}`);
+}
+// Đường dẫn cũ phải chuyển 301 thẳng tới trang có thật (HD-0245).
+{
+  const cu = {'bao-mat': 'security', 'bao-mat/kien-truc': 'security/architecture', 'ban-quyen': 'license', 'huong-dan': 'docs', 'huong-dan/csv': 'docs/csv', 'nhat-ky': 'changelog', 'tai-ve': 'download'};
+  const rd = readFileSync(join(dist, '_redirects'), 'utf8').split('\n');
+  for (const [a, b] of Object.entries(cu)) {
+    for (const d of [`/${a}/ /${b}/ 301`, `/${a} /${b}/ 301`]) if (!rd.includes(d)) loi.push(`_redirects: thiếu dòng "${d}"`);
+    if (!existsSync(join(dist, b, 'index.html'))) loi.push(`301 trỏ tới trang không có: /${b}/`);
+    if (existsSync(join(dist, a, 'index.html'))) loi.push(`còn trang ở đường dẫn cũ: /${a}/`);
+  }
 }
 for (const l of loi) console.error('[check-dist] LỖI', l);
 // security.txt (RFC 9116, phiếu 20261125-SEC2 E4): có mailto security@tsumind.com, Policy trỏ /security/, Canonical đúng
