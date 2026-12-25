@@ -5,8 +5,8 @@
   "homepage": "https://contact.tsudev.com",
   "license": "Apache-2.0",
   "description": {
-    "vi": "Chuyển danh bạ CSV sang vCard (.vcf) để nạp vào điện thoại, chạy ngoại tuyến hoàn toàn",
-    "en": "Convert CSV contact lists to vCard (.vcf) for phones, fully offline"
+    "vi": "Chuyển danh bạ CSV sang vCard (.vcf) để nạp vào điện thoại, xử lý hoàn toàn trên máy",
+    "en": "Convert CSV contact lists to vCard (.vcf) for phones, processed entirely on your computer"
   },
   "release": {
     "repo": "tsumind-org/tsucontact",

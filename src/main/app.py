@@ -12,7 +12,8 @@ def main() -> int:
 
     from src.app_info import APP_NAME, APP_SLUG, APP_VERSION, PUBLISHER
     from src.i18n import tr
-    from src.services.settings import Settings, migrateLegacyConfig, removeLegacyData
+    from src.services.settings import Settings, manifestCachePath, migrateLegacyConfig, removeLegacyData
+    from src.services.update_gate import UpdateGate
     from src.ui.main_window import MainWindow
 
     QGuiApplication.setHighDpiScaleFactorRoundingPolicy(Qt.HighDpiScaleFactorRoundingPolicy.PassThrough)
@@ -31,7 +32,7 @@ def main() -> int:
             pass
 
     migrateLegacyConfig()  # trước khi đọc Settings: giữ lựa chọn của bản tên cũ
-    window = MainWindow(Settings())
+    window = MainWindow(Settings(), UpdateGate(manifestCachePath()))
     window.show()
     if removeLegacyData():
         window.toast.show_('info', tr('toast.legacyRemoved'))

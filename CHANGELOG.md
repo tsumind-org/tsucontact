@@ -5,6 +5,9 @@ Quy ước đặt tên bản phát hành: `.standards/docs/VERSIONING.md` mục 
 
 ## Chưa phát hành
 
+- **Bắt buộc cập nhật khi có bản mới**: TsuContact đọc bản kê phiên bản có chữ ký ở `tsumind.com`; có bản mới thì chỉ còn
+  hai nút *Cập nhật ngay* và *Xuất dữ liệu*. Không gửi dữ liệu nào, mất mạng thì vẫn dùng bình thường. Đây là kết nối
+  mạng duy nhất của ứng dụng.
 - **Bỏ nút Ủng hộ và liên kết mã nguồn** trong hộp Giới thiệu: TsuContact không nhận tiền dưới bất kỳ hình thức nào.
 - **Hỏi trước khi mở trình duyệt**: liên kết trong hộp Giới thiệu hiện địa chỉ đầy đủ và chờ bạn đồng ý.
 - **TsuDEV đổi tên thành TsuMIND** (phiếu TM7): tên sản phẩm viết liền **TsuContact** (cửa sổ, Giới thiệu, bộ cài, lối

@@ -10,7 +10,8 @@ sinh thái: [`.standards/SECURITY.md`](.standards/SECURITY.md).
 
 ## Phạm vi
 
-Ứng dụng chạy ngoại tuyến, không tài khoản, không kết nối mạng. Mô hình mối đe dọa và biện pháp
+Ứng dụng xử lý danh bạ hoàn toàn trên máy, không tài khoản. Từ bản sau 26.11.2201, ứng dụng chỉ kết nối tới `tsumind.com` để đọc bản kê
+phiên bản có chữ ký (hai lệnh GET cố định, không gửi dữ liệu); mất mạng thì vẫn dùng bình thường. Mô hình mối đe dọa và biện pháp
 đang áp dụng: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) mục 5.
 
 ## Kiểm chứng bản tải về

@@ -9,13 +9,26 @@
   "platforms": [
     "windows"
   ],
-  "update_gate": {},
+  "update_gate": {
+    "since": "26.12.2501",
+    "test": "tests/test_update_gate.py",
+    "no_skip_test": {
+      "test": "tests/test_update_gate.py",
+      "case": "test_coBanMoiChuaDuoiMucToiThieu_vanKhoa_khongCoNutBoQua"
+    }
+  },
   "legacy_mechanism": null,
   "install_scope": "per-user",
   "silent_update": {
-    "na": "Chưa có cổng cập nhật trong app: Phase CN1 ở docs/PLAN.md phải xong trước bản phát hành kế tiếp (APP_INTEGRITY 8.1)"
+    "na": "Nút Cập nhật ngay mở trang tải trên website. Cập nhật một chạm làm ở Phase CN2 (docs/PLAN.md)"
   },
   "version_raise": {
-    "na": "Chưa có cổng cập nhật trong app: Phase CN1 ở docs/PLAN.md phải xong trước bản phát hành kế tiếp (APP_INTEGRITY 8.1)"
+    "environment": "versions",
+    "workflow": ".github/workflows/kenh-phat-hanh.yml",
+    "scoop": {
+      "manifest": "tsucontact",
+      "asset": "tsucontact_{version}_windows-x64-portable.zip"
+    },
+    "winget": "tsumind.TsuContact"
   }
 }

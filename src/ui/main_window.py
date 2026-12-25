@@ -7,8 +7,9 @@ Signal. Kết quả của tác vụ cũ (người dùng đã đổi tệp/ghép 
 from __future__ import annotations
 
 import os
+import threading
 
-from PySide6.QtCore import QSize, Qt, QTimer, QUrl
+from PySide6.QtCore import QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QGuiApplication, QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
@@ -29,7 +30,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from src.app_info import APP_NAME
+from src.app_info import APP_NAME, DOWNLOAD_URL
 from src.engine.csv_source import CsvData, CsvError, readCsv
 from src.engine.fields import FIELDS
 from src.engine.pipeline import Cancelled, MappingError, ValidationSummary, exportIssueReport, exportVcf, validateRows
@@ -37,23 +38,29 @@ from src.engine.validate import STATUS_ERROR, ValidationOptions
 from src.i18n import LANGUAGE_NAMES, describeIssues, formatNumber, setLanguage, tr
 from src.services.settings import LANGUAGES, THEMES, Settings, resolveLanguage, systemLanguages
 from src.services.tokens import loadTokens
+from src.services.update_gate import UpdateGate
 from src.ui import icons
-from src.ui.about import AboutDialog
+from src.ui.about import AboutDialog, openTrustedUrl
 from src.ui.mapping import MappingPanel
 from src.ui.preview import PreviewPanel
 from src.ui.theme import applyTheme
+from src.ui.update_lock import UpdateLockPage
 from src.ui.widgets import Card, DropZone, Task, Toast, button, label
 from src.utils.resource_path import resourcePath
 
 REVALIDATE_DELAY_MS = 250
+UPDATE_CHECK_MS = 6 * 60 * 60 * 1000
 LEFT_PANEL_WIDTH = 440
 START_WIDTH = 640   # bề rộng cột thao tác của màn đầu (bố cục cong-cu)
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, settings: Settings):
+    updateChecked = Signal()
+
+    def __init__(self, settings: Settings, gate: UpdateGate | None = None):
         super().__init__()
         self.settings = settings
+        self.gate = gate
         setLanguage(resolveLanguage(settings.get('language'), systemLanguages()))
         self.themeName = applyTheme(QApplication.instance(), settings.get('theme'))
         self.tokens = t = loadTokens(self.themeName)
@@ -69,7 +76,13 @@ class MainWindow(QMainWindow):
 
         page = QWidget()
         page.setObjectName('page')
-        self.setCentralWidget(page)
+        self.lockPage = UpdateLockPage(t)
+        self.lockPage.updateButton.clicked.connect(lambda: openTrustedUrl(DOWNLOAD_URL, self.tokens, self))
+        self.lockPage.exportButton.clicked.connect(self._exportWhileLocked)
+        self.pages = QStackedWidget()
+        self.pages.addWidget(page)
+        self.pages.addWidget(self.lockPage)
+        self.setCentralWidget(self.pages)
         root = QVBoxLayout(page)
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
@@ -95,10 +108,12 @@ class MainWindow(QMainWindow):
         self.revalidateTimer.setInterval(REVALIDATE_DELAY_MS)
         self.revalidateTimer.timeout.connect(self.startValidation)
 
-        QShortcut(QKeySequence.StandardKey.Open, self, activated=self.browseCsv)
-        QShortcut(QKeySequence('Ctrl+E'), self, activated=self.exportVcard)
-        QShortcut(QKeySequence.StandardKey.Find, self, activated=lambda: self.preview.searchBox.setFocus())
-        QShortcut(QKeySequence('F1'), self, activated=self.showAbout)
+        self.shortcuts = [
+            QShortcut(QKeySequence.StandardKey.Open, self, activated=self.browseCsv),
+            QShortcut(QKeySequence('Ctrl+E'), self, activated=self.exportVcard),
+            QShortcut(QKeySequence.StandardKey.Find, self, activated=lambda: self.preview.searchBox.setFocus()),
+            QShortcut(QKeySequence('F1'), self, activated=self.showAbout),
+        ]
         hints = QGuiApplication.styleHints()
         if hasattr(hints, 'colorSchemeChanged'):
             hints.colorSchemeChanged.connect(lambda _: self.settings.get('theme') == 'system'
@@ -108,6 +123,44 @@ class MainWindow(QMainWindow):
         self.restyle()
         self._updateActions()
         QTimer.singleShot(0, self.startZone.browseButton.setFocus)
+        self.updateChecked.connect(self._applyUpdateLock)
+        self.updateTimer = QTimer(self)
+        self.updateTimer.setInterval(UPDATE_CHECK_MS)
+        self.updateTimer.timeout.connect(self.checkUpdate)
+        if gate is not None:
+            self.updateTimer.start()
+            self.checkUpdate()
+
+    # ================================================================ bắt buộc cập nhật
+    def checkUpdate(self) -> None:
+        """Đọc bản kê ở thread daemon: đóng app giữa chừng không phải chờ mạng."""
+        def run() -> None:
+            self.gate.check()
+            try:
+                self.updateChecked.emit()
+            except RuntimeError:  # cửa sổ đã đóng
+                pass
+
+        threading.Thread(target=run, name='update-gate', daemon=True).start()
+
+    def _applyUpdateLock(self) -> None:
+        version = self.gate.required
+        if version == (self.lockPage.version or None):
+            return
+        self.lockPage.setVersion(version or '')
+        self.lockPage.showStatus('')
+        self.pages.setCurrentIndex(1 if version else 0)
+        for shortcut in self.shortcuts:
+            shortcut.setEnabled(not version)
+        if version:
+            self.lockPage.updateButton.setFocus()
+
+    def _exportWhileLocked(self) -> None:
+        if self.exportButton.isEnabled():
+            self.exportVcard()
+        else:
+            busy = self.task is not None or self.revalidateTimer.isActive()
+            self.lockPage.showStatus(tr('update.busy' if busy else 'update.nothing'))
 
     # ================================================================ dựng giao diện
     def _buildHeader(self) -> QWidget:
@@ -372,6 +425,7 @@ class MainWindow(QMainWindow):
         self.reportButton.setText(tr('step3.exportReport'))
         self.reportButton.setToolTip(tr('dialog.reportWarning'))
         self.cancelButton.setText(tr('common.cancel'))
+        self.lockPage.retranslate()
         self._updateFileInfo()
         self._updateResult()
 
@@ -478,6 +532,7 @@ class MainWindow(QMainWindow):
         else:
             message = f'{exc.__class__.__name__}: {exc}'
         self.statusLabel.setText(message)
+        self.lockPage.showStatus(message)
         self.toast.show_('error', message)
 
     # ================================================================ bước 1: tệp
@@ -573,6 +628,7 @@ class MainWindow(QMainWindow):
         def done(count: int) -> None:
             message = tr('toast.exported', count=formatNumber(count), file=os.path.basename(path))
             self.statusLabel.setText(message)
+            self.lockPage.showStatus(message)
             self.toast.show_('success', message, tr('toast.openFolder'), lambda: self._openFolder(path))
 
         self._runTask(lambda progress, cancel: exportVcf(records, path, source, progress, cancel),

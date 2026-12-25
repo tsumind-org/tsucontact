@@ -8,9 +8,10 @@ TsuContact đóng gói các thành phần sau. Toàn văn giấy phép đi kèm 
 | [Inter](https://github.com/rsms/inter) | 4.1 | SIL Open Font License 1.1 (`assets/fonts/Inter-LICENSE.txt`) | Font giao diện theo token thiết kế |
 | [Nunito](https://github.com/googlefonts/nunito) | 3.602 (bản tĩnh 600/700 tách từ font biến thiên) | SIL Open Font License 1.1 (`assets/fonts/Nunito-OFL.txt`, `website/public/fonts/OFL-Nunito.txt`) | Font tiêu đề của TsuContact (tsumind-standards v5.0.0 `products/contact.json`) |
 | [Lucide](https://lucide.dev) | - | ISC | Icon nét mảnh (`src/ui/icons.py`) |
+| [cryptography](https://cryptography.io) (kèm cffi, pycparser, OpenSSL) | 51.0.1 | Apache-2.0 hoặc BSD-3-Clause (cffi: MIT, pycparser: BSD-3-Clause, OpenSSL: Apache-2.0) | Kiểm chữ ký bản kê phiên bản |
 | [Python](https://www.python.org) | 3.11 | PSF License | Trình thông dịch đi kèm bản `.exe` |
 
-Không thành phần nào kết nối Internet. Danh sách đầy đủ, kèm phiên bản và mã băm, nằm trong tệp SBOM
+Không thành phần nào tự kết nối Internet; ứng dụng chỉ dùng thư viện chuẩn của Python để đọc bản kê phiên bản ở `tsumind.com`. Danh sách đầy đủ, kèm phiên bản và mã băm, nằm trong tệp SBOM
 (`*.cdx.json`) đính kèm mỗi bản phát hành.
 
 ## Giấy phép Lucide (ISC)

@@ -1,3 +1,5 @@
 # Phụ thuộc lúc chạy - khóa phiên bản + hash ở requirements.txt (sinh bằng scripts/lock-deps.sh).
 # PySide6-Essentials (LGPL-3.0, Qt 6): chỉ các module lõi, nhẹ hơn gói PySide6 đầy đủ.
 PySide6-Essentials==6.12.1
+# Kiểm chữ ký Ed25519 của bản kê phiên bản (APP_INTEGRITY 2.1). Apache-2.0/BSD-3-Clause.
+cryptography==51.0.1

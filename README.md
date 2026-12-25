@@ -6,7 +6,7 @@
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16836/badge)](https://www.bestpractices.dev/projects/16836)
 
-Công cụ desktop chuyển danh bạ **CSV → vCard (.vcf)** để nạp vào điện thoại, chạy ngoại tuyến hoàn toàn trên máy của bạn.
+Công cụ desktop chuyển danh bạ **CSV → vCard (.vcf)** để nạp vào điện thoại, xử lý hoàn toàn trên máy của bạn.
 
 Một sản phẩm của [TsuMIND](https://tsudev.com).
 
@@ -53,7 +53,7 @@ Dự án sẽ xin ký Authenticode miễn phí qua SignPath Foundation; khi đư
 - **Xem trước** có lọc Hợp lệ / Cảnh báo / Lỗi, tìm không dấu, phân trang 10/20/50/100/200.
 - **Xuất vCard 3.0** chuẩn RFC (Android, iPhone, Google Contacts) và **báo cáo lỗi** CSV để sửa dữ liệu.
 - Giao diện Sáng / Tối / Hệ thống (mặc định Tối, tông đen tuyền + xanh logo của hệ TsuMIND); tiếng Việt (mặc định) và tiếng Anh.
-- **Bảo mật**: chạy ngoại tuyến, không lưu danh bạ xuống đĩa, chống chèn vCard và chèn công thức.
+- **Bảo mật**: danh bạ không rời máy, không lưu xuống đĩa, chống chèn vCard và chèn công thức.
   Chi tiết: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) mục 5, báo lỗ hổng: [`SECURITY.md`](SECURITY.md).
 
 ## Chạy từ mã nguồn (lập trình viên)

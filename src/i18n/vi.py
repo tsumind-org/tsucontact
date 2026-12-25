@@ -153,7 +153,7 @@ STRINGS = {
     # --- Giới thiệu ---
     'about.title': 'Giới thiệu',
     'about.version': 'Phiên bản {version}',
-    'about.description': 'Chuyển danh bạ từ tệp CSV sang vCard (.vcf) để nạp vào điện thoại. Mọi xử lý diễn ra trên máy của bạn, ứng dụng không kết nối Internet.',
+    'about.description': 'Chuyển danh bạ từ tệp CSV sang vCard (.vcf) để nạp vào điện thoại. Mọi xử lý diễn ra trên máy của bạn. Ứng dụng chỉ kết nối Internet để kiểm tra có bản mới, không gửi danh bạ đi đâu.',
     'about.product': 'Trang sản phẩm',
     'about.ecosystem': 'Thuộc hệ sinh thái TsuMIND (trước đây là TsuDEV)',  # TMNC-EXCEPTION: câu chuyển tiếp theo ECOSYSTEM_IDENTITY 4.4
     'exit.title': 'Mở {target} trên {host}?',
@@ -162,4 +162,13 @@ STRINGS = {
     'exit.cancel': 'Huỷ',
     'exit.home': 'trang chủ',
     'exit.product': 'trang sản phẩm',
+    'exit.download': 'trang tải bản mới',
+
+    # --- Bắt buộc cập nhật (APP_INTEGRITY 2.2) ---
+    'update.title': 'Cần cập nhật ứng dụng',
+    'update.body': 'Đã có phiên bản {new}. Để bảo vệ an toàn cho bạn và hệ thống, phiên bản {old} không còn được sử dụng. Vui lòng cập nhật lên phiên bản mới nhất.',
+    'update.now': 'Cập nhật ngay',
+    'update.export': 'Xuất dữ liệu',
+    'update.nothing': 'Chưa có danh bạ nào để xuất. TsuContact không lưu danh bạ trên máy, tệp CSV gốc của bạn vẫn còn nguyên.',
+    'update.busy': 'Đang xử lý tệp, hãy thử lại sau giây lát.',
 }

@@ -79,7 +79,8 @@ Tệp CSV (kéo-thả hoặc chọn)  --Task nền-->  readCsv: kích thước <
 | Chuỗi cung ứng | Khóa hash, `--require-hashes`, pip-audit, SBOM CycloneDX, action ghim SHA (PR CI) | CI |
 | Đa luồng Qt | Thread nền chỉ phát Signal; kết quả tác vụ cũ bị bỏ nhờ `generation` | `test_ui.py` |
 
-App **không mở kết nối mạng nào**: không có mã mạng, QtNetwork bị loại khỏi bản đóng gói.
+App chỉ có **một đường mạng**: `src/services/update_gate.py` đọc bản kê phiên bản có chữ ký ở `tsumind.com` (khai ở `network-egress.json`), không gửi
+dữ liệu, không theo chuyển hướng. QtNetwork bị loại khỏi bản đóng gói.
 
 ## 6. Quy tắc dữ liệu
 
