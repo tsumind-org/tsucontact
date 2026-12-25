@@ -21,11 +21,11 @@ người. Dữ liệu nằm trong bộ nhớ khi ứng dụng đang mở và m�
 | `settings.json` | Giao diện, ngôn ngữ, số dòng mỗi trang, hai tùy chọn xử lý số | `%LOCALAPPDATA%\tsucontact` |
 | `versions.json` | Danh sách phiên bản tải từ `tsumind.com`, không có dữ liệu của bạn | `%LOCALAPPDATA%\tsucontact` |
 
-Muốn xóa sạch, hãy xóa thư mục `%LOCALAPPDATA%\tsucontact` và các tệp bạn đã xuất.
+Gỡ cài đặt không xóa các tệp này. Muốn xóa sạch, hãy xóa thư mục `%LOCALAPPDATA%\tsucontact` và các tệp bạn đã xuất.
 
 ## Kết nối mạng
 
-Ứng dụng tải danh sách phiên bản có chữ ký từ `tsumind.com`. Yêu cầu này để lộ địa chỉ IP, như mọi yêu cầu web, và tên ứng dụng. Nó không
+Ứng dụng tải danh sách phiên bản có chữ ký từ `tsumind.com` lúc mở, mỗi 6 giờ và khi bạn quay lại sau 30 phút. Yêu cầu này để lộ địa chỉ IP, như mọi yêu cầu web, và tên ứng dụng. Nó không
 kèm danh bạ, tên máy, tên người dùng hay mã định danh nào. Không có mạng thì ứng dụng vẫn chạy bình thường.
 
 Khi bạn bấm một liên kết, ứng dụng hiện địa chỉ đầy đủ và chỉ mở trình duyệt sau khi bạn đồng ý.
