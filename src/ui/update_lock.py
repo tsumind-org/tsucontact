@@ -47,11 +47,11 @@ class UpdateLockPage(QWidget):
 
     def retranslate(self) -> None:
         self.card.setTitle(tr('update.title'))
-        self.logo.setPixmap(badgedLogo(self.behind))
-        self.logo.setToolTip(badgeText(self.behind))
-        self.logo.setAccessibleName(badgeText(self.behind) or APP_NAME)
         self.body.setText(tr('update.body', new=self.version, old=APP_VERSION))
         self.updateButton.setText(tr('update.now'))
         self.exportButton.setText(tr('update.export'))
         self.setAccessibleName(tr('update.title'))
         self.setAccessibleDescription(self.body.text())
+        self.logo.setPixmap(badgedLogo(self.behind))
+        self.logo.setToolTip(badgeText(self.behind))
+        self.logo.setAccessibleName(badgeText(self.behind) or APP_NAME)

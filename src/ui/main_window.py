@@ -168,12 +168,13 @@ class MainWindow(QMainWindow):
         behind = self.gate.behind
         if (version, behind) == (self.lockPage.version or None, self.lockPage.behind):
             return
-        self.setWindowIcon(appIcon(behind))
-        self.lockPage.setVersion(version or '', behind)
-        self.lockPage.showStatus('')
+        # Chuyển trang khoá trước, vẽ huy hiệu sau: lỗi trang trí không được cản màn khoá.
         self.pages.setCurrentIndex(1 if version else 0)
         for shortcut in self.shortcuts:
             shortcut.setEnabled(not version)
+        self.lockPage.setVersion(version or '', behind)
+        self.lockPage.showStatus('')
+        self.setWindowIcon(appIcon(behind))
         if version:
             self.lockPage.updateButton.setFocus()
 
