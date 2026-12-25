@@ -33,8 +33,8 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
       README/README.en/CODE_SIGNING_POLICY/ADR-0002/best-practices/`tools/signpath/don.json`/`packaging/package.json`;
       bỏ mục 4 của `allowlist-legacy.txt`; deploy website.
 - [ ] **B10 updater + gói** - mở khoá khi kênh `*.tsumind.com` phục vụ được. App không có updater (ngoại tuyến 100%).
-      Gói: manifest winget `tsumind.TsuContact` đã soạn (17/12/2026, DP-0006); nộp khi `contact.tsumind.com` trả 200 (B9) và
-      chủ dự án duyệt G8, mở PR mới rồi đóng #486443. Scoop `tsucontact` (đã đúng tên).
+      Gói: manifest winget `tsumind.TsuContact` đã soạn (17/12/2026, DP-0006); chủ dự án duyệt G8 ngày 25/12/2026, đã nộp
+      winget-pkgs #517278 và đóng #486443; chờ kiểm định, người duyệt của Microsoft. Scoop `tsucontact` (đã đúng tên).
       [OWNER] không cần tạo listing cửa hàng (chưa có app trên cửa hàng).
 - [ ] **Email `@tsumind.com`** - mở khoá khi TM10 báo xong (repo hiện không ghi email nào).
 - [ ] **Scoop bucket alias `tsudev`** - đổi khi `.standards/docs/PACKAGING.md` đổi lệnh mẫu (mục 6 allowlist).
