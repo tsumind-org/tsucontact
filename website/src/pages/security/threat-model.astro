@@ -1,0 +1,6 @@
+---
+import TaiLieu from '../../components/TaiLieu.astro';
+import { renderMd } from '../../lib/noi-dung';
+const { html } = renderMd('docs/THREAT_MODEL.md');
+---
+<TaiLieu tieuDe="Mô hình đe dọa" moTa="Mô hình đe dọa của TsuContact: biện pháp chống chèn vCard, chèn công thức, lộ dữ liệu cá nhân, kèm test chặn và rủi ro còn lại." duongDan="/security/threat-model/" html={html} />
