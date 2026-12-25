@@ -8,7 +8,7 @@ const mb = (b: number) => `${(b / 1024 / 1024).toFixed(1).replace('.', ',')} MB`
 const goi = ban?.goi ?? [];
 const vd = (goi.find((g) => g.ten.endsWith('.exe')) ?? goi[0])?.ten ?? 'tsucontact_<phiên bản>_windows-x64-setup.exe';
 ---
-<Trang tieuDe="Tải về" moTa="Tải TsuContact cho Windows 10/11: bộ cài không cần quyền quản trị hoặc bản zip chạy ngay, kèm mã SHA-256, SBOM và cách kiểm tra tệp trước khi chạy lần đầu." duongDan="/tai-ve/">
+<Trang tieuDe="Tải về" moTa="Tải TsuContact cho Windows 10/11: bộ cài không cần quyền quản trị hoặc bản zip chạy ngay, kèm mã SHA-256, SBOM và cách kiểm tra tệp trước khi chạy lần đầu." duongDan="/download/">
   <div class="khung tai-lieu">
     <nav class="tai-lieu__menu" aria-label="Tải về">
       <p>Tải về</p>
@@ -74,7 +74,7 @@ const vd = (goi.find((g) => g.ten.endsWith('.exe')) ?? goi[0])?.ten ?? 'tsuconta
       </ol>
 
       <h2 id="cap-nhat">Cập nhật, gỡ bỏ</h2>
-      <p>Ứng dụng không tự cài bản mới. Cài qua Scoop thì <code>scoop update *</code> lấy bản mới; tải tay thì chạy bộ cài bản mới (tự thay bản cũ) hoặc giải nén bản zip mới đè lên thư mục cũ. Bản mới được ghi ở <a href="/nhat-ky/">Nhật ký thay đổi</a>.</p>
+      <p>Ứng dụng không tự cài bản mới. Cài qua Scoop thì <code>scoop update *</code> lấy bản mới; tải tay thì chạy bộ cài bản mới (tự thay bản cũ) hoặc giải nén bản zip mới đè lên thư mục cũ. Bản mới được ghi ở <a href="/changelog/">Nhật ký thay đổi</a>.</p>
       <p>Gỡ bỏ: bản cài thì vào <em>Cài đặt → Ứng dụng</em>, chọn TsuContact, <em>Gỡ cài đặt</em>; bản zip thì xóa thư mục đã giải nén. Lựa chọn giao diện nằm ở <code>%LOCALAPPDATA%\tsucontact</code>, xóa thư mục này nếu muốn sạch hẳn. Ứng dụng không ghi gì vào Registry; bộ cài chỉ ghi mục gỡ cài đặt chuẩn của Windows.</p>
     </article>
   </div>

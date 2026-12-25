@@ -3,7 +3,7 @@
   "name": "TsuContact",
   "repository_url": "https://github.com/tsumind-org/tsucontact",
   "homepage_url": "https://contact.tsudev.com",
-  "download_url": "https://contact.tsudev.com/tai-ve/",
+  "download_url": "https://contact.tsudev.com/download/",
   "privacy_policy_url": "https://tsudev.com/privacy",
   "wikipedia_url": "",
   "tagline": "Offline Windows tool that converts CSV contact lists into vCard (.vcf) files ready to import into phones.",

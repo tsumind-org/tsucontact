@@ -1,3 +1,18 @@
+# Đường dẫn cũ, giữ vĩnh viễn (URL_AND_UI_TERMS.md, HD-0245)
+/bao-mat/ /security/ 301
+/bao-mat /security/ 301
+/bao-mat/kien-truc/ /security/architecture/ 301
+/bao-mat/kien-truc /security/architecture/ 301
+/ban-quyen/ /license/ 301
+/ban-quyen /license/ 301
+/huong-dan/ /docs/ 301
+/huong-dan /docs/ 301
+/huong-dan/csv/ /docs/csv/ 301
+/huong-dan/csv /docs/csv/ 301
+/nhat-ky/ /changelog/ 301
+/nhat-ky /changelog/ 301
+/tai-ve/ /download/ 301
+/tai-ve /download/ 301
 # Nút "Tải về" dẫn /tai/<thẻ>/<tệp> trên chính trang này, không ghi địa chỉ GitHub (PRODUCT_POLICY 3.10, ADR-0046 mục 2.1 bộ quy ước).
 # Lớp máy: chuyển tiếp 302 tới tệp đính kèm bản phát hành, nơi duy nhất giữ tệp cài.
 /tai/:the/:tep https://github.com/tsumind-org/tsucontact/releases/download/:the/:tep 302

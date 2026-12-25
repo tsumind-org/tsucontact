@@ -59,7 +59,7 @@ const baoMat = [
         {tep ? (
           <a class="nut nut--chinh nut--lon" href={tep.url}>Tải cho Windows <span class="nut__phu">.exe · {mb(tep.kichThuoc)}</span></a>
         ) : (
-          <a class="nut nut--chinh nut--lon" href="/tai-ve/">Tải TsuContact</a>
+          <a class="nut nut--chinh nut--lon" href="/download/">Tải TsuContact</a>
         )}
         {lenhCai && (
           <div class="thao-tac__lenh">
@@ -72,11 +72,11 @@ const baoMat = [
         )}
         <p class="thao-tac__ghi-chu">
           Windows 10/11 x64 · cài không cần quyền quản trị · miễn phí ·
-          <a href="/tai-ve/">kiểm tra SHA-256 và cách cài khác</a>
+          <a href="/download/">kiểm tra SHA-256 và cách cài khác</a>
         </p>
         <p class="an-di" role="status" aria-live="polite" id="chep-trang-thai"></p>
       </div>
-      <a class="nut nut--phu" href="/huong-dan/">Xem hướng dẫn từng bước</a>
+      <a class="nut nut--phu" href="/docs/">Xem hướng dẫn từng bước</a>
     </div>
     {lenhCai && <script is:inline src="/chep.js" defer></script>}
   </section>
@@ -116,7 +116,7 @@ const baoMat = [
   <section class="muc" aria-labelledby="bao-mat">
     <div class="khung">
       <h2 id="bao-mat">Riêng tư và an toàn</h2>
-      <p class="muc__dan">Hạng sản phẩm C theo quy ước TsuMIND: danh bạ xử lý ngay trên máy, không tài khoản. Chi tiết ở trang <a href="/bao-mat/">Bảo mật</a> và <a href="/bao-mat/kien-truc/">Kiến trúc bảo mật</a>.</p>
+      <p class="muc__dan">Hạng sản phẩm C theo quy ước TsuMIND: danh bạ xử lý ngay trên máy, không tài khoản. Chi tiết ở trang <a href="/security/">Bảo mật</a> và <a href="/security/architecture/">Kiến trúc bảo mật</a>.</p>
       <ul class="the-luoi the-luoi--soc">
         {baoMat.map((x) => <li class="the"><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
@@ -128,8 +128,8 @@ const baoMat = [
       <h2 id="ma-nguon">Phần mềm mã nguồn mở</h2>
       <p class="muc__dan">TsuContact phát hành theo giấy phép Apache 2.0. Cách ứng dụng xử lý danh bạ của bạn được mô tả ở trang Kiến trúc bảo mật.</p>
       <div class="mo-dau__nut">
-        <a class="nut nut--phu" href="/bao-mat/kien-truc/">Kiến trúc bảo mật</a>
-        <a class="nut nut--phu" href="/nhat-ky/">Nhật ký thay đổi</a>
+        <a class="nut nut--phu" href="/security/architecture/">Kiến trúc bảo mật</a>
+        <a class="nut nut--phu" href="/changelog/">Nhật ký thay đổi</a>
       </div>
     </div>
   </section>

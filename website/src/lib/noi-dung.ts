@@ -15,12 +15,12 @@ const GOC = normalize(join(process.cwd(), '..'));
 /** Tệp .md của repo -> đường dẫn trên website. Tệp khác không có trang: chỉ hiện chữ, không liên kết. */
 export const TRANG_MD: Record<string, string> = {
   'README.md': '/',
-  'SECURITY.md': '/bao-mat/',
-  'docs/ARCHITECTURE.md': '/bao-mat/kien-truc/',
+  'SECURITY.md': '/security/#chinh-sach',
+  'docs/ARCHITECTURE.md': '/security/architecture/',
   'docs/CODE_SIGNING_POLICY.md': '/code-signing-policy/',
-  'CHANGELOG.md': '/nhat-ky/',
-  'THIRD-PARTY-NOTICES.md': '/ban-quyen/#thanh-phan-ben-thu-ba',
-  'LICENSE': '/ban-quyen/',
+  'CHANGELOG.md': '/changelog/',
+  'THIRD-PARTY-NOTICES.md': '/license/#thanh-phan-ben-thu-ba',
+  'LICENSE': '/license/',
 };
 
 export function docTep(duongDan: string): string {

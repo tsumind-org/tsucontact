@@ -22,7 +22,7 @@ DOMAIN_ROOT = "tsudev.com"  # TMNC-EXCEPTION: tên miền cũ tới khi *.tsumin
 ECOSYSTEM_URL = "https://tsumind.com"
 # Trang sản phẩm - thay cho liên kết Facebook cũ (chủ project không còn dùng, 10/11/2026).
 SUPPORT_URL = f"https://contact.{DOMAIN_ROOT}"
-DOWNLOAD_URL = f"{SUPPORT_URL}/tai-ve/"
+DOWNLOAD_URL = f"{SUPPORT_URL}/download/"
 COPYRIGHT = "Copyright (c) 2026 TsuMIND"
 
 # Tên file phát hành (không phần mở rộng) - dùng cho PyInstaller và scripts/build-win.ps1.

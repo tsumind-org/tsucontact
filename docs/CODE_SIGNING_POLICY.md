@@ -45,7 +45,7 @@ TsuContact processes contacts entirely on the computer and has no telemetry. Ver
 version manifest from tsumind.com to find out whether a new release exists; the request carries no user data. Contact data stays in memory and is written only to files the user chooses. Web links (for example the project
 website) open in the user's browser only when the user clicks them. Privacy policy:
 [tsudev.com/privacy](https://tsudev.com/privacy). Security architecture:
-[contact.tsudev.com/bao-mat/kien-truc/](https://contact.tsudev.com/bao-mat/kien-truc/).
+[contact.tsudev.com/security/architecture/](https://contact.tsudev.com/security/architecture/).
 
 ## System changes and uninstall
 

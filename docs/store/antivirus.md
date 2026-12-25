@@ -40,7 +40,7 @@ Release `v26.11.2101` giữ nháp vĩnh viễn (không còn cần nộp Bkav/APE
 | Build | GitHub Actions `build-release-win.yml`, run 44925260875 - chứng thực nguồn gốc SLSA: `gh attestation verify tsucontact_26.11.2101_windows-x64-setup.exe --repo tsudev-org/tsucontact` |
 | SBOM | `tsucontact_26.11.2101_windows-x64-setup.cdx.json` (CycloneDX, đính cùng Release) |
 | Hành vi | Không kết nối mạng (QtNetwork bị loại khỏi gói), không ghi registry, không tự khởi động, không tải mã. Chỉ đọc tệp CSV người dùng chọn và ghi tệp .vcf/.csv vào nơi người dùng chọn; cài đặt giao diện ở `%LOCALAPPDATA%\tsucontact\settings.json` |
-| Chính sách | Quyền riêng tư: https://tsudev.com/privacy - Bảo mật: https://github.com/tsumind-org/tsucontact/blob/main/SECURITY.md - Kiến trúc: https://contact.tsudev.com/bao-mat/kien-truc/ |
+| Chính sách | Quyền riêng tư: https://tsudev.com/privacy - Bảo mật: https://github.com/tsumind-org/tsucontact/blob/main/SECURITY.md - Kiến trúc: https://contact.tsudev.com/security/architecture/ |
 | Chữ ký Authenticode | Chưa có (chưa có chứng chỉ; SignPath Foundation là hướng miễn phí) |
 
 ### Nơi nộp (chỉ hãng ĐANG gắn cờ)
