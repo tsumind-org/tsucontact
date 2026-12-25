@@ -109,3 +109,9 @@ powershell -File scripts\test-gui-win.ps1 -Visible   # thấy cửa sổ thật
 Loại sản phẩm: **ứng dụng máy tính**, hiện có bản Windows (chuyển danh bạ CSV sang vCard). Thứ tự: website, rồi Windows. Nền tảng khác chỉ mở khi chủ dự án ấn định ngày.
 
 Ngoại lệ ARM64: không có. Cách phát triển và chạy test: [`docs/vi/PHAT-TRIEN.md`](vi/PHAT-TRIEN.md).
+
+## 10. Website sản phẩm
+
+- **Host**: `contact.tsumind.com` (Astro tĩnh, Cloudflare Workers).
+- **Đầu trang**: tiêu đề, mô tả và khối tải, cài đặt ngay cạnh.
+- **Thứ tự khối**: ảnh ứng dụng, ba bước, tính năng, riêng tư và an toàn, mã nguồn mở.

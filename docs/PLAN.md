@@ -58,3 +58,11 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 - [x] Huy hiệu bản cũ ở thanh tiêu đề, nút thanh tác vụ và logo của màn khoá (25/12/2026). Biểu tượng đổi qua biểu tượng cửa sổ
 - [ ] Nhãn trợ năng cho nút thanh tác vụ bằng `ITaskbarList3::SetOverlayIcon`, làm cùng lượt thử trên Windows thật
 - [ ] Thử trên Windows thật: bản cũ bị khoá, xuất được tệp, cập nhật xong mở lại được
+
+## Phase NN1 - Phần website và tài liệu còn thiếu (phiếu NN1)
+
+**Nghiệm thu**: các trang trả 200 trên bản thật; `check-standards.sh` đạt.
+
+- [ ] Trang chủ có khối câu hỏi thường gặp.
+- [ ] Trang `/privacy/` và `/terms/` riêng của sản phẩm; chân trang đang trỏ `tsumind.com`.
+- [ ] `docs/THREAT_MODEL.md`: tách từ mục 5 của `docs/ARCHITECTURE.md`, thêm lý do cho cảnh báo còn mở.
