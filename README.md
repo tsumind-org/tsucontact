@@ -8,9 +8,9 @@
 
 Công cụ desktop chuyển danh bạ **CSV → vCard (.vcf)** để nạp vào điện thoại, xử lý hoàn toàn trên máy của bạn.
 
-Một sản phẩm của [TsuMIND](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsumind.com).
 
-- Trang sản phẩm: <https://contact.tsudev.com>
+- Trang sản phẩm: <https://contact.tsumind.com>
 - Tên cũ: `tsudev-contact` (đổi 16/11/2026, [ADR-0001](docs/adr/0001-ten-san-pham-tsu-contact.md)); link repo cũ tự chuyển hướng.
 - **Hạng sản phẩm: C** - công cụ cục bộ, không có tài khoản, không gửi dữ liệu đi đâu
   (`.standards/docs/AUTH_AND_ACCOUNT.md` mục 1).
@@ -40,7 +40,7 @@ Get-FileHash tsucontact_26.11.2201_windows-x64-setup.exe -Algorithm SHA256
 ## Code signing policy
 
 Tệp nào được ký, vai trò nhóm (tác giả, người duyệt, người phê duyệt ký), xác thực đa yếu tố và quyền riêng tư:
-[docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md) - bản web: https://contact.tsudev.com/code-signing-policy/.
+[docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md) - bản web: https://contact.tsumind.com/code-signing-policy/.
 Dự án sẽ xin ký Authenticode miễn phí qua SignPath Foundation; khi được duyệt, mỗi bản phát hành ghi:
 "Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org)".
 
@@ -153,7 +153,7 @@ dùng tên "TsuMIND" để gọi bản phái sinh. Thành phần bên thứ ba �
 | `AGENTS.md` | Quy ước bắt buộc - đọc đầu MỌI phiên làm việc |
 | `docs/ARCHITECTURE.md` | Kiến trúc, luồng dữ liệu, nợ kỹ thuật của repo này |
 | `.standards/` | Bộ quy ước chung (chỉ đọc), gồm cả token giao diện `.standards/tokens/` |
-| `website/` | Trang sản phẩm `contact.tsudev.com` (Astro tĩnh, Cloudflare) - xem `website/README.md` |
+| `website/` | Trang sản phẩm `contact.tsumind.com` (Astro tĩnh, Cloudflare) - xem `website/README.md` |
 | `assets/` | Dấu hiệu TsuMIND và bộ icon sinh bằng `tools/gen_icons.py` |
 | `logs/` | `STATE.md` hàng đợi task · `LOCKS.md` khóa file · `handover/` phiếu bàn giao |
 | `CHANGELOG.md` | Mỗi bản phát hành 1 dòng |

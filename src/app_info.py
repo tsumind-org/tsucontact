@@ -16,9 +16,8 @@ APP_AUTHOR = "TsuMIND"
 PUBLISHER = "tsumind"
 PUBLISHER_DISPLAY = "TsuMIND"
 
-# Tên miền trang sản phẩm (TM7 B9): MỘT chỗ cấu hình cho app + bộ cài. Đổi sang "tsumind.com" khi `curl -sI https://contact.tsumind.com`
-# trả 200 (30/11/2026: tên miền mới chưa phân giải).
-DOMAIN_ROOT = "tsudev.com"  # TMNC-EXCEPTION: tên miền cũ tới khi *.tsumind.com phục vụ (TM7 B9)
+# Tên miền trang sản phẩm (TM7 B9): MỘT chỗ cấu hình cho app + bộ cài.
+DOMAIN_ROOT = "tsumind.com"
 ECOSYSTEM_URL = "https://tsumind.com"
 # Trang sản phẩm - thay cho liên kết Facebook cũ (chủ project không còn dùng, 10/11/2026).
 SUPPORT_URL = f"https://contact.{DOMAIN_ROOT}"

@@ -1,7 +1,7 @@
 {
   "fields": {
     "name": "TsuContact",
-    "homepage_url": "https://contact.tsudev.com"
+    "homepage_url": "https://contact.tsumind.com"
   },
   "criteria": {
     "description_good": [
@@ -42,7 +42,7 @@
     ],
     "sites_https": [
       "Met",
-      "Project site https://contact.tsudev.com and the GitHub repository/releases are HTTPS only (HTTP redirects with 301)."
+      "Project site https://contact.tsumind.com and the GitHub repository/releases are HTTPS only (HTTP redirects with 301)."
     ],
     "discussion": [
       "Met",

@@ -1,0 +1,3 @@
+# Miễn trừ của cổng check-ma-goi.py (NAMING_CONVENTION.md mục 21.4, HD-0217).
+packaging/winget/manifests/t/tsudev/**  # manifest mã cũ đã nộp winget-pkgs (#486443), lưu nguyên văn làm lịch sử
+packaging/winget/manifests/t/tsumind/TsuContact/26.11.2201/*  # mục gỡ cài đặt mà bộ cài 26.11.2201 ghi thật trên Windows; bản sau ghi TsuMIND
