@@ -56,5 +56,6 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 ## Phase CN2 - Cập nhật một chạm và huy hiệu (APP_INTEGRITY 2.6, 2.7)
 
 - [ ] `Cập nhật ngay` tải bộ cài đã ký, kiểm SHA-256 và chữ ký, cài im lặng rồi tự mở lại app; bản Scoop, winget chạy lệnh của kênh
-- [ ] Huy hiệu bản cũ ở thanh tiêu đề
+- [x] Huy hiệu bản cũ ở thanh tiêu đề, nút thanh tác vụ và logo của màn khoá (25/12/2026). Biểu tượng đổi qua biểu tượng cửa sổ
+- [ ] Nhãn trợ năng cho nút thanh tác vụ bằng `ITaskbarList3::SetOverlayIcon`, làm cùng lượt thử trên Windows thật
 - [ ] Thử trên Windows thật: bản cũ bị khoá, xuất được tệp, cập nhật xong mở lại được

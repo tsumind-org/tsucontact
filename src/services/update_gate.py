@@ -32,6 +32,7 @@ MAX_BYTES = 256 * 1024
 MAX_SIGNATURE_BYTES = 1024
 MAX_LIFETIME_S = 7 * 24 * 3600
 CLOCK_SKEW_S = 3600
+MAX_RECENT = 10
 TIMEOUT_S = 5
 
 _VERSION = re.compile(r'(\d{2})\.([1-9]|1[0-2])\.(\d{4})(?:-(beta|rc)\.([1-9]\d{0,3}))?', re.ASCII)
@@ -66,6 +67,21 @@ class Manifest:
             candidates.append(own.get('latest_pre') or entry.get('latest_pre'))
         newer = [(v, text) for text in candidates if now and (v := parseVersion(text)) and v > now]
         return max(newer)[1] if newer else None
+
+    def behind(self, current: str, product: str, channel: str, platform: str) -> int:
+        """Số bản phát hành mới hơn `current`. `recent` thiếu hoặc sai khuôn thì chỉ biết là 1, không đoán (2.6)."""
+        now = parseVersion(current)
+        if now is None or self.newerThan(current, product, channel, platform) is None:
+            return 0
+        entry = _dict(_dict(_dict(self.products.get(product)).get('channels')).get(channel))
+        source = _dict(_dict(entry.get('platforms')).get(platform)) or entry
+        recent = source.get('recent')
+        if not isinstance(recent, list) or not 0 < len(recent) <= MAX_RECENT or recent[0] != source.get('latest'):
+            return 1
+        parsed = [parseVersion(text) for text in recent]
+        if None in parsed or any(a <= b for a, b in zip(parsed, parsed[1:], strict=False)):
+            return 1
+        return max(1, sum(v > now for v in parsed))
 
 
 def _dict(value: object) -> dict:
@@ -161,6 +177,7 @@ class UpdateGate:
         self._cachePath, self._fetch, self._keys, self._clock = cachePath, fetch, keys, clock
         self._last: Manifest | None = None
         self.required: str | None = None
+        self.behind = 0
 
     @property
     def isActive(self) -> bool:
@@ -170,11 +187,12 @@ class UpdateGate:
         """Áp bản kê đệm ngay lúc mở app: đã biết có bản mới thì khoá luôn, không chờ mạng."""
         cached = self._cached() if self.isActive else None
         if cached:
-            self.required = self._newer(cached)
+            self._apply(cached)
         return self.required
 
-    def _newer(self, manifest: Manifest) -> str | None:
-        return manifest.newerThan(self.version, APP_SLUG, self.channel, APP_OS)
+    def _apply(self, manifest: Manifest) -> None:
+        self.required = manifest.newerThan(self.version, APP_SLUG, self.channel, APP_OS)
+        self.behind = manifest.behind(self.version, APP_SLUG, self.channel, APP_OS)
 
     def check(self) -> str | None:
         if not self.isActive:
@@ -194,7 +212,7 @@ class UpdateGate:
             self._store(payload, signature)
         manifest = fresh or cached
         if manifest:
-            self.required = self._newer(manifest)
+            self._apply(manifest)
         return self.required
 
     def _cached(self) -> Manifest | None:
