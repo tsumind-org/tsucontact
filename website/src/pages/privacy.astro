@@ -1,0 +1,6 @@
+---
+import TaiLieu from '../components/TaiLieu.astro';
+import { renderMd } from '../lib/noi-dung';
+const { html } = renderMd('PRIVACY.md');
+---
+<TaiLieu tieuDe="Quyền riêng tư" moTa="Quyền riêng tư của TsuContact: danh bạ xử lý ngay trên máy, ứng dụng ghi gì xuống đĩa, một kết nối mạng duy nhất để kiểm bản mới." duongDan="/privacy/" html={html} />

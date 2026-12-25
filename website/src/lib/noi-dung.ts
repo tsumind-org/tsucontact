@@ -15,6 +15,8 @@ const GOC = normalize(join(process.cwd(), '..'));
 /** Tệp .md của repo -> đường dẫn trên website. Tệp khác không có trang: chỉ hiện chữ, không liên kết. */
 export const TRANG_MD: Record<string, string> = {
   'README.md': '/',
+  'PRIVACY.md': '/privacy/',
+  'TERMS.md': '/terms/',
   'SECURITY.md': '/security/#chinh-sach',
   'docs/ARCHITECTURE.md': '/security/architecture/',
   'docs/THREAT_MODEL.md': '/security/threat-model/',
