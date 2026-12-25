@@ -1,4 +1,4 @@
-<img src="website/public/brand/logo-contact.png" alt="Logo TsuContact" height="96">
+<img src="assets/brand/app/icon-256.png" alt="Logo TsuContact" height="96">
 
 # TsuContact
 
