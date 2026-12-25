@@ -166,6 +166,16 @@ class UpdateGate:
     def isActive(self) -> bool:
         return parseVersion(self.version) is not None
 
+    def applyCache(self) -> str | None:
+        """Áp bản kê đệm ngay lúc mở app: đã biết có bản mới thì khoá luôn, không chờ mạng."""
+        cached = self._cached() if self.isActive else None
+        if cached:
+            self.required = self._newer(cached)
+        return self.required
+
+    def _newer(self, manifest: Manifest) -> str | None:
+        return manifest.newerThan(self.version, APP_SLUG, self.channel, APP_OS)
+
     def check(self) -> str | None:
         if not self.isActive:
             return None
@@ -184,7 +194,7 @@ class UpdateGate:
             self._store(payload, signature)
         manifest = fresh or cached
         if manifest:
-            self.required = manifest.newerThan(self.version, APP_SLUG, self.channel, APP_OS)
+            self.required = self._newer(manifest)
         return self.required
 
     def _cached(self) -> Manifest | None:

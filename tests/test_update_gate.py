@@ -174,9 +174,14 @@ def test_nutXuat_chuaCoDanhBa_noiRo_coDanhBa_ghiTep(openWindow, tmp_path, monkey
     from PySide6.QtWidgets import QApplication, QFileDialog
 
     from tests.fixtures.make_samples import main as makeSamples
-    window = openWindow(lambda: signed({'github': NEW}))
+    channels = {}
+    window = openWindow(lambda: signed(channels))
+    window.gate.required = '99.12.3199'
+    window._applyUpdateLock()
     window.lockPage.exportButton.click()
     assert 'không lưu danh bạ' in window.lockPage.status.text()
+    window.gate.required = None
+    window._applyUpdateLock()
 
     makeSamples(str(tmp_path))
     source = next(p for p in sorted(tmp_path.glob('*.csv')))
@@ -189,6 +194,8 @@ def test_nutXuat_chuaCoDanhBa_noiRo_coDanhBa_ghiTep(openWindow, tmp_path, monkey
         assert ready()
 
     wait(lambda: window.exportButton.isEnabled())
+    window.gate.required = '99.12.3199'
+    window._applyUpdateLock()
     target = tmp_path / 'ra.vcf'
     monkeypatch.setattr(QFileDialog, 'getSaveFileName', lambda *a, **k: (str(target), ''))
     window.lockPage.exportButton.click()
@@ -214,3 +221,62 @@ def test_matMang_dungBinhThuong_roiMoKhoaKhiHetYeuCau(openWindow):
     window.gate.required = None
     window._applyUpdateLock()
     assert window.pages.currentIndex() == 0 and all(s.isEnabled() for s in window.shortcuts)
+
+
+def test_hopChonTepMoTruocKhiKhoa_khongNapDuoc(openWindow, tmp_path, monkeypatch):
+    from PySide6.QtWidgets import QFileDialog
+
+    from tests.fixtures.make_samples import main as makeSamples
+    window = openWindow(offline)
+    makeSamples(str(tmp_path))
+    source = next(p for p in sorted(tmp_path.glob('*.csv')))
+
+    def choose(*args, **kwargs):  # app bị khoá trong lúc hộp chọn tệp đang mở
+        window.gate.required = '99.12.3199'
+        window._applyUpdateLock()
+        return str(source), ''
+
+    monkeypatch.setattr(QFileDialog, 'getOpenFileName', choose)
+    window.browseCsv()
+    assert window.task is None and window.data is None
+
+
+def test_moLai_daBietCoBanMoi_khoaNgayKhongChoMang(tmp_path):
+    pytest.importorskip('PySide6')
+    import threading
+
+    from PySide6.QtWidgets import QApplication
+
+    from src.services.settings import Settings
+    from src.ui.main_window import MainWindow
+    QApplication.instance() or QApplication([])
+    gate(tmp_path, lambda: signed({'github': NEW})).check()
+    slow = threading.Event()
+
+    def fetch():
+        slow.wait(10)
+        raise OSError('mạng chậm')
+
+    window = MainWindow(Settings(str(tmp_path / 'settings.json')), gate(tmp_path, fetch))
+    try:
+        assert window.pages.currentWidget() is window.lockPage
+    finally:
+        slow.set()
+        window.close()
+
+
+def test_quayLaiSau30Phut_kiemLai(openWindow, monkeypatch):
+    from PySide6.QtCore import Qt
+
+    from src.ui import main_window
+    window = openWindow(offline)
+    now, checks = [1000.0], []
+    monkeypatch.setattr(main_window.time, 'monotonic', lambda: now[0])
+    monkeypatch.setattr(window, 'checkUpdate', lambda: checks.append(1))
+    away, back = Qt.ApplicationState.ApplicationInactive, Qt.ApplicationState.ApplicationActive
+    window.inactiveSince = None
+    for minutes, expected in ((29, 0), (30, 1)):
+        window._onAppState(away)
+        now[0] += minutes * 60
+        window._onAppState(back)
+        assert len(checks) == expected

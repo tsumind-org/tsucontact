@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import threading
+import time
 
 from PySide6.QtCore import QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QGuiApplication, QKeySequence, QPixmap, QShortcut
@@ -50,6 +51,7 @@ from src.utils.resource_path import resourcePath
 
 REVALIDATE_DELAY_MS = 250
 UPDATE_CHECK_MS = 6 * 60 * 60 * 1000
+RESUME_CHECK_S = 30 * 60
 LEFT_PANEL_WIDTH = 440
 START_WIDTH = 640   # bề rộng cột thao tác của màn đầu (bố cục cong-cu)
 
@@ -127,7 +129,11 @@ class MainWindow(QMainWindow):
         self.updateTimer = QTimer(self)
         self.updateTimer.setInterval(UPDATE_CHECK_MS)
         self.updateTimer.timeout.connect(self.checkUpdate)
+        self.inactiveSince: float | None = None
         if gate is not None:
+            gate.applyCache()
+            self._applyUpdateLock()
+            QGuiApplication.instance().applicationStateChanged.connect(self._onAppState)
             self.updateTimer.start()
             self.checkUpdate()
 
@@ -142,6 +148,19 @@ class MainWindow(QMainWindow):
                 pass
 
         threading.Thread(target=run, name='update-gate', daemon=True).start()
+
+    @property
+    def isLocked(self) -> bool:
+        return self.gate is not None and self.gate.required is not None
+
+    def _onAppState(self, state: Qt.ApplicationState) -> None:
+        """Quay lại sau 30 phút ở nền thì kiểm lại (APP_INTEGRITY 2.2)."""
+        if state != Qt.ApplicationState.ApplicationActive:
+            self.inactiveSince = self.inactiveSince or time.monotonic()
+            return
+        since, self.inactiveSince = self.inactiveSince, None
+        if since is not None and time.monotonic() - since >= RESUME_CHECK_S:
+            self.checkUpdate()
 
     def _applyUpdateLock(self) -> None:
         version = self.gate.required
@@ -543,6 +562,9 @@ class MainWindow(QMainWindow):
             self.loadCsv(path)
 
     def loadCsv(self, path: str) -> None:
+        # Hộp chọn tệp mở từ trước khi khoá vẫn trả kết quả về đây.
+        if self.isLocked:
+            return
         self.data = None
         self.records = []
         self.summary = None
@@ -635,12 +657,12 @@ class MainWindow(QMainWindow):
                       done, 'progress.exporting')
 
     def exportReport(self) -> None:
-        if not self.reportButton.isEnabled():
+        if self.isLocked or not self.reportButton.isEnabled():
             return
         path, _ = QFileDialog.getSaveFileName(self, tr('dialog.saveReport'),
                                               self._defaultPath(tr('dialog.reportSuffix'), '.csv'),
                                               tr('dialog.saveReportFilter'))
-        if not path:
+        if not path or self.isLocked:
             return
         if not path.lower().endswith('.csv'):
             path += '.csv'

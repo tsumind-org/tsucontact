@@ -6,8 +6,8 @@
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16836/badge)](https://www.bestpractices.dev/projects/16836)
 
-A desktop tool that converts **CSV contact lists to vCard (.vcf)** for importing into phones. It runs fully offline on
-your computer: no account, no telemetry, no network access at all.
+A desktop tool that converts **CSV contact lists to vCard (.vcf)** for importing into phones. Contacts are processed on
+your computer: no account, no telemetry. The only network request checks `tsumind.com` for a newer version.
 
 A [TsuMIND](https://tsudev.com) product. Website: <https://contact.tsudev.com>. Formerly named `tsudev-contact`
 (renamed 16/11/2026, [ADR-0001](docs/adr/0001-ten-san-pham-tsu-contact.md)); old repository links redirect here.

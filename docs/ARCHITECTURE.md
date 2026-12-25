@@ -5,8 +5,8 @@
 
 ## 1. Mục đích
 
-Công cụ desktop chuyển danh bạ **CSV -> vCard (.vcf)** để nạp vào điện thoại. Chạy ngoại tuyến
-hoàn toàn, không tài khoản (**hạng C**), dữ liệu cao nhất **D2** (họ tên, số điện thoại, chức vụ).
+Công cụ desktop chuyển danh bạ **CSV -> vCard (.vcf)** để nạp vào điện thoại. Danh bạ xử lý
+ngay trên máy, mạng chỉ để kiểm phiên bản mới (`network-egress.json`), không tài khoản (**hạng C**), dữ liệu cao nhất **D2** (họ tên, số điện thoại, chức vụ).
 
 ## 2. Ngăn xếp
 
