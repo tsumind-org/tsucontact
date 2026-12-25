@@ -65,4 +65,4 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 
 - [x] Trang chủ có khối câu hỏi thường gặp.
 - [ ] Trang `/privacy/` và `/terms/` riêng của sản phẩm; chân trang đang trỏ `tsumind.com`.
-- [ ] `docs/THREAT_MODEL.md`: tách từ mục 5 của `docs/ARCHITECTURE.md`, thêm lý do cho cảnh báo còn mở.
+- [x] `docs/THREAT_MODEL.md`: tách từ mục 5 của `docs/ARCHITECTURE.md`, thêm lý do cho cảnh báo còn mở.
