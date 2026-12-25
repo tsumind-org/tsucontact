@@ -64,5 +64,5 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 **Nghiệm thu**: các trang trả 200 trên bản thật; `check-standards.sh` đạt.
 
 - [x] Trang chủ có khối câu hỏi thường gặp.
-- [ ] Trang `/privacy/` và `/terms/` riêng của sản phẩm; chân trang đang trỏ `tsumind.com`.
+- [x] Trang `/privacy/` và `/terms/` riêng của sản phẩm; chân trang trỏ về trang riêng (chủ dự án duyệt nội dung 25/12/2026).
 - [x] `docs/THREAT_MODEL.md`: tách từ mục 5 của `docs/ARCHITECTURE.md`, thêm lý do cho cảnh báo còn mở.
