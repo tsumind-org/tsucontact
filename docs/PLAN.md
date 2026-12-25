@@ -47,8 +47,14 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 
 > App chưa có cổng phiên bản, nên `app-integrity.json` khai trống `update_gate`. `MUST NOT` phát hành bản kế tiếp khi Phase này chưa xong.
 
-- [ ] Đọc bản kê có chữ ký của `tsumind.com` khi mở app (chỉ đường E1, không gửi dữ liệu danh bạ), khai `network-egress.json`; sửa câu "ngoại tuyến 100%" ở app và website cho đúng
-- [ ] Modal khoá hai nút: Cập nhật, Xuất dữ liệu
-- [ ] Test: bản cũ thấy yêu cầu cập nhật; có bản mới mà chưa dưới mức tối thiểu vẫn khoá, không có nút bỏ qua; mất mạng thì không khoá
-- [ ] Khai đủ `update_gate`, `silent_update`, `version_raise`; bước `nang-ban-ke.py --kiem-da-noi` trong workflow phát hành; mục sản phẩm trong bản kê chung
+- [x] Đọc bản kê có chữ ký của `tsumind.com` khi mở app (chỉ đường E1, không gửi dữ liệu danh bạ), khai `network-egress.json`; sửa câu "ngoại tuyến 100%" ở app và website cho đúng
+- [x] Modal khoá hai nút: Cập nhật, Xuất dữ liệu
+- [x] Test: bản cũ thấy yêu cầu cập nhật; có bản mới mà chưa dưới mức tối thiểu vẫn khoá, không có nút bỏ qua; mất mạng thì không khoá
+- [ ] Khai đủ `update_gate`, `silent_update`, `version_raise`; bước `nang-ban-ke.py --kiem-da-noi` trong workflow phát hành; mục sản phẩm trong bản kê chung. Đã khai và nối workflow; còn chờ website chính cấp bí mật `versions` (phiếu HD-0266)
 - [ ] Bộ cài đúng `INSTALL_LOCATIONS.md`, thử trên Windows thật. Gồm ca bản cũ cài cho mọi người dùng ở Program Files: bản mới cài song song, nên nhật ký phát hành phải hướng dẫn gỡ bản cũ trước
+
+## Phase CN2 - Cập nhật một chạm và huy hiệu (APP_INTEGRITY 2.6, 2.7)
+
+- [ ] `Cập nhật ngay` tải bộ cài đã ký, kiểm SHA-256 và chữ ký, cài im lặng rồi tự mở lại app; bản Scoop, winget chạy lệnh của kênh
+- [ ] Huy hiệu bản cũ ở thanh tiêu đề
+- [ ] Thử trên Windows thật: bản cũ bị khoá, xuất được tệp, cập nhật xong mở lại được

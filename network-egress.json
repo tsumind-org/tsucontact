@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "product": "tsucontact",
+  "update_hosts": [
+    "tsumind.com"
+  ],
+  "store": [],
+  "local_network": false,
+  "allow_open_in_browser": [
+    "contact.tsudev.com",
+    "contact.tsumind.com",
+    "tsumind.com"
+  ],
+  "exceptions": [],
+  "os_components": [],
+  "scan_exclude": [
+    "website/**",
+    "docs/**",
+    "packaging/**",
+    "logs/**",
+    "scripts/**",
+    "tools/signpath/**"
+  ]
+}

@@ -8,14 +8,14 @@ from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices, QPixmap
 from PySide6.QtWidgets import QDialog, QHBoxLayout, QLabel, QVBoxLayout
 
-from src.app_info import APP_NAME, APP_VERSION, COPYRIGHT, ECOSYSTEM_URL, SUPPORT_URL
+from src.app_info import APP_NAME, APP_VERSION, COPYRIGHT, DOWNLOAD_URL, ECOSYSTEM_URL, SUPPORT_URL
 from src.i18n import tr
 from src.services.tokens import Tokens
 from src.ui.widgets import button, label
 from src.utils.resource_path import resourcePath
 
 # Chỉ mở đúng các địa chỉ cố định này - không bao giờ mở URL lấy từ dữ liệu người dùng.
-_ALLOWED_URLS = {SUPPORT_URL: 'exit.product', ECOSYSTEM_URL: 'exit.home'}
+_ALLOWED_URLS = {SUPPORT_URL: 'exit.product', ECOSYSTEM_URL: 'exit.home', DOWNLOAD_URL: 'exit.download'}
 
 
 class ExternalLinkDialog(QDialog):

@@ -36,7 +36,7 @@ VERSION_INFO = VSVersionInfo(
 )
 
 # Module Qt/Python không dùng - bỏ để file nhỏ hơn và bề mặt tấn công hẹp hơn.
-# App KHÔNG kết nối mạng, nên QtNetwork cũng bị loại.
+# App chỉ đọc bản kê phiên bản qua urllib của Python (src/services/update_gate.py), nên QtNetwork vẫn bị loại.
 EXCLUDES = [
     'tkinter', 'PIL', 'unittest', 'pydoc', 'xmlrpc', 'http.server',
     'PySide6.QtNetwork', 'PySide6.QtQml', 'PySide6.QtQuick', 'PySide6.QtQuickWidgets',

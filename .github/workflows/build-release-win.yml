@@ -32,6 +32,13 @@ jobs:
       - name: Cổng cài đặt và bắt buộc cập nhật (APP_INTEGRITY 8.1)
         shell: bash
         run: bash .standards/scripts/check-install-update.sh --root .
+      - name: Cổng đã nối - bản kê thật có mục sản phẩm (APP_INTEGRITY 8.1, HD-0211)
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: python -X utf8 -I .standards/scripts/nang-ban-ke.py --kiem-da-noi --version "${GITHUB_REF_NAME#v}"
       - name: Cài phụ thuộc đã khóa (--require-hashes)
         run: python -m pip install --disable-pip-version-check --require-hashes --no-deps -r requirements.txt -r requirements-dev.txt
 
@@ -118,3 +125,51 @@ jobs:
     secrets:
       VT_API_KEY: ${{ secrets.VT_API_KEY }}
 
+  # Nâng `latest` trên bản kê chung sau khi Release công khai (HD-0087). Release tạo dạng nháp thì `kenh-phat-hanh.yml` nâng sau.
+  nang-latest:
+    needs: [build, virustotal]
+    # Bị gắn cờ thì Release đã về nháp: không nâng.
+    if: startsWith(github.ref, 'refs/tags/v') && needs.virustotal.outputs.flagged != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: versions
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Số bản từ thẻ
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Nâng latest (bản thử - latest_pre) kênh github
+        id: nang
+        continue-on-error: true
+        env:
+          TSU_VERSIONS_TOKEN: ${{ secrets.TSU_VERSIONS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I .standards/scripts/nang-ban-ke.py --channel github --version "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Kiểm sau phát hành - bản kê công khai thấy bản vừa xuất bản (HD-0211)
+        id: kiem
+        if: steps.nang.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 -I .standards/scripts/nang-ban-ke.py --kiem-sau --version "$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Mở Issue - chưa nâng được latest
+        if: steps.nang.outcome == 'failure' || steps.kiem.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "Release \`v$VERSION\` đã xuất bản nhưng chưa nâng được \`latest\`/\`latest_pre\` kênh \`github\` trên bản kê tsumind.com (APP_INTEGRITY.md 2.1.3)." "" \
+            "- Lượt chạy: $RUN" \
+            "- 401/503: thiếu/sai \`TSU_VERSIONS_TOKEN\` ở Environment \`versions\` (bí mật RIÊNG sản phẩm) - gửi phiếu cho phiên website chính \`tsumind\` cấp/xoay bằng \`scripts/bi-mat-nang-ban-ke.sh\`; 403 = kênh chưa được cấp." \
+            "- \`download_unverified\`: kiểm trang Release; workflow \`Kenh phat hanh\` tự thử lại mỗi 6 giờ." > body.md
+          title="Chưa nâng latest kênh github cho v$VERSION"
+          so="$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)"
+          if [[ -n "$so" ]]; then gh issue comment "$so" -R "$GITHUB_REPOSITORY" --body-file body.md
+          else gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body-file body.md; fi

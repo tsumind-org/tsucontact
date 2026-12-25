@@ -5,8 +5,8 @@
 
 ## 1. Mục đích
 
-Công cụ desktop chuyển danh bạ **CSV -> vCard (.vcf)** để nạp vào điện thoại. Chạy ngoại tuyến
-hoàn toàn, không tài khoản (**hạng C**), dữ liệu cao nhất **D2** (họ tên, số điện thoại, chức vụ).
+Công cụ desktop chuyển danh bạ **CSV -> vCard (.vcf)** để nạp vào điện thoại. Danh bạ xử lý
+ngay trên máy, mạng chỉ để kiểm phiên bản mới (`network-egress.json`), không tài khoản (**hạng C**), dữ liệu cao nhất **D2** (họ tên, số điện thoại, chức vụ).
 
 ## 2. Ngăn xếp
 
@@ -79,7 +79,8 @@ Tệp CSV (kéo-thả hoặc chọn)  --Task nền-->  readCsv: kích thước <
 | Chuỗi cung ứng | Khóa hash, `--require-hashes`, pip-audit, SBOM CycloneDX, action ghim SHA (PR CI) | CI |
 | Đa luồng Qt | Thread nền chỉ phát Signal; kết quả tác vụ cũ bị bỏ nhờ `generation` | `test_ui.py` |
 
-App **không mở kết nối mạng nào**: không có mã mạng, QtNetwork bị loại khỏi bản đóng gói.
+App chỉ có **một đường mạng**: `src/services/update_gate.py` đọc bản kê phiên bản có chữ ký ở `tsumind.com` (khai ở `network-egress.json`), không gửi
+dữ liệu, không theo chuyển hướng. QtNetwork bị loại khỏi bản đóng gói.
 
 ## 6. Quy tắc dữ liệu
 

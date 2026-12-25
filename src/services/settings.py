@@ -98,6 +98,11 @@ def settingsPath() -> str:
     return os.path.join(configDir(), SETTINGS_FILE)
 
 
+def manifestCachePath() -> str:
+    """Bản đệm bản kê phiên bản có chữ ký, không chứa dữ liệu người dùng."""
+    return os.path.join(configDir(), 'versions.json')
+
+
 class Settings:
     """Đọc một lần, ghi nguyên tử mỗi khi đổi. Lỗi đọc/ghi không bao giờ làm sập app."""
 

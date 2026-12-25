@@ -41,8 +41,8 @@ tsumind-org GitHub organization, and is required for SignPath accounts.
 This program will not transfer any information to other networked systems unless specifically requested by the user or
 the person installing or operating it.
 
-TsuContact runs fully offline: the network module of Qt is excluded from the build, there is no telemetry and no update
-check. Contact data stays in memory and is written only to files the user chooses. Web links (for example the project
+TsuContact processes contacts entirely on the computer and has no telemetry. Versions after 26.11.2201 only read a signed
+version manifest from tsumind.com to find out whether a new release exists; the request carries no user data. Contact data stays in memory and is written only to files the user chooses. Web links (for example the project
 website) open in the user's browser only when the user clicks them. Privacy policy:
 [tsudev.com/privacy](https://tsudev.com/privacy). Security architecture:
 [contact.tsudev.com/bao-mat/kien-truc/](https://contact.tsudev.com/bao-mat/kien-truc/).

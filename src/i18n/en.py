@@ -141,7 +141,7 @@ STRINGS = {
 
     'about.title': 'About',
     'about.version': 'Version {version}',
-    'about.description': 'Converts contacts from a CSV file to vCard (.vcf) for importing into a phone. Everything runs on your computer; the app never connects to the Internet.',
+    'about.description': 'Converts contacts from a CSV file to vCard (.vcf) for importing into a phone. Everything runs on your computer. The app only connects to the Internet to check for a new version and never sends your contacts anywhere.',
     'about.product': 'Product page',
     'about.ecosystem': 'Part of the TsuMIND ecosystem (formerly TsuDEV)',  # TMNC-EXCEPTION: transition wording, ECOSYSTEM_IDENTITY 4.4
     'exit.title': 'Open the {target} on {host}?',
@@ -150,4 +150,11 @@ STRINGS = {
     'exit.cancel': 'Cancel',
     'exit.home': 'home page',
     'exit.product': 'product page',
+    'exit.download': 'download page',
+    'update.title': 'Update required',
+    'update.body': 'Version {new} is available. To keep you and the system safe, version {old} can no longer be used. Please update to the latest version.',
+    'update.now': 'Update now',
+    'update.export': 'Export data',
+    'update.nothing': 'There are no contacts to export. TsuContact does not store contacts on this computer; your original CSV file is untouched.',
+    'update.busy': 'Still processing the file. Try again in a moment.',
 }

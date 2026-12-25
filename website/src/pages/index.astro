@@ -29,7 +29,7 @@ const baoMat = [
   { t: 'Bản build kiểm chứng được', d: 'Build tự động từ mã nguồn mở, kèm mã SHA-256 và SBOM để đối chiếu. Phụ thuộc khóa bằng mã băm.' },
 ];
 ---
-<Trang moTa="TsuContact: chuyển danh bạ CSV sang vCard để nạp vào điện thoại, kiểm tra từng dòng, chuẩn hóa số Việt Nam, chạy ngoại tuyến, giao diện tiếng Việt." duongDan="/">
+<Trang moTa="TsuContact: chuyển danh bạ CSV sang vCard để nạp vào điện thoại, kiểm tra từng dòng, chuẩn hóa số Việt Nam, xử lý ngay trên máy, giao diện tiếng Việt." duongDan="/">
   <section class="mo-dau mo-dau--cong-cu">
     <!-- Hoạ tiết chữ ký `the-xep`: thẻ danh bạ xếp chồng lệch, TĨNH, vẽ bằng --accent/--glow, phủ <= 15% (mục 1.2.4) -->
     <svg class="hoa-tiet" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
@@ -116,7 +116,7 @@ const baoMat = [
   <section class="muc" aria-labelledby="bao-mat">
     <div class="khung">
       <h2 id="bao-mat">Riêng tư và an toàn</h2>
-      <p class="muc__dan">Hạng sản phẩm C theo quy ước TsuMIND: chạy ngoại tuyến, không tài khoản. Chi tiết ở trang <a href="/bao-mat/">Bảo mật</a> và <a href="/bao-mat/kien-truc/">Kiến trúc bảo mật</a>.</p>
+      <p class="muc__dan">Hạng sản phẩm C theo quy ước TsuMIND: danh bạ xử lý ngay trên máy, không tài khoản. Chi tiết ở trang <a href="/bao-mat/">Bảo mật</a> và <a href="/bao-mat/kien-truc/">Kiến trúc bảo mật</a>.</p>
       <ul class="the-luoi the-luoi--soc">
         {baoMat.map((x) => <li class="the"><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
