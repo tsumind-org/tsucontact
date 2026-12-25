@@ -38,10 +38,12 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ### B.1. Repo này là gì
 
-- **Loại**: dịch vụ
+- **Loại**: phần mềm desktop
 - **Stack**: Python
 - **Mức phân loại dữ liệu cao nhất**: D2
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND
+- **Nền tảng theo giai đoạn**: Windows x64; chi tiết ở `docs/ARCHITECTURE.md`
+- **Website sản phẩm**: `contact.tsumind.com`; bố cục ở `docs/ARCHITECTURE.md`
 
 ### B.2. Nợ chuẩn đang mở
 

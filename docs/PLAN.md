@@ -27,7 +27,7 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 
 > Kiểm 30/11/2026 tối: `contact.tsumind.com` chưa phân giải; winget #486443 OPEN (Validation-Completed, chờ moderator).
 
-- [x] **B9 bật tên miền mới** (mã xong 25/12/2026: chính route này tạo bản ghi DNS và chứng chỉ, không có gì khác để chờ). Việc: `DOMAIN_ROOT = "tsumind.com"` (`src/app_info.py`), mặc định `website/ten-mien.mjs`, thêm
+- [x] **B9 bật tên miền mới** (đã triển khai 25/12/2026, trang trả 200: chính route này tạo bản ghi DNS và chứng chỉ, không có gì khác để chờ). Việc: `DOMAIN_ROOT = "tsumind.com"` (`src/app_info.py`), mặc định `website/ten-mien.mjs`, thêm
       route `contact.tsumind.com` vào `website/wrangler.jsonc` (GIỮ route cũ tới TM11), sửa `public/robots.txt`,
       `public/.well-known/security.txt`, `assets/brand/brand.json` `domain` (chạy `brand-assets.mjs`), liên kết trong
       README/README.en/CODE_SIGNING_POLICY/ADR-0002/best-practices/`tools/signpath/don.json`/`packaging/package.json`;
@@ -58,3 +58,11 @@ Tiêu chí nghiệm thu: mục 6 của phiếu.
 - [x] Huy hiệu bản cũ ở thanh tiêu đề, nút thanh tác vụ và logo của màn khoá (25/12/2026). Biểu tượng đổi qua biểu tượng cửa sổ
 - [ ] Nhãn trợ năng cho nút thanh tác vụ bằng `ITaskbarList3::SetOverlayIcon`, làm cùng lượt thử trên Windows thật
 - [ ] Thử trên Windows thật: bản cũ bị khoá, xuất được tệp, cập nhật xong mở lại được
+
+## Phase NN1 - Phần website và tài liệu còn thiếu (phiếu NN1)
+
+**Nghiệm thu**: các trang trả 200 trên bản thật; `check-standards.sh` đạt.
+
+- [ ] Trang chủ có khối câu hỏi thường gặp.
+- [ ] Trang `/privacy/` và `/terms/` riêng của sản phẩm; chân trang đang trỏ `tsumind.com`.
+- [ ] `docs/THREAT_MODEL.md`: tách từ mục 5 của `docs/ARCHITECTURE.md`, thêm lý do cho cảnh báo còn mở.

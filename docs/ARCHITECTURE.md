@@ -103,3 +103,15 @@ powershell -File scripts\test-gui-win.ps1 -Visible   # thấy cửa sổ thật
 1. Chưa có chứng thư ký số OV/EV - SmartScreen vẫn cảnh báo lần đầu; đối chiếu `SHA256SUMS.txt`
    và chứng thực nguồn gốc bản build (GitHub attestation) thay thế.
 2. Đổi chủ đề áp lại QSS toàn app (~1 giây trên máy chậm) - chấp nhận được, tối ưu khi cần.
+
+## 9. Nền tảng theo giai đoạn (`LANGUAGE_SELECTION.md` 5.3, ADR-0009 bộ quy ước)
+
+Loại sản phẩm: **ứng dụng máy tính**, hiện có bản Windows (chuyển danh bạ CSV sang vCard). Thứ tự: website, rồi Windows. Nền tảng khác chỉ mở khi chủ dự án ấn định ngày.
+
+Ngoại lệ ARM64: không có. Cách phát triển và chạy test: [`docs/vi/PHAT-TRIEN.md`](vi/PHAT-TRIEN.md).
+
+## 10. Website sản phẩm
+
+- **Host**: `contact.tsumind.com` (Astro tĩnh, Cloudflare Workers).
+- **Đầu trang**: tiêu đề, mô tả và khối tải, cài đặt ngay cạnh.
+- **Thứ tự khối**: ảnh ứng dụng, ba bước, tính năng, riêng tư và an toàn, mã nguồn mở.
