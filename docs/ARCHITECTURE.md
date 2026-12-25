@@ -63,21 +63,7 @@ Tệp CSV (kéo-thả hoặc chọn)  --Task nền-->  readCsv: kích thước <
 
 ## 5. Kiến trúc bảo mật
 
-| Mối đe dọa | Biện pháp | Test chặn |
-| --- | --- | --- |
-| Chèn vCard: ô chứa xuống dòng sinh liên hệ giả (đã khai thác được ở bản cũ) | `escapeValue` thoát `\ ; ,` và xuống dòng mọi trường, gập dòng không cắt UTF-8 | `test_core_vcard.py` (gồm test tính chất Hypothesis 300 mẫu) |
-| Giả mạo tên bằng ký tự vô hình / đảo chiều chữ (Trojan Source) | `sanitizeField`: NFC, bỏ C0/C1, bỏ U+200B..U+202E, U+2066..U+2069... | `test_core_input.py` |
-| Tệp độc làm cạn RAM / treo | Trần kích thước, số dòng, số cột, độ dài ô, độ dài từng trường | `test_tu_choi_*` |
-| Tệp nhị phân / `.xlsx` đổi đuôi | Phát hiện byte NUL, báo rõ | `test_tu_choi_file_nhi_phan` |
-| Mất dữ liệu lặng lẽ do bảng mã | Không còn `errors='ignore'`; báo bảng mã đã dùng | `test_nhan_bang_ma` |
-| Chèn công thức khi mở báo cáo bằng Excel (CSV injection) | `csvSafe` thêm `'` trước `= + - @` (kể cả dạng full-width) | `test_xuat_bao_cao_vo_hieu_cong_thuc` |
-| Dữ liệu cá nhân còn trên đĩa | Chỉ giữ trong RAM; xóa `contacts_data.db` bản cũ để lại khi khởi động | `test_xoa_csdl_tam_cua_ban_cu` |
-| Ghi hỏng / ghi đè tệp nguồn | Ghi nguyên tử; chặn đích trùng tệp CSV nguồn; hộp thoại hỏi trước khi ghi đè | `test_loi_giua_chung_*`, `test_khong_ghi_de_tep_nguon` |
-| settings.json bị sửa tay / hỏng | Chỉ nhận khóa biết trước, kiểm từng giá trị, trần 64 KB | `test_gia_tri_hong_*` |
-| Mở URL lạ | Chỉ mở 2 URL cố định trong `app_info.py` (`openTrustedUrl`), hỏi trước khi mở, mặc định Huỷ | `test_mo_trinh_duyet_phai_qua_xac_nhan` |
-| Dữ liệu CSV hiển thị như HTML | Nhãn hiển thị dữ liệu đặt `PlainText`; bảng dùng model, không render HTML | - |
-| Chuỗi cung ứng | Khóa hash, `--require-hashes`, pip-audit, SBOM CycloneDX, action ghim SHA (PR CI) | CI |
-| Đa luồng Qt | Thread nền chỉ phát Signal; kết quả tác vụ cũ bị bỏ nhờ `generation` | `test_ui.py` |
+Mối đe dọa, biện pháp, test chặn và rủi ro còn lại: [`docs/THREAT_MODEL.md`](THREAT_MODEL.md).
 
 App chỉ có **một đường mạng**: `src/services/update_gate.py` đọc bản kê phiên bản có chữ ký ở `tsumind.com` (khai ở `network-egress.json`), không gửi
 dữ liệu, không theo chuyển hướng. QtNetwork bị loại khỏi bản đóng gói.

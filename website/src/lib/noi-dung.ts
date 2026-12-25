@@ -19,6 +19,7 @@ export const TRANG_MD: Record<string, string> = {
   'TERMS.md': '/terms/',
   'SECURITY.md': '/security/#chinh-sach',
   'docs/ARCHITECTURE.md': '/security/architecture/',
+  'docs/THREAT_MODEL.md': '/security/threat-model/',
   'docs/CODE_SIGNING_POLICY.md': '/code-signing-policy/',
   'CHANGELOG.md': '/changelog/',
   'THIRD-PARTY-NOTICES.md': '/license/#thanh-phan-ben-thu-ba',

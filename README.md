@@ -54,7 +54,7 @@ Dự án sẽ xin ký Authenticode miễn phí qua SignPath Foundation; khi đư
 - **Xuất vCard 3.0** chuẩn RFC (Android, iPhone, Google Contacts) và **báo cáo lỗi** CSV để sửa dữ liệu.
 - Giao diện Sáng / Tối / Hệ thống (mặc định Tối, tông đen tuyền + xanh logo của hệ TsuMIND); tiếng Việt (mặc định) và tiếng Anh.
 - **Bảo mật**: danh bạ không rời máy, không lưu xuống đĩa, chống chèn vCard và chèn công thức.
-  Chi tiết: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) mục 5, báo lỗ hổng: [`SECURITY.md`](SECURITY.md).
+  Chi tiết: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md), báo lỗ hổng: [`SECURITY.md`](SECURITY.md).
 
 ## Chạy từ mã nguồn (lập trình viên)
 
@@ -152,6 +152,7 @@ dùng tên "TsuMIND" để gọi bản phái sinh. Thành phần bên thứ ba �
 |---|---|
 | `AGENTS.md` | Quy ước bắt buộc - đọc đầu MỌI phiên làm việc |
 | `docs/ARCHITECTURE.md` | Kiến trúc, luồng dữ liệu, nợ kỹ thuật của repo này |
+| `docs/THREAT_MODEL.md` | Mối đe dọa, biện pháp, rủi ro còn lại |
 | `.standards/` | Bộ quy ước chung (chỉ đọc), gồm cả token giao diện `.standards/tokens/` |
 | `website/` | Trang sản phẩm `contact.tsumind.com` (Astro tĩnh, Cloudflare) - xem `website/README.md` |
 | `assets/` | Dấu hiệu TsuMIND và bộ icon sinh bằng `tools/gen_icons.py` |

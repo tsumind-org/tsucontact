@@ -63,7 +63,7 @@ QT_QPA_PLATFORM=offscreen python -m pytest -q
 python tsucontact.pyw
 ```
 
-Architecture and threat model: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Reporting vulnerabilities:
+Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Threat model: [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md). Reporting vulnerabilities:
 [SECURITY.md](SECURITY.md) (private GitHub advisories, never public issues).
 
 ## License
