@@ -3,7 +3,7 @@
 - **Mã phiếu**: LO-0053
 - **Từ**: tsumind-standards (phiên kiểm kê CL4) - **Đến**: tsumind-org/tsucontact
 - **Thời điểm**: 21:36 17/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (26/12/2026)
 - **Ưu tiên / hạn**: vừa
 - **AKB**: không
 
@@ -13,10 +13,10 @@ Kiểm kê chỉ đọc Phase CL4 (ADR-0034). `WINGET_TOKEN` là secret cấp re
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Xác nhận không quy trình nào cần (kể cả nhánh đang làm), rồi xoá secret cấp repo. Còn cần thì chuyển vào Environment giới hạn `main`.
-- [ ] Token không còn nơi dùng nào khác thì ghi việc 👤 thu hồi; `tsudisk` có thể đang dùng chung tài khoản cấp token, kiểm trước.
+- [x] Xác nhận không quy trình nào cần (kể cả nhánh đang làm), rồi xoá secret cấp repo. Còn cần thì chuyển vào Environment giới hạn `main`.
+- [ ] (không biết token còn dùng ở đâu, xem ghi chú) Token không còn nơi dùng nào khác thì ghi việc 👤 thu hồi; `tsudisk` có thể đang dùng chung tài khoản cấp token, kiểm trước.
 
-- [ ] KHÔNG xoá khi chưa hỏi chủ dự án: ở tsufiles secret cùng tên được đặt có chủ đích cho bước nộp winget tự động chưa viết (DP-0006).
+- [x] (chủ dự án cho phép 26/12/2026) KHÔNG xoá khi chưa hỏi chủ dự án: ở tsufiles secret cùng tên được đặt có chủ đích cho bước nộp winget tự động chưa viết (DP-0006).
 
 ## 3. Bằng chứng
 
@@ -32,6 +32,6 @@ Kiểm kê chỉ đọc Phase CL4 (ADR-0034). `WINGET_TOKEN` là secret cấp re
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: không nhánh nào có `WINGET_TOKEN` trong `.github`; gói winget được nộp từ máy, không cần secret này. Đã xoá secret cấp repo, đọc lại chỉ còn `VT_API_KEY`.
+- **Ngày**: 26/12/2026
+- **Ghi chú cho phiên gửi**: xoá secret không thu hồi token. Chủ dự án thu hồi token gốc trên GitHub nếu không dùng ở nơi khác.
