@@ -3,6 +3,10 @@
 Mỗi bản phát hành 1 dòng, định dạng: `{version} - {DD/MM/YYYY} - nội dung thay đổi`.
 Quy ước đặt tên bản phát hành: `.standards/docs/VERSIONING.md` mục 2.
 
+## 26.12.3102 - 31/12/2026
+
+- Không đổi gì ở app. Sửa quy trình phát hành: bản 26.12.3101 không dựng được vì cổng kiểm cài đặt so sai đường dẫn trên Windows, nên phát hành lại với số bản này.
+
 ## 26.12.3101 - 31/12/2026
 
 - **Bắt buộc cập nhật khi có bản mới**: TsuContact đọc bản kê phiên bản có chữ ký ở `tsumind.com`; có bản mới thì chỉ còn

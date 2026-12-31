@@ -6,7 +6,7 @@
 
 ## 1. Bối cảnh
 
-Mã nguồn được làm trên máy chính (`dell`), laptop LM (`lm`) và máy Windows ở nơi làm việc `TSUMIND-DEV` (`vp`; chủ dự án xác nhận, phiếu LM-112). Ngày 23/12/2026 sáu phiếu LM nằm chờ tới gần 100 phút vì
+Mã nguồn được làm trên máy chính (`dell`, tên máy `TSUMIND-DELL` từ 30/12/2026), laptop LM (`lm`) và máy Windows ở nơi làm việc `TSUMIND-DEV` (`vp`; chủ dự án xác nhận, phiếu LM-112). Ngày 23/12/2026 sáu phiếu LM nằm chờ tới gần 100 phút vì
 bộ canh chỉ hiện thông báo, không gọi agent dậy. LM-102 bị LM-103 thay sau một phút: hai bên có thể làm theo phiếu đã lỗi thời.
 
 ## 2. Quyết định

@@ -1,8 +1,8 @@
-# SỔ TAY DỰNG LẠI MÁY CHÍNH SAU MẤT Ổ - agent và chủ dự án TsuMIND (v1.8.0)
+# SỔ TAY DỰNG LẠI MÁY CHÍNH SAU MẤT Ổ - agent và chủ dự án TsuMIND (v1.9.0)
 
 | Mục | Nội dung |
 | --- | --- |
-| **Phiên bản** | 1.8.0 (27/12/2026) |
+| **Phiên bản** | 1.9.0 (30/12/2026) |
 | **Nguồn** | ADR-0042 mục 2.8; lần dựng lại thật 22/12/2026 sau sự cố SSD (LM-078..098, PC-053..060, KN-0069) |
 | **Liên quan** | ADR-0040 (sao lưu LM), `SECURITY_BASELINE.md` 12.1, 12.9, 12.12, 12.13, `AGENT_PROTOCOL.md` 7.2 + 7.4, `PROJECTS_LAYOUT.md` |
 | **Mục tiêu** | RTO <= 4 giờ; không mất nhánh/việc dở nào còn trong snapshot; không lộ bí mật; không xung đột với GitHub |
@@ -354,10 +354,25 @@ Xoá đúng dòng `keo-khoa-ky` khỏi `~/.ssh/authorized_keys` ở máy cho ké
 | máy nguồn đổi mã băm của bản đã nhận | bản cũ ở máy nguồn hỏng hoặc bị thay | dừng, báo chủ dự án; bản đang giữ có thể là bản tốt duy nhất |
 | liên kết trỏ ra ngoài | khoá thật nằm ngoài `~/.config/tsumind` nên không được sao lưu | chép tệp thật vào thư mục |
 
+## 23. Đổi tên máy
+
+Tên máy dạng `TSUMIND-<TÊN>`, cả tên không quá 15 ký tự. Nhãn máy (`dell`, `lm`, `vp`) không đổi, nên phiếu, nhánh và ADR-0055 không bị ảnh hưởng.
+
+1. Khai nhãn trước: `git config --global tsumind.may <nhãn>`. Thêm tên mới vào `MAY_THEO_TEN` ở `kiem-mot-may.py`, `tsu-kenh.py`, `tsu-phieu.py`.
+2. Thêm khoá tên mới vào mục `may` của `danh-sach.json` (mục 20), cùng danh sách với tên cũ. Khoá cũ giữ tới khi máy đã khởi động lại.
+3. Không cần gỡ tay khoá restic còn sót: mỗi lượt sao lưu phải chạy `restic unlock` trước (kiểm script của máy có bước này), và khoá quá 30 phút không làm mới được coi là đã chết dù khác tên máy. Không dùng `--remove-all` (ADR-0040).
+   Máy có tệp dấu `khong-ap-dung` thì sửa tên máy trong tệp đó, nếu không dấu mất hiệu lực.
+4. PowerShell quyền quản trị: `Rename-Computer -NewName TSUMIND-<TÊN>`. Không thêm `-Restart`: chủ dự án tự khởi động lại khi các phiên đã nghỉ.
+5. WSL lấy tên theo Windows sau khi khởi động lại; không sửa `/etc/hosts`, `/etc/wsl.conf`.
+6. Lượt sao lưu đầu tiên sau khi đổi tên chạy lâu hơn vì restic không tìm thấy bản trước cùng tên máy. Dữ liệu cũ vẫn còn.
+
+**Xong khi** `hostname` trong WSL ra tên mới, `kiem-mot-may.py` ra đúng nhãn, và lượt sao lưu kế tiếp đạt.
+
 ## Lịch sử
 
 | Phiên bản | Ngày | Thay đổi |
 | --- | --- | --- |
+| 1.9.0 | 30/12/2026 | Mục 23 đổi tên máy |
 | 1.8.0 | 27/12/2026 | Mục 22 sao lưu khoá ký giữa hai máy (KN-0079, KN-0091, KN-0095); mục 9 `sudo -A` và `gh` khi mất mạng (LM-124, LM-127) |
 | 1.6.0 | 25/12/2026 | Mục 20.1 liên kết đăng nhập không tự mở trình duyệt (HD-0270); mục 9 thêm bẫy gọi Windows từ WSL (KN-0078) |
 | 1.7.0 | 26/12/2026 | Mục 6: khôi phục mọi thư mục con của `~/.config`, so danh sách trước và sau (KN-0082) |

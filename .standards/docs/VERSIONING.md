@@ -1,4 +1,4 @@
-# QUY ƯỚC PHIÊN BẢN (v3.4.0)
+# QUY ƯỚC PHIÊN BẢN (v3.4.1)
 
 Hệ sinh thái TsuMIND dùng **ba** khuôn phiên bản cho ba thứ khác nhau. Nhầm lẫn
 giữa chúng là nguồn gốc của phần lớn tranh cãi khi phát hành.
@@ -162,7 +162,7 @@ Bản vá đã gộp mà chưa phát hành thì người dùng vẫn chưa đư�
    `"release_freeze": {"reason": "<lý do, từ 15 ký tự>", "until": "YYYY-MM-DD"}`, tối đa 90 ngày. Hết hạn thì cổng báo lại. Có bản vá bảo mật đang chờ thì `MUST` báo chủ dự án.
 6. Sau khi Release công bố, website, bản kê phiên bản, Scoop và winget cập nhật theo ngay; kênh chưa tự động thì ghi lý do trong `AGENTS.md` của repo.
 7. Phạm vi commit phải đúng: việc chỉ thuộc website, CI, công cụ ghi `feat(website)`, `fix(ci)`..., phụ thuộc phát triển ghi `deps-dev`; `web` và thiếu phạm vi được coi là
-   người dùng thấy. Bản vá lỗ hổng `MUST` ghi mã CVE, GHSA hoặc RUSTSEC trong thông điệp, hoặc dùng loại `fix(security)`.
+   người dùng thấy. Commit quá trần mà mọi tệp đều ngoài sản phẩm thì cổng tự bỏ qua (LO-0110). Bản vá lỗ hổng `MUST` ghi mã CVE, GHSA hoặc RUSTSEC trong thông điệp, hoặc dùng loại `fix(security)`.
 
 ### 2.8. Nâng phiên bản bằng script (SHOULD, HD-0252)
 
