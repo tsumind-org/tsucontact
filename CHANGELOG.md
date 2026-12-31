@@ -3,7 +3,7 @@
 Mỗi bản phát hành 1 dòng, định dạng: `{version} - {DD/MM/YYYY} - nội dung thay đổi`.
 Quy ước đặt tên bản phát hành: `.standards/docs/VERSIONING.md` mục 2.
 
-## Chưa phát hành
+## 26.12.3101 - 31/12/2026
 
 - **Bắt buộc cập nhật khi có bản mới**: TsuContact đọc bản kê phiên bản có chữ ký ở `tsumind.com`; có bản mới thì chỉ còn
   hai nút *Cập nhật ngay* và *Xuất dữ liệu*. Không gửi dữ liệu nào, mất mạng thì vẫn dùng bình thường. Đây là kết nối
