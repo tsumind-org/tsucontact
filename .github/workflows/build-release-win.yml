@@ -110,7 +110,12 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          if NHAP=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2> "$RUNNER_TEMP/loi.txt"); then
+            # Bản đã công khai là bất biến: chạy lại lượt không được đè tệp chưa quét lên tệp người dùng đang tải.
+            [ "$NHAP" = true ] || { echo "::error::Release $TAG đã công khai, không đính đè. Cần sửa thì ra số bản mới."; exit 1; }
+          elif ! grep -qi 'release not found' "$RUNNER_TEMP/loi.txt"; then
+            cat "$RUNNER_TEMP/loi.txt"; echo "::error::Không đọc được Release $TAG, dừng để khỏi tạo bản nháp trùng"; exit 1
+          else
             V="${TAG#v}"
             # Ghi chú phát hành = mục của đúng số bản trong CHANGELOG.md
             awk -v d="## $V - " 'index($0, d) == 1 {co=1; next} co && /^## / {exit} co' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
@@ -151,7 +156,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
           LATEST: ${{ !contains(github.ref_name, '-') }}
-        run: gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false --latest="$LATEST"
+          PRE: ${{ contains(github.ref_name, '-') }}
+        run: |
+          set -euo pipefail
+          # Chạy lại lượt của bản cũ không được kéo nhãn Latest về bản cũ.
+          if [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" != true ]; then
+            echo "::notice::Release $TAG đã công khai từ trước, không đổi gì."
+            exit 0
+          fi
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false --prerelease="$PRE" --latest="$LATEST"
 
   # Nâng `latest` trên bản kê chung sau khi Release công khai (HD-0087). Release còn nháp thì `kenh-phat-hanh.yml` nâng sau.
   nang-latest:
