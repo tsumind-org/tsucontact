@@ -276,7 +276,7 @@ def so_hoac_dung(root: Path, loai: str) -> int:
 
 
 DU_MAY = {"vp": 1, "dell": 2, "lm": 3}  # số dư khi chia 4; dư 0 để dành cho máy thứ tư. MUST NOT đổi số của máy đã có
-MAY_THEO_TEN = {"tsumind-dev": "vp"}  # giữ khớp agent-hooks/kiem-mot-may.py
+MAY_THEO_TEN = {"tsumind-dev": "vp", "tsumind-dell": "dell"}  # giữ khớp agent-hooks/kiem-mot-may.py
 
 
 def nhan_may() -> str:

@@ -171,6 +171,7 @@ tiến trình đang mở; dời kèm worktree và thư mục phiên Claude Code;
 | Kiểm | Công cụ | Mức |
 | --- | --- | --- |
 | Đường dẫn trùng remote, mục lạ trong `~/projects` | `scripts/projects-inventory.sh [--tom-tat]` | Thoát 1 khi còn mục sai |
+| Mọi repo trên máy đã mới bằng GitHub | `scripts/keo-moi-repo.sh [--thu]` | Chỉ tua nhanh; thoát 1 khi có repo cần xem |
 | Tên repo sắp tạo | `scripts/projects-inventory.sh --kiem-ten <owner>/<repo>` | Thoát 1 khi sai |
 | Kế hoạch dời, remote cũ sau đổi tên | `scripts/projects-move.py --kiem-github` | Chỉ đọc |
 | Repo hiện tại nằm sai chỗ trên máy | `check-standards.sh` mục 5t | `LƯU Ý`; bỏ qua trong CI |

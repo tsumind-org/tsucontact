@@ -579,8 +579,8 @@ else:
     s = "\n".join(l for l in s.splitlines() if not l.lstrip().startswith("#"))
     if not re.search(r"(?m)^\s*environment:\s*['\"]?versions['\"]?\s*(#.*)?$|^\s*environment:\s*(#.*)?\n\s+name:\s*['\"]?versions['\"]?\s*(#.*)?$", s):
         loi.append(f"{wf} chưa có job khai environment: versions")
-    if "nang-ban-ke.py" not in s and "/api/versions/raise/" not in s:
-        loi.append(f"{wf} chưa gọi .standards/scripts/nang-ban-ke.py (hoặc /api/versions/raise/)")
+    if "nang-ban-ke.py" not in s and not re.search(r"/api/versions/raise(-oidc)?/", s):
+        loi.append(f"{wf} chưa gọi .standards/scripts/nang-ban-ke.py (hoặc /api/versions/raise/, /api/versions/raise-oidc/)")
 ch = d.get("channels") if isinstance(d.get("channels"), list) else []
 if "winget" in ch and not re.fullmatch(r"[A-Za-z0-9]+(\.[A-Za-z0-9]+)+", str(vr.get("winget", ""))):
     loi.append('"channels" có winget mà thiếu/sai "version_raise.winget" (vd. tsumind.TsuDisk)')
@@ -986,6 +986,19 @@ else
   elif [[ $cm_rc == 3 ]]; then warn "$cm_tom"
   elif [[ "$(date +%Y%m%d)" -lt 20270201 ]]; then warn "CLAUDE.md (hạn 01/02/2027, sau đó chặn merge): $cm_tom"
   else fail "CLAUDE.md: $cm_tom"; fi
+fi
+
+# 5x. Tên GitHub Environment thuộc bộ chuẩn (NAMING_CONVENTION.md mục 20.1, ADR-0063, HD-0278). Chỉ LƯU Ý tới khi mọi repo đã đổi.
+echo
+echo "5x. Tên GitHub Environment (NAMING_CONVENTION.md mục 20.1)"
+MT_GATE="$STD_DIR/scripts/check-ten-moi-truong.py"
+[[ $IS_CENTRAL == 1 ]] && MT_GATE="scripts/check-ten-moi-truong.py"
+if [[ ! -f "$MT_GATE" ]]; then
+  warn "thiếu $MT_GATE - nâng bộ quy ước lên >= 13.178.0 (./scripts/sync-standards.sh)"
+elif mt_out="$(python3 -I -X utf8 "$MT_GATE" --root "$ROOT" 2>&1)"; then
+  pass "$mt_out"
+else
+  warn "$mt_out (đổi theo thứ tự ở ADR-0063 mục 2.3)"
 fi
 
 # 5o. Không dấu vết AI ở commit mới, mô tả PR, tệp công khai (AGENT_PROTOCOL.md 6.1 lớp 3, HD-0017 mục 2.3, Phase DV1). Commit mới
