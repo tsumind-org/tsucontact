@@ -160,7 +160,9 @@ jobs:
         run: |
           set -euo pipefail
           # Chạy lại lượt của bản cũ không được kéo nhãn Latest về bản cũ.
-          if [ "$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" != true ]; then
+          # Gán riêng để `set -e` dừng khi gh lỗi; đặt trong điều kiện if thì lỗi bị nuốt.
+          NHAP=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
+          if [ "$NHAP" = false ]; then
             echo "::notice::Release $TAG đã công khai từ trước, không đổi gì."
             exit 0
           fi
