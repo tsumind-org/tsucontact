@@ -34,5 +34,8 @@
       "asset": "tsucontact_{version}_windows-x64-portable.zip"
     },
     "winget": "tsumind.TsuContact"
-  }
+  },
+  "version_files": [
+    "src/app_info.py"
+  ]
 }
