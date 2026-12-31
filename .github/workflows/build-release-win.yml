@@ -101,13 +101,25 @@ jobs:
           name: tsucontact-windows
           path: release/*
 
-      - name: Đính vào Release
+      # Thẻ chưa có Release thì tự tạo bản NHÁP; job `cong-bo` chỉ công khai khi VirusTotal sạch.
+      - name: Đính vào Release (tạo bản nháp khi chưa có)
         if: startsWith(github.ref, 'refs/tags/v')
-        shell: pwsh
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release upload $env:TAG (Get-ChildItem release\* | ForEach-Object FullName) --clobber
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            V="${TAG#v}"
+            # Ghi chú phát hành = mục của đúng số bản trong CHANGELOG.md
+            awk -v d="## $V - " 'index($0, d) == 1 {co=1; next} co && /^## / {exit} co' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+            grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "::error::CHANGELOG.md chưa có mục $V"; exit 1; }
+            pre=()
+            if [[ "$TAG" == *-* ]]; then pre=(--prerelease); fi
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --draft --verify-tag "${pre[@]}" --title "TsuContact $V" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" release/* --clobber
 
   # DISTRIBUTION_TRUST.md mục 3: mọi tệp .exe của Release được gửi lên VirusTotal, link báo cáo ghi vào Release
   # notes; có engine gắn cờ ⇒ Release về nháp + job đỏ (mở phiếu báo nhầm, hạn 48 giờ). Chưa có VT_API_KEY của tổ
@@ -125,11 +137,25 @@ jobs:
     secrets:
       VT_API_KEY: ${{ secrets.VT_API_KEY }}
 
-  # Nâng `latest` trên bản kê chung sau khi Release công khai (HD-0087). Release tạo dạng nháp thì `kenh-phat-hanh.yml` nâng sau.
+  # Chỉ công khai khi VirusTotal xác nhận SẠCH. Có cờ, lỗi hay bị bỏ qua (chưa có VT_API_KEY) thì Release giữ nháp.
+  cong-bo:
+    needs: virustotal
+    if: startsWith(github.ref, 'refs/tags/v') && needs.virustotal.outputs.flagged == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Công khai Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          LATEST: ${{ !contains(github.ref_name, '-') }}
+        run: gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false --latest="$LATEST"
+
+  # Nâng `latest` trên bản kê chung sau khi Release công khai (HD-0087). Release còn nháp thì `kenh-phat-hanh.yml` nâng sau.
   nang-latest:
-    needs: [build, virustotal]
-    # Bị gắn cờ thì Release đã về nháp: không nâng.
-    if: startsWith(github.ref, 'refs/tags/v') && needs.virustotal.outputs.flagged != 'true'
+    needs: cong-bo
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: versions
