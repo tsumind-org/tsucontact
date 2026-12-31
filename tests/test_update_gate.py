@@ -187,14 +187,15 @@ def test_demSoBanCham(entry, behind):
 
 
 def test_huyHieuBanCu_doiBieuTuong_coNhan_roiGoKhiMoKhoa(openWindow):
+    # Số bản của cổng trong `openWindow` là 26.12.2501 (không theo APP_VERSION), nên bản kê ở đây dùng đúng số đó.
     from src.ui.update_badge import ICON_SIZES, appIcon
-    replies = [signed({'github': {**NEW, 'recent': ['99.12.3199', '99.12.3101', APP_VERSION]}})]
+    replies = [signed({'github': {**NEW, 'recent': ['99.12.3199', '99.12.3101', '26.12.2501']}})]
     window = openWindow(lambda: replies[-1])
     assert window.lockPage.logo.accessibleName() == 'Đã cũ nhiều phiên bản - cần cập nhật ngay'
     assert sorted(s.width() for s in window.windowIcon().availableSizes()) == list(ICON_SIZES)
     none, one, many = (appIcon(n).pixmap(64, 64).toImage() for n in (0, 1, 2))
     assert none != one != many != none
-    replies.append(signed({'github': {'latest': APP_VERSION}}, issued=int(time.time()) + 1))
+    replies.append(signed({'github': {'latest': '26.12.2501'}}, issued=int(time.time()) + 1))
     window.gate.check()
     window._applyUpdateLock()
     assert not window.isLocked
