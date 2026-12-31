@@ -2,6 +2,17 @@
 
 Theo `.standards/docs/DISTRIBUTION_TRUST.md` mục 3-3.1. Agent soạn; chủ dự án (👤) nộp ở cổng cần tài khoản/email.
 
+## Nhật ký theo tệp (gộp từ `logs/store/antivirus.md` ngày 31/12/2026)
+
+| Tệp | SHA-256 | Engine | Ngày phát hiện | Ngày nộp | Mã hồ sơ | Ngày gỡ |
+| --- | --- | --- | --- | --- | --- | --- |
+| `tsucontact_26.12.3102_windows-x64-setup.exe` | `914d46fac2fac5c4f32dcf66882fa3a4e0411f588497e2d072b977b2f7bb64e7` | Arctic Wolf (Cylance) `Unsafe`, Microsoft `Trojan:Win32/Wacatac.B!ml` | 31/12/2026 | chưa nộp (hạn 02/01/2027) | | |
+| `tsucontact_26.11.2101_windows-x64-setup.exe` | `528e524195de8169f9511622cd43ecf38faee953bf0d40273fa27483c62a6125` | Bkav `W32.Malware.7FCDDA8B` | 21/11/2026 | không nộp - bản bỏ, thay bằng 26.11.2201 | | |
+| `tsucontact_26.11.2101_windows-x64-setup.exe` | `528e524195de8169f9511622cd43ecf38faee953bf0d40273fa27483c62a6125` | APEX `Malicious` | 21/11/2026 | không nộp - bản bỏ | | |
+| `tsucontact_26.11.2101_windows-x64-setup.exe` | `528e524195de8169f9511622cd43ecf38faee953bf0d40273fa27483c62a6125` | Microsoft `Trojan:Win32/Wacatac.B!ml` | 22/11/2026 | không nộp - bản bỏ | | |
+| `tsucontact_26.11.2201_windows-x64-setup.exe` | `60bb7d1d6c5033361917df9619c45e6d09d4204f5fa0e55f968bcc6bea791823` | - (0/74) | 22/11/2026 | | | |
+| `tsucontact_26.11.2201_windows-x64-portable.zip` | `be44286a4e4e2f70d9ee86beee5dd098e7cd311c9c311a00e7f72e7c5798678d` | - (0/74) | 22/11/2026 | | | |
+
 ## Bản 26.12.3102 (31/12/2026) - bộ cài bị 2 hãng gắn cờ, Release giữ NHÁP
 
 | Trường | Giá trị |
