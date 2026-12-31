@@ -101,13 +101,30 @@ jobs:
           name: tsucontact-windows
           path: release/*
 
-      - name: Đính vào Release
+      # Thẻ chưa có Release thì tự tạo bản NHÁP; job `cong-bo` chỉ công khai khi VirusTotal sạch.
+      - name: Đính vào Release (tạo bản nháp khi chưa có)
         if: startsWith(github.ref, 'refs/tags/v')
-        shell: pwsh
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release upload $env:TAG (Get-ChildItem release\* | ForEach-Object FullName) --clobber
+        run: |
+          set -euo pipefail
+          if NHAP=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2> "$RUNNER_TEMP/loi.txt"); then
+            # Bản đã công khai là bất biến: chạy lại lượt không được đè tệp chưa quét lên tệp người dùng đang tải.
+            [ "$NHAP" = true ] || { echo "::error::Release $TAG đã công khai, không đính đè. Cần sửa thì ra số bản mới."; exit 1; }
+          elif ! grep -qi 'release not found' "$RUNNER_TEMP/loi.txt"; then
+            cat "$RUNNER_TEMP/loi.txt"; echo "::error::Không đọc được Release $TAG, dừng để khỏi tạo bản nháp trùng"; exit 1
+          else
+            V="${TAG#v}"
+            # Ghi chú phát hành = mục của đúng số bản trong CHANGELOG.md
+            awk -v d="## $V - " 'index($0, d) == 1 {co=1; next} co && /^## / {exit} co' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+            grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "::error::CHANGELOG.md chưa có mục $V"; exit 1; }
+            pre=()
+            if [[ "$TAG" == *-* ]]; then pre=(--prerelease); fi
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --draft --verify-tag "${pre[@]}" --title "TsuContact $V" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" release/* --clobber
 
   # DISTRIBUTION_TRUST.md mục 3: mọi tệp .exe của Release được gửi lên VirusTotal, link báo cáo ghi vào Release
   # notes; có engine gắn cờ ⇒ Release về nháp + job đỏ (mở phiếu báo nhầm, hạn 48 giờ). Chưa có VT_API_KEY của tổ
@@ -125,11 +142,35 @@ jobs:
     secrets:
       VT_API_KEY: ${{ secrets.VT_API_KEY }}
 
-  # Nâng `latest` trên bản kê chung sau khi Release công khai (HD-0087). Release tạo dạng nháp thì `kenh-phat-hanh.yml` nâng sau.
+  # Chỉ công khai khi VirusTotal xác nhận SẠCH. Có cờ, lỗi hay bị bỏ qua (chưa có VT_API_KEY) thì Release giữ nháp.
+  cong-bo:
+    needs: virustotal
+    if: startsWith(github.ref, 'refs/tags/v') && needs.virustotal.outputs.flagged == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Công khai Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          LATEST: ${{ !contains(github.ref_name, '-') }}
+          PRE: ${{ contains(github.ref_name, '-') }}
+        run: |
+          set -euo pipefail
+          # Chạy lại lượt của bản cũ không được kéo nhãn Latest về bản cũ.
+          # Gán riêng để `set -e` dừng khi gh lỗi; đặt trong điều kiện if thì lỗi bị nuốt.
+          NHAP=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)
+          if [ "$NHAP" = false ]; then
+            echo "::notice::Release $TAG đã công khai từ trước, không đổi gì."
+            exit 0
+          fi
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false --prerelease="$PRE" --latest="$LATEST"
+
+  # Nâng `latest` trên bản kê chung sau khi Release công khai (HD-0087). Release còn nháp thì `kenh-phat-hanh.yml` nâng sau.
   nang-latest:
-    needs: [build, virustotal]
-    # Bị gắn cờ thì Release đã về nháp: không nâng.
-    if: startsWith(github.ref, 'refs/tags/v') && needs.virustotal.outputs.flagged != 'true'
+    needs: cong-bo
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: versions

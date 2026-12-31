@@ -103,8 +103,9 @@ Tên file lấy từ `RELEASE_BASENAME` trong `src/app_info.py` - mỗi bản m�
 3. `git tag v<APP_VERSION> && git push origin v<APP_VERSION>`.
 
 Workflow `.github/workflows/build-release-win.yml` sẽ chạy trên `windows-latest`: cài phụ thuộc theo hash,
-chạy test, đối chiếu tag với `APP_VERSION`, gọi `scripts/build-win.ps1`, ký **chứng thực nguồn gốc bản build**
-và đính `.exe` + SBOM (`.cdx.json`) + `SHA256SUMS.txt` vào Release của tag đó. Người tải kiểm chứng:
+chạy test, đối chiếu tag với `APP_VERSION`, gọi `scripts/build-win.ps1`, ký **chứng thực nguồn gốc bản build**,
+tự tạo Release **nháp** (ghi chú lấy từ mục đúng số bản trong `CHANGELOG.md`) và đính `.exe` + SBOM (`.cdx.json`) + `SHA256SUMS.txt`.
+VirusTotal sạch thì Release tự công khai rồi nâng `latest`; có cờ hoặc lỗi quét thì giữ nháp. Người tải kiểm chứng:
 `gh attestation verify <file>.exe --repo tsumind-org/tsucontact`.
 Bản đến 26.11.2201 dựng trước khi đổi tên org: kiểm bằng `--repo tsudev-org/tsucontact`, hoặc ngoại tuyến
 `gh attestation download <file> --repo tsumind-org/tsucontact` rồi `gh attestation verify <file> --bundle sha256:<digest>.jsonl --repo tsudev-org/tsucontact`. <!-- TMNC-EXCEPTION: chứng thực bản cũ ghi tên org cũ -->
@@ -115,7 +116,7 @@ Chỉ chạy khi có tag (không chạy mỗi lần push) - giữ thói quen ti�
 >
 > ```powershell
 > powershell -ExecutionPolicy Bypass -File scripts\build-win.ps1
-> gh release create v26.8.2003 release\*.exe --title "TsuContact 26.8.2003 - Windows x64" --notes-file notes.md
+> gh release create v26.8.2003 release\*.exe --draft --title "TsuContact 26.8.2003 - Windows x64" --notes-file notes.md
 > ```
 
 ## Ký số bản .exe (tùy chọn)
