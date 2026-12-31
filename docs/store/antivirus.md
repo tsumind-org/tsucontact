@@ -2,6 +2,23 @@
 
 Theo `.standards/docs/DISTRIBUTION_TRUST.md` mục 3-3.1. Agent soạn; chủ dự án (👤) nộp ở cổng cần tài khoản/email.
 
+## Bản 26.12.3102 (31/12/2026) - bộ cài bị 2 hãng gắn cờ, Release giữ NHÁP
+
+| Trường | Giá trị |
+| --- | --- |
+| Tệp | `tsucontact_26.12.3102_windows-x64-setup.exe` (Inno Setup theo người dùng, chưa ký) |
+| SHA-256 | `914d46fac2fac5c4f32dcf66882fa3a4e0411f588497e2d072b977b2f7bb64e7` |
+| VirusTotal | https://www.virustotal.com/gui/file/914d46fac2fac5c4f32dcf66882fa3a4e0411f588497e2d072b977b2f7bb64e7 - **2/70**: Arctic Wolf (Cylance) `Unsafe`, Microsoft `Trojan:Win32/Wacatac.B!ml` |
+| Gói zip portable | 0/74, sạch |
+| Mã nguồn | thẻ `v26.12.3102`, commit `a495959`; chứng thực: `gh attestation verify <tệp> -R tsumind-org/tsucontact` |
+| Phát hiện | 31/12/2026, job `virustotal` đỏ; Release `v26.12.3102` giữ nháp |
+
+Cờ đều là học máy (`!ml`), cùng dạng đã gặp ở 26.11.2101/2201 (xem bảng dưới). Cách nộp:
+
+- **Arctic Wolf (Cylance):** email `virustotal@arcticwolf.com`, gửi SHA-256, link VirusTotal, mã nguồn, mô tả "open-source offline CSV-to-vCard tool; only network use is a signed version-manifest check at tsumind.com; no user data sent; portable zip of the same release is 0/74".
+- **Microsoft:** https://www.microsoft.com/en-us/wdsi/filesubmission, chọn "Software developer", tên phát hiện `Trojan:Win32/Wacatac.B!ml`, 👤 đăng nhập và tải tệp từ Release nháp.
+- Hạn nội bộ 48 giờ (tới 02/01/2027). Chưa nộp: xem cột "Kết quả" khi có mã hồ sơ. Nếu dựng lại ra tệp sạch thì công bố bản dựng lại, vẫn ghi sổ.
+
 ## Bản 26.11.2201 (22/11/2026) - SẠCH, đã công bố
 
 Bộ cài `tsucontact_26.11.2201_windows-x64-setup.exe` **0/74**
