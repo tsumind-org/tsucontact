@@ -6,7 +6,7 @@ Theo `.standards/docs/DISTRIBUTION_TRUST.md` mục 3-3.1. Agent soạn; chủ d�
 
 | Tệp | SHA-256 | Engine | Ngày phát hiện | Ngày nộp | Mã hồ sơ | Ngày gỡ |
 | --- | --- | --- | --- | --- | --- | --- |
-| `tsucontact_26.12.3102_windows-x64-setup.exe` | `914d46fac2fac5c4f32dcf66882fa3a4e0411f588497e2d072b977b2f7bb64e7` | Arctic Wolf (Cylance) `Unsafe`, Microsoft `Trojan:Win32/Wacatac.B!ml` | 31/12/2026 | Arctic Wolf: 01/01/2027; Microsoft: chưa nộp (hạn 02/01/2027) | Arctic Wolf: Resend `01a2cfec-5b6d-750c-981c-1811beeec751` | |
+| `tsucontact_26.12.3102_windows-x64-setup.exe` | `914d46fac2fac5c4f32dcf66882fa3a4e0411f588497e2d072b977b2f7bb64e7` | Arctic Wolf (Cylance) `Unsafe`, Microsoft `Trojan:Win32/Wacatac.B!ml` | 31/12/2026 | Arctic Wolf, Microsoft: 01/01/2027 | Arctic Wolf: Resend `01a2cfec-5b6d-750c-981c-1811beeec751`; Microsoft: `084c376b-0e2c-403f-9d1c-f05379a23f4a` | |
 | `tsucontact_26.11.2101_windows-x64-setup.exe` | `528e524195de8169f9511622cd43ecf38faee953bf0d40273fa27483c62a6125` | Bkav `W32.Malware.7FCDDA8B` | 21/11/2026 | không nộp - bản bỏ, thay bằng 26.11.2201 | | |
 | `tsucontact_26.11.2101_windows-x64-setup.exe` | `528e524195de8169f9511622cd43ecf38faee953bf0d40273fa27483c62a6125` | APEX `Malicious` | 21/11/2026 | không nộp - bản bỏ | | |
 | `tsucontact_26.11.2101_windows-x64-setup.exe` | `528e524195de8169f9511622cd43ecf38faee953bf0d40273fa27483c62a6125` | Microsoft `Trojan:Win32/Wacatac.B!ml` | 22/11/2026 | không nộp - bản bỏ | | |
@@ -27,8 +27,8 @@ Theo `.standards/docs/DISTRIBUTION_TRUST.md` mục 3-3.1. Agent soạn; chủ d�
 Cờ đều là học máy (`!ml`), cùng dạng đã gặp ở 26.11.2101/2201 (xem bảng dưới). Cách nộp:
 
 - **Arctic Wolf (Cylance):** ĐÃ GỬI 13:25 01/01/2027 từ `security@tsumind.com`, máy chủ hãng đã nhận. Kênh: email `virustotal@arcticwolf.com`, gửi SHA-256, link VirusTotal, mã nguồn, mô tả "open-source offline CSV-to-vCard tool; only network use is a signed version-manifest check at tsumind.com; no user data sent; portable zip of the same release is 0/74".
-- **Microsoft:** https://www.microsoft.com/en-us/wdsi/filesubmission, chọn "Software developer", tên phát hiện `Trojan:Win32/Wacatac.B!ml`, 👤 đăng nhập và tải tệp từ Release nháp.
-- Hạn nội bộ 48 giờ (tới 02/01/2027). Còn Microsoft chưa nộp. Đo lại Arctic Wolf từ 04/01 đến 08/01/2027. Nếu dựng lại ra tệp sạch thì công bố bản dựng lại, vẫn ghi sổ.
+- **Microsoft:** ĐÃ NỘP chiều 01/01/2027 qua biểu mẫu "Software developer", mã hồ sơ `084c376b-0e2c-403f-9d1c-f05379a23f4a`. Xem kết quả: https://www.microsoft.com/en-us/wdsi/submission/084c376b-0e2c-403f-9d1c-f05379a23f4a (cần đăng nhập tài khoản đã nộp). Phần mô tả ghi nhầm bộ cài là NSIS, đúng là Inno Setup.
+- Hạn nội bộ 48 giờ (tới 02/01/2027). Đã nộp đủ hai hãng trong hạn. Đo lại từ 04/01 đến 08/01/2027. Nếu dựng lại ra tệp sạch thì công bố bản dựng lại, vẫn ghi sổ.
 
 ## Bản 26.11.2201 (22/11/2026) - SẠCH, đã công bố
 
