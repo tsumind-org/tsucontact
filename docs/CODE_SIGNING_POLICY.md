@@ -1,11 +1,11 @@
 # Code signing policy
 
-TsuContact is free, open-source software (Apache-2.0) by [TsuMIND](https://tsumind.com). This page describes how its Windows
+TsuContact is software released under the Apache-2.0 licence by [TsuMIND](https://tsumind.com). This page describes how its Windows
 release files are built and signed.
 
 ## Signing provider
 
-Status: the project intends to apply to the SignPath Foundation for free code signing; release files are not
+Status: the project intends to apply to the SignPath Foundation for code signing; release files are not
 Authenticode-signed yet. Once the project is accepted, every Windows release will be signed and this section will read:
 
 > Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org)

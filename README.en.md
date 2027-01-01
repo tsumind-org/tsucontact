@@ -40,7 +40,7 @@ The executable is not yet Authenticode-signed, so Windows SmartScreen may warn o
 ## Code signing policy
 
 What is signed, team roles, multi-factor authentication and privacy: [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md)
-(web: https://contact.tsumind.com/code-signing-policy/). The project intends to apply for free code signing by the SignPath
+(web: https://contact.tsumind.com/code-signing-policy/). The project intends to apply for code signing by the SignPath
 Foundation; once accepted: "Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
 [SignPath Foundation](https://signpath.org)".
 
