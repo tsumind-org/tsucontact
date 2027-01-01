@@ -69,7 +69,7 @@ Release `v26.11.2101` giữ nháp vĩnh viễn (không còn cần nộp Bkav/APE
 | SBOM | `tsucontact_26.11.2101_windows-x64-setup.cdx.json` (CycloneDX, đính cùng Release) |
 | Hành vi | Không kết nối mạng (QtNetwork bị loại khỏi gói), không ghi registry, không tự khởi động, không tải mã. Chỉ đọc tệp CSV người dùng chọn và ghi tệp .vcf/.csv vào nơi người dùng chọn; cài đặt giao diện ở `%LOCALAPPDATA%\tsucontact\settings.json` |
 | Chính sách | Quyền riêng tư: https://tsumind.com/privacy - Bảo mật: https://github.com/tsumind-org/tsucontact/blob/main/SECURITY.md - Kiến trúc: https://contact.tsumind.com/security/architecture/ |
-| Chữ ký Authenticode | Chưa có (chưa có chứng chỉ; SignPath Foundation là hướng miễn phí) |
+| Chữ ký Authenticode | Chưa có (chưa có chứng chỉ; hướng đang chọn là SignPath Foundation) |
 
 ### Nơi nộp (chỉ hãng ĐANG gắn cờ)
 
@@ -82,9 +82,9 @@ Release `v26.11.2101` giữ nháp vĩnh viễn (không còn cần nộp Bkav/APE
 
 ### Phòng lâu dài
 
-ĐÃ LÀM ở 26.11.2201 (xem trên). Còn lại: ký Authenticode miễn phí qua SignPath Foundation.
+ĐÃ LÀM ở 26.11.2201 (xem trên). Còn lại: ký Authenticode qua SignPath Foundation.
 
 
 PyInstaller `--onefile` là mẫu hay bị engine học máy gắn cờ (chuẩn khuyến nghị tránh). Hướng: dựng bootloader
 PyInstaller từ nguồn trên runner (`PYINSTALLER_COMPILE_BOOTLOADER=1`, sdist có hash trong `requirements-dev.txt`) hoặc
-chuyển `--onedir` + bộ cài; sau đó xin ký Authenticode miễn phí qua SignPath Foundation (đủ điều kiện: Apache-2.0).
+chuyển `--onedir` + bộ cài; sau đó xin ký Authenticode qua SignPath Foundation (đủ điều kiện: Apache-2.0).

@@ -100,4 +100,4 @@ Ngoại lệ ARM64: không có. Cách phát triển và chạy test: [`docs/vi/P
 
 - **Host**: `contact.tsumind.com` (Astro tĩnh, Cloudflare Workers).
 - **Đầu trang**: tiêu đề, mô tả và khối tải, cài đặt ngay cạnh.
-- **Thứ tự khối**: ảnh ứng dụng, ba bước, tính năng, riêng tư và an toàn, mã nguồn mở.
+- **Thứ tự khối**: ảnh ứng dụng, ba bước, tính năng, riêng tư và an toàn, giấy phép.

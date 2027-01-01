@@ -41,7 +41,7 @@ Get-FileHash tsucontact_26.11.2201_windows-x64-setup.exe -Algorithm SHA256
 
 Tệp nào được ký, vai trò nhóm (tác giả, người duyệt, người phê duyệt ký), xác thực đa yếu tố và quyền riêng tư:
 [docs/CODE_SIGNING_POLICY.md](docs/CODE_SIGNING_POLICY.md) - bản web: https://contact.tsumind.com/code-signing-policy/.
-Dự án sẽ xin ký Authenticode miễn phí qua SignPath Foundation; khi được duyệt, mỗi bản phát hành ghi:
+Dự án sẽ xin ký Authenticode qua SignPath Foundation; khi được duyệt, mỗi bản phát hành ghi:
 "Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org)".
 
 ## Tính năng
@@ -111,7 +111,7 @@ Bản đến 26.11.2201 dựng trước khi đổi tên org: kiểm bằng `--re
 `gh attestation download <file> --repo tsumind-org/tsucontact` rồi `gh attestation verify <file> --bundle sha256:<digest>.jsonl --repo tsudev-org/tsucontact`. <!-- TMNC-EXCEPTION: chứng thực bản cũ ghi tên org cũ -->
 Chỉ chạy khi có tag (không chạy mỗi lần push) - giữ thói quen tiết kiệm phút Actions.
 
-> Repo để **public** nên Actions chạy miễn phí không giới hạn. Nếu vì lý do nào đó Actions không
+> Repo để **public** nên Actions chạy không giới hạn. Nếu vì lý do nào đó Actions không
 > chạy, vẫn phát hành được bằng tay ngay trên máy Windows:
 >
 > ```powershell
@@ -128,11 +128,11 @@ powershell -ExecutionPolicy Bypass -File scripts\build-win.ps1 -Sign -SelfSigned
 ```
 
 Script dùng công cụ có sẵn trong Windows (`Set-AuthenticodeSignature`) + máy chủ đóng dấu thời gian
-miễn phí - **không tốn phí**. Nhưng nói thẳng: chứng thư **tự ký không gỡ được cảnh báo SmartScreen**
-trên máy người khác; muốn hết cảnh báo phải mua chứng thư OV/EV của CA, không có phương án miễn phí
-tương đương. Mật khẩu `.pfx` không truyền qua tham số - đặt `$env:SIGN_PFX_PASSWORD` hoặc để script hỏi.
+công cộng. Nhưng nói thẳng: chứng thư **tự ký không gỡ được cảnh báo SmartScreen**
+trên máy người khác; muốn hết cảnh báo phải mua chứng thư OV/EV của CA.
+Mật khẩu `.pfx` không truyền qua tham số - đặt `$env:SIGN_PFX_PASSWORD` hoặc để script hỏi.
 
-Cách xác thực miễn phí đang dùng: mỗi Release kèm `SHA256SUMS.txt`, người tải đối chiếu bằng
+Cách xác thực đang dùng: mỗi Release kèm `SHA256SUMS.txt`, người tải đối chiếu bằng
 `Get-FileHash <file> -Algorithm SHA256` (Windows) hoặc `sha256sum -c SHA256SUMS.txt` (Linux/macOS).
 
 ## Lưu ý dữ liệu

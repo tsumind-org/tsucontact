@@ -5,7 +5,7 @@ Cập nhật: 25/12/2026. Áp dụng cho các bản phát hành sau 26.11.2201. 
 ## Tóm tắt
 
 - Danh bạ của bạn được xử lý ngay trên máy và không được gửi đi đâu.
-- Không có tài khoản, không đo lường, không quảng cáo.
+- Không có tài khoản, không đo lường.
 - Ứng dụng có đúng một kết nối mạng: hỏi `tsumind.com` xem có bản mới không.
 
 ## Ứng dụng đọc gì

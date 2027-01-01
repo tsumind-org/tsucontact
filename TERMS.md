@@ -4,7 +4,7 @@ Cập nhật: 25/12/2026.
 
 ## Giấy phép
 
-TsuContact miễn phí và là phần mềm mã nguồn mở theo Apache License 2.0. Bạn được dùng cho mục đích cá nhân và công việc, không giới hạn số máy. Toàn văn ở
+TsuContact phát hành theo giấy phép Apache License 2.0. Bạn được dùng cho mục đích cá nhân và công việc, không giới hạn số máy. Toàn văn ở
 [Bản quyền](LICENSE). Nếu trang này khác với giấy phép về quyền đối với mã nguồn, giấy phép được áp dụng.
 
 Giấy phép không cấp quyền dùng tên hay logo TsuMIND, TsuContact cho sản phẩm khác.
