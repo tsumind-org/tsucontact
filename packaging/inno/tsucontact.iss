@@ -70,7 +70,8 @@ WizardStyle=modern
 CloseApplications=yes
 
 [Languages]
-Name: "en"; MessagesFile: "compiler:Default.isl"
+; Chỉ tiếng Việt (PRODUCT_POLICY.md mục 1). Inno Setup không kèm bản dịch này nên tệp nằm trong repo.
+Name: "vi"; MessagesFile: "Vietnamese.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
