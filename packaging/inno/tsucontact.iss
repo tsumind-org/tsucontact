@@ -1,4 +1,4 @@
-; Bộ cài Windows của TsuContact (Inno Setup 6) - đóng gói thư mục PyInstaller onedir (TSU_ONEDIR=1).
+﻿; Bộ cài Windows của TsuContact (Inno Setup 6) - đóng gói thư mục PyInstaller onedir (TSU_ONEDIR=1).
 ; Lý do có bộ cài: PyInstaller onefile bị phần mềm diệt virus học máy báo nhầm (DISTRIBUTION_TRUST mục 3,
 ; ISS-20261121-2340-3857). Đo VirusTotal 22/11/2026: lzma2/max KHÔNG solid = 0/74; solid = 1/74; zip = 1/74 - giữ mặc định. Cài theo người dùng, KHÔNG cần quyền quản trị; có lối tắt Start Menu và trình gỡ cài đặt.
 ; Dựng: qua scripts/build-win.ps1 (truyền /DAppVersion /DSourceDir /DOutputBase /DPublisher /DPublisherUrl /DSupportUrl /DUpdatesUrl /DCopyright).
@@ -55,12 +55,18 @@ VersionInfoProductName=TsuContact
 DefaultDirName={userpf}\TsuMIND\TsuContact
 DefaultGroupName=TsuMIND
 DisableProgramGroupPage=yes
+DisableReadyPage=yes
+; Bỏ màn chọn thư mục: bản cài lại giữ thư mục cũ, muốn đổi chỗ thì chạy bộ cài kèm /DIR="..." (PACKAGING.md mục 3.3).
+DisableDirPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
-LicenseFile=..\..\LICENSE
+; Điều khoản dẫn bằng địa chỉ ở màn tuỳ chọn, không hiện cả văn bản giấy phép.
 SetupIconFile=..\..\assets\icons\app.ico
+; Ảnh sinh từ logo bởi website/scripts/brand-assets.mjs (khối "installer" của brand.json), nhiều cỡ cho màn HiDPI.
+WizardImageFile=..\..\assets\brand\app\wizard-large-164x314.bmp,..\..\assets\brand\app\wizard-large-202x386.bmp,..\..\assets\brand\app\wizard-large-269x515.bmp,..\..\assets\brand\app\wizard-large-336x643.bmp,..\..\assets\brand\app\wizard-large-430x824.bmp
+WizardSmallImageFile=..\..\assets\brand\app\wizard-small-58x58.bmp,..\..\assets\brand\app\wizard-small-77x77.bmp,..\..\assets\brand\app\wizard-small-97x97.bmp,..\..\assets\brand\app\wizard-small-124x124.bmp
 UninstallDisplayIcon={app}\tsucontact.exe
 UninstallDisplayName=TsuContact
 OutputBaseFilename={#OutputBase}
@@ -72,6 +78,11 @@ CloseApplications=yes
 [Languages]
 ; Chỉ tiếng Việt (PRODUCT_POLICY.md mục 1). Inno Setup không kèm bản dịch này nên tệp nằm trong repo.
 Name: "vi"; MessagesFile: "Vietnamese.isl"
+
+[Messages]
+WizardSelectTasks=Cài TsuContact lên máy này
+SelectTasksDesc=Cài cho riêng bạn, không cần quyền quản trị
+SelectTasksLabel2=Bấm "Cài đặt" là bạn đồng ý với điều khoản tại {#SupportUrl}/terms/
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -92,3 +103,11 @@ Name: "{autodesktop}\TsuContact"; Filename: "{app}\tsucontact.exe"; Tasks: deskt
 
 [Run]
 Filename: "{app}\tsucontact.exe"; Description: "{cm:LaunchProgram,TsuContact}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+// Đã tắt màn xác nhận thì Inno vẫn ghi "Tiếp theo" trên màn cuối trước khi cài: đổi thành "Cài đặt" cho đúng việc nút làm.
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpSelectTasks then
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonInstall);
+end;

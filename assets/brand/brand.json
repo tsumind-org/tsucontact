@@ -19,5 +19,10 @@
     "Chuyển danh bạ CSV sang vCard (.vcf)",
     "để nạp vào điện thoại"
   ],
-  "_ghi_chu_og": "og-image: nền tối là hằng thương hiệu; màu chữ tên miền + hoạ tiết lấy từ .standards/tokens/products/<id>.json (chế độ Tối). ogGlow là quầng nền, ngả theo màu nhấn hồng san hô."
+  "_ghi_chu_og": "og-image: nền tối là hằng thương hiệu; màu chữ tên miền + hoạ tiết lấy từ .standards/tokens/products/<id>.json (chế độ Tối). ogGlow là quầng nền, ngả theo màu nhấn hồng san hô.",
+  "installer": {
+    "_ghi_chu": "Ảnh trình thuật sĩ Inno Setup (assets/brand/app/wizard-*.bmp), khai trong packaging/inno/tsucontact.iss.",
+    "large": [[164, 314], [202, 386], [269, 515], [336, 643], [430, 824]],
+    "small": [58, 77, 97, 124]
+  }
 }
